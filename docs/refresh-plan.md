@@ -295,3 +295,140 @@ is **never** auto-added — a public portal can hold records about private
 people, and every layer needs a data review first. A removed dataset stays
 in the catalog at its last version. Both become notices in the refresh
 issue.
+
+## Phase 0, built: fetching the static files from a US runner
+
+Everything above is still a proposal. One piece is now in the repo, because
+the maintainer's network cannot do the downloads at all.
+
+On 2026-12-09, plain DNS at the maintainer's desk resolved
+`www.stlouis-mo.gov` to **31.169.123.46** (Amsterdam, Cyberzone S.A.) while
+DNS-over-HTTPS answered **205.235.232.15**. A wrong address that still
+serves *something* is the worst possible failure for a mirror, and it is a
+different failure from the Lantern tunnel in `AGENTS.md` — that one broke
+connections, this one answers them. Separately, the host cuts large
+sustained transfers: a 129 MB `csb.zip` died at 47 MB and the IP was then
+refused TLS for minutes.
+
+### `.github/workflows/fetch-static.yml`
+
+Manual (`workflow_dispatch`) only. The `collections` input takes
+space- or comma-separated collection ids and defaults to the nine whose
+static file was stale on 2026-12-09. The job:
+
+1. Asks `tools/static_urls.py` which city-hosted URLs those collections
+   need, so the list comes from `tools/sources.py` and nowhere else
+   (rule 3). That covers both kinds of static dependency: the
+   `type: "static"` pipeline source, and the `SOURCE_FILES` entries that
+   become `source`-role assets — `city-blocks` and `zoning` are ArcGIS
+   collections whose only static file is the second kind.
+2. **Verifies DNS** and fails loudly if any answer is outside
+   `205.235.232.0/24`, then re-checks `%{remote_ip}` on every request. The
+   real address is deliberately *not* hardcoded: a runner should resolve it
+   correctly, and the check exists so a hijack can never be mistaken for
+   real data.
+3. Probes each file with `Range: bytes=0-0` rather than `HEAD`. On this host
+   a `HEAD` for a file that no longer exists answers `200 OK,
+   Content-Length: 0` from the CMS error handler, so `HEAD` cannot tell a
+   present file from a missing one. The ranged GET costs one byte, returns
+   the real total in `Content-Range`, proves the server honours the resume,
+   and 404s honestly.
+4. Downloads serially with five attempts, resuming with `curl -C -` plus
+   `If-Range`, and **restarts from zero whenever the ETag moves**. `csb.zip`
+   is regenerated daily — it was 129,400,350 bytes (Mon 07 Dec) in the
+   morning and 129,469,946 (Wed 09 Dec) hours later — and resuming across a
+   regeneration splices two different files into one that hashes fine and
+   lies. The validator is re-checked after the transfer as well as before
+   it, and the final byte count must equal the declared total: a dropped
+   connection reads as a clean EOF, so the count is the only thing between
+   a truncated file and a perfectly valid checksum of the wrong bytes.
+5. Uploads `downloads/` as the `stl-static-sources` artifact, with a
+   `manifest.json` recording each file's URL, byte count, sha256 and
+   validator.
+
+It writes nothing to `catalog/`, commits nothing, never touches Source
+Cooperative, and needs no secrets (`permissions: contents: read`).
+
+The nine default files are **~330 MB**, and they are already-compressed
+zips, so the artifact is about the same size (`compression-level: 0`; there
+is nothing to gain and a 330 MB recompression to pay for). That counts
+against the repo's Actions storage while it exists, so
+`retention-days: 5` — download it, unzip it, and let it expire. The 500 MB
+`parcels-history` set would roughly double it; fetch that on its own run.
+
+### `STL_LOCAL_SOURCES`
+
+`tools/fetch.py` now has one hook: if `STL_LOCAL_SOURCES` names a directory
+and `<dir>/<basename-of-the-url>` exists, that file is copied in place of
+the HTTP fetch and its sha256 and byte count are recorded in
+`dataset-info.json` exactly as a download's would be, plus a
+`from_local_sources` marker. Unset, nothing changes. It covers all three
+static paths — the single-`url` collections, the multi-file `urls` list
+(`parcels-history`), and the `crime` scrape, which still reads the SLMPD
+index page over the network to learn the filenames and then takes any of
+them it finds locally.
+
+So the loop is:
+
+```sh
+gh run download <run-id> -n stl-static-sources -D ~/stl-sources
+export STL_LOCAL_SOURCES=~/stl-sources
+python3 tools/fetch.py csb-311-requests        # copies, does not download
+python3 tools/assemble.py csb-311-requests
+# …then the usual add → finalize
+```
+
+Flat basenames are safe: all 42 city-hosted static URLs in `sources.py`
+have distinct filenames, and `manifest.json` cannot collide with any of
+them.
+
+### Still open after phase 0
+
+- **`fetch_source_meta.py` has no equivalent hook**, and it is the tool
+  that actually needs one for `city-blocks` and `zoning`, whose only stale
+  artefact is a `source`-role asset's `file:size` / `file:checksum`. The
+  workflow's `manifest.json` already holds a verified size and sha256 for
+  every file it fetched, which is exactly what the sidecar wants; teaching
+  `fetch_source_meta.py` to read it is the obvious next small piece.
+- **`parcels-history` has moved and all five of its hrefs are dead.** See
+  below.
+
+## Upstream changes found while building phase 0
+
+Probed 2026-12-09 against the real address, with `Range: bytes=0-0`.
+
+**`parcels-history`: the files moved; the published catalog's five
+`source` hrefs now 404.** `HEAD` hides this — it answers `200 OK` with
+`Content-Length: 0` — which is why the earlier survey recorded no length
+and no `Last-Modified`. A ranged GET returns an honest 404 and a 13,960-byte
+"Page Not Found (404)" page. The portal page (dataset id 82) now links them
+under a new prefix:
+
+```
+https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_<era>.zip
+```
+
+All five are there, and **every byte count matches the sidecar exactly**
+(94,809,214 / 120,326,328 / 120,276,545 / 126,829,173 / 54,584,255), all
+`Last-Modified: Mon, 26 Oct 2026`. So the data has not changed — only the
+URL. The fix is `SOURCE_FILES` and `SOURCES["parcels-history"]["urls"]` in
+`tools/sources.py`, then `fetch_source_meta.py --refresh parcels-history`
+to re-pin digests against the new hrefs. Not done here: changing a source
+URL is a `sources.py` decision, not a CI one.
+
+Two related finds on the same portal page, neither acted on:
+
+- `Parcels-CSV-2017-2025.zip` still serves at its recorded URL and its
+  recorded 87,630,456 bytes, but the portal now links
+  `Parcels-CSV-1997-Current.zip` (301,887,914 bytes) instead. The asset is
+  not stale; it has been superseded.
+- `prcl.zip` also exists at `open-data/assessor/legacy/prcl.zip`
+  (120,340,214 bytes, 26 Oct). That is **not** the same file as the
+  `data-files/prcl.zip` that `property-taxes` uses (119,205,142 bytes). Two
+  copies of a parcel extract at two sizes is worth resolving before the
+  next `property-taxes` refresh.
+
+**`opportunity-zones` was not mis-paired.** Both assets match what the
+sidecar declares: `OpportunityZones.geojson` 166,174 bytes and
+`OpportunityZones.zip` 58,107 bytes, both `Last-Modified: Wed, 09 Jun
+2021`. Nothing to do.
