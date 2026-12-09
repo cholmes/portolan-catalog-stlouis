@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "tif-districts.pmtiles"
       ],
       "message": "Generated PMTiles: tif-districts.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:24.201764Z",
+      "breaking": false,
+      "assets": {
+        "tif-districts.parquet": {
+          "sha256": "6e8d434ae792184e83e8f6ce974bfa2cc1313ec211315a5af615bb1f2dc53260",
+          "size_bytes": 82679,
+          "href": "business-and-industry/tif-districts/tif-districts.parquet",
+          "mtime": 1785905106.369405
+        },
+        "tif-districts.pmtiles": {
+          "sha256": "f74bd4741b4ad8e9fa089d07fcdb16672e5b2050af973383b102c205028ac19f",
+          "size_bytes": 235047,
+          "href": "business-and-industry/tif-districts/tif-districts.pmtiles",
+          "mtime": 1785941837.0788236
+        }
+      },
+      "changes": [
+        "tif-districts.parquet",
+        "tif-districts.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

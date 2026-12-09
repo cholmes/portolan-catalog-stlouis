@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "parks.pmtiles"
       ],
       "message": "Generated PMTiles: parks.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:33.032358Z",
+      "breaking": false,
+      "assets": {
+        "parks.parquet": {
+          "sha256": "eaff86442230eaa4cfbec77eb034dae5f9a8982a569e6f322aaf3040326a9bde",
+          "size_bytes": 57205,
+          "href": "leisure-and-culture/parks/parks.parquet",
+          "mtime": 1785905101.7716281
+        },
+        "parks.pmtiles": {
+          "sha256": "acaf63e0402e74fbe341b64c15517f35bd27313f6b6cd717f31c7595634ca428",
+          "size_bytes": 149323,
+          "href": "leisure-and-culture/parks/parks.pmtiles",
+          "mtime": 1785941802.1669989
+        }
+      },
+      "changes": [
+        "parks.parquet",
+        "parks.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

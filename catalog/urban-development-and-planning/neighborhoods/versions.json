@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "neighborhoods.pmtiles"
       ],
       "message": "Generated PMTiles: neighborhoods.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:36.762826Z",
+      "breaking": false,
+      "assets": {
+        "neighborhoods.parquet": {
+          "sha256": "25f29ee792ec9070dcf80d4eb5cea58cadd69ccc21cd2c0ba70467ab6c97a9f4",
+          "size_bytes": 47314,
+          "href": "urban-development-and-planning/neighborhoods/neighborhoods.parquet",
+          "mtime": 1785905098.5553179
+        },
+        "neighborhoods.pmtiles": {
+          "sha256": "2d8674718d8fe9d32aa603e9df3f52d27301c1e48ef00c8e1246086c8aa43f35",
+          "size_bytes": 176878,
+          "href": "urban-development-and-planning/neighborhoods/neighborhoods.pmtiles",
+          "mtime": 1785941781.5790672
+        }
+      },
+      "changes": [
+        "neighborhoods.parquet",
+        "neighborhoods.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.5",
+  "current_version": "1.0.6",
   "versions": [
     {
       "version": "1.0.0",
@@ -168,6 +168,51 @@
         "csb-311-requests.pmtiles"
       ],
       "message": "Generated PMTiles: csb-311-requests.pmtiles"
+    },
+    {
+      "version": "1.0.6",
+      "created": "2026-12-09T05:39:28.673551Z",
+      "breaking": false,
+      "assets": {
+        "csb-311-requests.parquet": {
+          "sha256": "50da5a4fe0b535a5918214ce1365da2e5911f05a3937d973d718f1bb584fef33",
+          "size_bytes": 81370983,
+          "href": "government/csb-311-requests/csb-311-requests.parquet",
+          "mtime": 1785905153.867886
+        },
+        "csb-311-requests.pmtiles": {
+          "sha256": "89ff9f7b02c36eeb89d6fd248ab9bb6b3a43eb16aa8f14a7e3cfd12d3403db38",
+          "size_bytes": 54986053,
+          "href": "government/csb-311-requests/csb-311-requests.pmtiles",
+          "mtime": 1785944606.326135
+        },
+        "README.md": {
+          "sha256": "646e26ddc95087562f6b5c338d7352eec16177dd1a61794ddcf318b8dfd5f9e4",
+          "size_bytes": 7290,
+          "href": "government/csb-311-requests/README.md",
+          "mtime": 1796767827.1202805
+        },
+        "thumbnail.png": {
+          "sha256": "dca6c18573ad0e30d26f1e826f6cd0f16c47c3c8ec22ae9c574e4b4e11220db6",
+          "size_bytes": 378191,
+          "href": "government/csb-311-requests/thumbnail.png",
+          "mtime": 1785944752.5781586
+        }
+      },
+      "changes": [
+        "README.md",
+        "csb-311-requests.parquet",
+        "csb-311-requests.pmtiles",
+        "thumbnail.png"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

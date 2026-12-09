@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "community-improvement-districts.pmtiles"
       ],
       "message": "Generated PMTiles: community-improvement-districts.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:21.734378Z",
+      "breaking": false,
+      "assets": {
+        "community-improvement-districts.parquet": {
+          "sha256": "9af0cd9b4d368320e608fab6860a138e7e6cff75fc12e3beab4ea8b7890a8d10",
+          "size_bytes": 76631,
+          "href": "business-and-industry/community-improvement-districts/community-improvement-districts.parquet",
+          "mtime": 1785905107.7720144
+        },
+        "community-improvement-districts.pmtiles": {
+          "sha256": "8d3421b4ec47a0c8afd1190a0d67283b8b5a565865b8a8b4eccee2b8b0a4341d",
+          "size_bytes": 153076,
+          "href": "business-and-industry/community-improvement-districts/community-improvement-districts.pmtiles",
+          "mtime": 1785941842.7518625
+        }
+      },
+      "changes": [
+        "community-improvement-districts.parquet",
+        "community-improvement-districts.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

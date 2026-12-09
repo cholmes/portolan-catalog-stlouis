@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.0",
+  "current_version": "1.0.1",
   "versions": [
     {
       "version": "1.0.0",
@@ -20,6 +20,30 @@
       "changes": [
         "crime.parquet"
       ]
+    },
+    {
+      "version": "1.0.1",
+      "created": "2026-12-09T05:39:31.796896Z",
+      "breaking": false,
+      "assets": {
+        "crime.parquet": {
+          "sha256": "63805059c01ffa5087971156f4b5736770f703254a8ac2169bf8c0968e143328",
+          "size_bytes": 11094604,
+          "href": "law-safety-and-justice/crime/crime.parquet",
+          "mtime": 1796766605.7326295
+        }
+      },
+      "changes": [
+        "crime.parquet"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

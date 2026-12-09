@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "opportunity-zones.pmtiles"
       ],
       "message": "Generated PMTiles: opportunity-zones.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:22.349151Z",
+      "breaking": false,
+      "assets": {
+        "opportunity-zones.parquet": {
+          "sha256": "bb7771dad69473eaa65b5de0d6847584dbe122a83ce8aad60ef495471d3aa71c",
+          "size_bytes": 68209,
+          "href": "business-and-industry/opportunity-zones/opportunity-zones.parquet",
+          "mtime": 1785905106.7289739
+        },
+        "opportunity-zones.pmtiles": {
+          "sha256": "a8f0758991f5aeb6c33207baf63a92b1571ecf8ebe90d660d1dfb83834577ec6",
+          "size_bytes": 57642,
+          "href": "business-and-industry/opportunity-zones/opportunity-zones.pmtiles",
+          "mtime": 1785941837.3928907
+        }
+      },
+      "changes": [
+        "opportunity-zones.parquet",
+        "opportunity-zones.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

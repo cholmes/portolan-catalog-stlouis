@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.0",
+  "current_version": "1.0.1",
   "versions": [
     {
       "version": "1.0.0",
@@ -20,6 +20,30 @@
       "changes": [
         "lead-service-lines.parquet"
       ]
+    },
+    {
+      "version": "1.0.1",
+      "created": "2026-12-09T05:39:30.541134Z",
+      "breaking": false,
+      "assets": {
+        "lead-service-lines.parquet": {
+          "sha256": "5a267c78110eebd7e2105152f7d7fb7e378d2e07ccf0d1d7413f3017a2084155",
+          "size_bytes": 8871466,
+          "href": "health/lead-service-lines/lead-service-lines.parquet",
+          "mtime": 1785963767.8577702
+        }
+      },
+      "changes": [
+        "lead-service-lines.parquet"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

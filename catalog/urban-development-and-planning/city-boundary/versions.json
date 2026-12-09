@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "city-boundary.pmtiles"
       ],
       "message": "Generated PMTiles: city-boundary.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:35.524647Z",
+      "breaking": false,
+      "assets": {
+        "city-boundary.parquet": {
+          "sha256": "da821494e1c93d32c53b85c42c772c11d8520ddf67742d934433d32e61b95889",
+          "size_bytes": 16691,
+          "href": "urban-development-and-planning/city-boundary/city-boundary.parquet",
+          "mtime": 1785905099.9898875
+        },
+        "city-boundary.pmtiles": {
+          "sha256": "4ef4831f83c54f77634227258fb9a9d1b02eec95235842b584589b4680c16916",
+          "size_bytes": 21543,
+          "href": "urban-development-and-planning/city-boundary/city-boundary.pmtiles",
+          "mtime": 1785941782.2394645
+        }
+      },
+      "changes": [
+        "city-boundary.parquet",
+        "city-boundary.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "city-trees.pmtiles"
       ],
       "message": "Generated PMTiles: city-trees.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:27.911359Z",
+      "breaking": false,
+      "assets": {
+        "city-trees.parquet": {
+          "sha256": "5adb4ef46db8e121aa3095b958bcd35f3625ac806234c62b2fe9f13daa80e583",
+          "size_bytes": 11992746,
+          "href": "environment/city-trees/city-trees.parquet",
+          "mtime": 1785905105.9395769
+        },
+        "city-trees.pmtiles": {
+          "sha256": "4a962946f84ea4698252a4c042d4bcafa6c6fc5c351f9506235b42a33d745499",
+          "size_bytes": 3099604,
+          "href": "environment/city-trees/city-trees.pmtiles",
+          "mtime": 1785944539.4382627
+        }
+      },
+      "changes": [
+        "city-trees.parquet",
+        "city-trees.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

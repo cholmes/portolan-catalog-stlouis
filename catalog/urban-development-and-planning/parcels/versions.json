@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "parcels.pmtiles"
       ],
       "message": "Generated PMTiles: parcels.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:37.455140Z",
+      "breaking": false,
+      "assets": {
+        "parcels.parquet": {
+          "sha256": "04b0a978ef0fe2adaaf2a3adf278e28e5002016450194994c9e3c2da437d8eb3",
+          "size_bytes": 31354481,
+          "href": "urban-development-and-planning/parcels/parcels.parquet",
+          "mtime": 1785905098.0947413
+        },
+        "parcels.pmtiles": {
+          "sha256": "e8854ee225f82a7964c7e2a778ab4a6827f78dbc40c1ec9fbc5b741cb2c50dd4",
+          "size_bytes": 36066850,
+          "href": "urban-development-and-planning/parcels/parcels.pmtiles",
+          "mtime": 1785944515.8253791
+        }
+      },
+      "changes": [
+        "parcels.parquet",
+        "parcels.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

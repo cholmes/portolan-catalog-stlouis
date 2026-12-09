@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "zoning.pmtiles"
       ],
       "message": "Generated PMTiles: zoning.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:39.539655Z",
+      "breaking": false,
+      "assets": {
+        "zoning.parquet": {
+          "sha256": "c46633ca06ffe944bf978bf25721a1fe37595b49dc6b5b4c8742e4bb7cfb2bd3",
+          "size_bytes": 16981825,
+          "href": "urban-development-and-planning/zoning/zoning.parquet",
+          "mtime": 1785905104.1768723
+        },
+        "zoning.pmtiles": {
+          "sha256": "7500861df5ac8b49857a2c7873feefba11b47a89f753e0f210cbc4ab023e4adb",
+          "size_bytes": 9670713,
+          "href": "urban-development-and-planning/zoning/zoning.pmtiles",
+          "mtime": 1785944533.356216
+        }
+      },
+      "changes": [
+        "zoning.parquet",
+        "zoning.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

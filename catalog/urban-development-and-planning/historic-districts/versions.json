@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "historic-districts.pmtiles"
       ],
       "message": "Generated PMTiles: historic-districts.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:36.149537Z",
+      "breaking": false,
+      "assets": {
+        "historic-districts.parquet": {
+          "sha256": "b7d15b2f2d5174b89b0fd118bef474f7a937d4330b4a208264d8b44ae9320957",
+          "size_bytes": 62469,
+          "href": "urban-development-and-planning/historic-districts/historic-districts.parquet",
+          "mtime": 1785905104.6230464
+        },
+        "historic-districts.pmtiles": {
+          "sha256": "e13d15f50e039ba05e202d59c44cb93acbb45dd82f96524270d12d3513633193",
+          "size_bytes": 202080,
+          "href": "urban-development-and-planning/historic-districts/historic-districts.pmtiles",
+          "mtime": 1785941827.5815694
+        }
+      },
+      "changes": [
+        "historic-districts.parquet",
+        "historic-districts.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }
