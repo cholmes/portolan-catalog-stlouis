@@ -70,4 +70,4 @@ GROUP BY 1 ORDER BY 2 DESC LIMIT 15;
 
 ## Provenance
 
-Mirror of [Property Sales](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip. No explicit license is published — see the source page. Synced 2026-08-05T01:04:57+00:00.
+Mirror of [Property Sales](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip. No explicit license is published — see the source page. Synced 2026-12-09T12:51:55+00:00.

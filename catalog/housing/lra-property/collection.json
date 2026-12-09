@@ -27,7 +27,8 @@
     {
       "rel": "describedby",
       "href": "./README.md",
-      "type": "text/markdown"
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "agents",
@@ -523,8 +524,8 @@
       "roles": [
         "source"
       ],
-      "file:size": 2902511,
-      "file:checksum": "1220b44528d7dec983c28009029eb1008c24bf7d0fd85a9f77b14760135bff045e62",
+      "file:size": 2906893,
+      "file:checksum": "122021d55adb3c3386800a00a3acd4db8bbcde745aa5416f9965f50a6471d319a3cd",
       "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
     },
     "source-csv-available": {
@@ -534,8 +535,8 @@
       "roles": [
         "source"
       ],
-      "file:size": 1794391,
-      "file:checksum": "12204ded3997d0c36b2b2a4570b13bff23b5346e8f758402904b87c37556f802634a",
+      "file:size": 1758968,
+      "file:checksum": "12205ef203a9cbad3596b9c70c76ae9b4ad411858187f1af4728b6515778cda23869",
       "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
     }
   },

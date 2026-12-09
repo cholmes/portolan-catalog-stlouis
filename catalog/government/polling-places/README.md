@@ -48,7 +48,7 @@ Polling Centers Mirrored from [the city's open data portal](https://stlcity.maps
 | ./styles/default.json | 1.3 KB | 122038b36713... |
 | ./styles/style-accessible.json | 1.3 KB | 1220c74a625c... |
 | ./styles/style-citywide.json | 1.4 KB | 1220930e1151... |
-| ./thumbnail.png | 196.6 KB | 12205b6aac9d... |
+| ./thumbnail.png | 375.0 KB | 1220a0391554... |
 
 ## Quick Start
 

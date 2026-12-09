@@ -13,6 +13,7 @@ Usage: python3 tools/fetch.py [collection-id ...]   (default: all)
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,15 @@ from sources import SOURCES
 ROOT = Path(__file__).resolve().parent.parent
 STAGING = ROOT / "staging"
 
+# A directory of pre-downloaded city files, by basename. The maintainer's
+# network cannot reliably reach www.stlouis-mo.gov — plain DNS has answered
+# with a hijacked address, and the host cuts large sustained transfers — so
+# `.github/workflows/fetch-static.yml` pulls the static files on a US runner
+# and uploads them as an artifact. Unzip it, point STL_LOCAL_SOURCES at it,
+# and every file it holds is used in place of the download. Unset, nothing
+# about this script changes. See docs/refresh-plan.md.
+LOCAL_SOURCES = os.environ.get("STL_LOCAL_SOURCES")
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -33,6 +43,24 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def retrieve(url: str, dest: Path) -> bool:
+    """Put the bytes of `url` at `dest`. True when taken from local sources.
+
+    The local copy is trusted as-is: the workflow that produced it already
+    held the transfer to the city's declared Content-Range, and the sha256
+    recorded below is of whatever actually landed, so a tampered or
+    truncated file shows up as a digest that does not match the city's.
+    """
+    if LOCAL_SOURCES:
+        local = Path(LOCAL_SOURCES) / url.rsplit("/", 1)[-1]
+        if local.is_file():
+            print(f"    ← {local} (STL_LOCAL_SOURCES)")
+            shutil.copyfile(local, dest)
+            return True
+    urllib.request.urlretrieve(url, dest)
+    return False
 
 
 def fetch_json(url: str):
@@ -138,15 +166,22 @@ def fetch_crime(coll_id: str, src: dict) -> dict:
 
     page = get(src["url"]).decode("utf8", "ignore")
     urls = sorted(set(re.findall(r'href="(https?://[^"]+\.csv[^"]*)"', page)))
-    got = 0
+    got, local = 0, 0
     for u in urls:
         name = u.rsplit("/", 1)[-1]
         try:
-            (data_dir / name).write_bytes(get(u))
+            if LOCAL_SOURCES and (Path(LOCAL_SOURCES) / name).is_file():
+                shutil.copyfile(Path(LOCAL_SOURCES) / name, data_dir / name)
+                local += 1
+            else:
+                (data_dir / name).write_bytes(get(u))
             got += 1
         except Exception as e:  # noqa: BLE001
             print(f"    ⚠ {name}: {e}")
-    return {"status": "ok" if got else "failed", "files": got, "urls": len(urls)}
+    info = {"status": "ok" if got else "failed", "files": got, "urls": len(urls)}
+    if local:
+        info["from_local_sources"] = local
+    return info
 
 
 def fetch_static(coll_id: str, src: dict) -> dict:
@@ -155,29 +190,37 @@ def fetch_static(coll_id: str, src: dict) -> dict:
     if src.get("urls"):
         data_dir = STAGING / coll_id / "data"
         data_dir.mkdir(parents=True, exist_ok=True)
-        infos = []
+        infos, local = [], []
         for u in src["urls"]:
             fname = u.rsplit("/", 1)[-1]
             dest = data_dir / fname
             print(f"→ {coll_id}: downloading {u}")
             try:
-                urllib.request.urlretrieve(u, dest)
+                if retrieve(u, dest):
+                    local.append(fname)
             except Exception as e:  # noqa: BLE001
                 return {"status": "failed", "error": f"{fname}: {e}"}
             if fname.endswith(".zip"):
                 shutil.unpack_archive(dest, data_dir / fname[:-4])
-            infos.append(fname)
-        return {"status": "ok", "files": infos}
+            infos.append({"file": fname, "sha256": sha256(dest),
+                          "bytes": dest.stat().st_size})
+        out = {"status": "ok", "files": [i["file"] for i in infos],
+               "digests": infos}
+        if local:
+            out["from_local_sources"] = local
+        return out
     data_dir = STAGING / coll_id / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     fname = src["url"].rsplit("/", 1)[-1]
     dest = data_dir / fname
     print(f"→ {coll_id}: downloading {src['url']}")
     try:
-        urllib.request.urlretrieve(src["url"], dest)
+        from_local = retrieve(src["url"], dest)
     except Exception as e:  # noqa: BLE001
         return {"status": "failed", "error": str(e)}
     info = {"status": "ok", "file": fname, "sha256": sha256(dest), "bytes": dest.stat().st_size}
+    if from_local:
+        info["from_local_sources"] = True
     if fname.endswith(".zip"):
         shutil.unpack_archive(dest, data_dir / fname[:-4])
         info["unpacked"] = sorted(p.name for p in (data_dir / fname[:-4]).rglob("*") if p.is_file())[:20]

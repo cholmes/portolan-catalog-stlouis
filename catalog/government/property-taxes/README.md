@@ -8,12 +8,12 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.32058220569718, 38.53308187377711, -90.17536578502329, 38.774362902635474]
+- **Bounding Box**: [-90.32057598533227, 38.533074752683994, -90.17535959016925, 38.77435573383712]
 
 ## Temporal Coverage
 
-- **Start**: 2025-01-01T00:00:00Z
-- **End**: 2025-12-31T23:59:59Z
+- **Start**: 2026-01-01T00:00:00Z
+- **End**: 2026-12-31T23:59:59Z
 
 ## Schema
 
@@ -104,6 +104,8 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 | BillTaxAmt | double | Total tax amount billed for BillYear in dollars (name-based). |
 | TaxBalDue | double | Outstanding tax balance due in dollars (name-based). |
 | AprLand | double | Appraised (market) value of land in dollars; AprResLand/AprResImprove/AprComLand/AprComImprove/AprAgrLand/AprAgrImprove split it by property class, and AprExemptLand/AprExemptImprove carry exempt portions. |
+| AprImprove | double |  |
+| AprTotal | double |  |
 | AprResLand | double |  |
 | AprResImprove | double |  |
 | AprComLand | double |  |
@@ -211,13 +213,13 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./property-taxes.parquet | 13.7 MB | 1220badeef09... |
-| ./property-taxes.pmtiles | 22.6 MB | 12209e0adce7... |
+| ./property-taxes.parquet | 14.4 MB | 1220cf704ad1... |
+| ./property-taxes.pmtiles | 22.6 MB | 1220072ab2c2... |
 | ./thumbnail.png | 382.7 KB | 1220bd41a282... |
 | ./styles/default.json | 1.3 KB | 1220b7f6be0a... |
 | ./styles/style-land-value.json | 1.3 KB | 122019ca0a76... |
 | ./styles/style-solid.json | 506 B | 1220fa3a2804... |
-| ./property-taxes-joined.parquet | 15.4 MB | 1220991d1a57... |
+| ./property-taxes-joined.parquet | 15.4 MB | 122024a0f484... |
 | https://www.stlouis-mo.gov/data/upload/data-files/prcl.zip | 107.5 MB | 122066e381ba... |
 
 ## Quick Start

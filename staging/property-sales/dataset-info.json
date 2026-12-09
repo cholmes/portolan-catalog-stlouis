@@ -5,12 +5,13 @@
  "department": "Assessor's Office",
  "source": "https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip",
  "source_type": "static",
- "synced": "2026-08-05T01:04:57+00:00",
+ "synced": "2026-12-09T12:51:55+00:00",
  "fetch": {
   "status": "ok",
   "file": "prclsale.zip",
-  "sha256": "0f98ee3c4c4e08a02a8bc35377cbafd9db66f063e60c19b847d05e6fa8e99c6a",
-  "bytes": 6704887,
+  "sha256": "31625f5f4fc800c1e33051d8fa7578192997eaca65af7fe7a1f14fc06a2e9b4d",
+  "bytes": 6777255,
+  "from_local_sources": true,
   "unpacked": [
    "prclsale.mdb"
   ]

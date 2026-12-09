@@ -23,7 +23,8 @@
     {
       "rel": "describedby",
       "href": "./README.md",
-      "type": "text/markdown"
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "agents",
@@ -85,5 +86,5 @@
       "title": "Overture Divisions"
     }
   ],
-  "updated": "2026-12-09T09:57:53+00:00"
+  "updated": "2026-12-09T12:51:55+00:00"
 }

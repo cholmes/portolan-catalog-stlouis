@@ -5,12 +5,13 @@
  "department": "Building Commissioner",
  "source": "https://www.stlouis-mo.gov/data/upload/data-files/mechanical-permits.zip",
  "source_type": "static",
- "synced": "2026-08-05T17:48:01+00:00",
+ "synced": "2026-12-09T12:51:55+00:00",
  "fetch": {
   "status": "ok",
   "file": "mechanical-permits.zip",
-  "sha256": "953fd7d3c77a8196995f0eace6e88d3aeccad36f33f5237e6a73a8d2a756b474",
-  "bytes": 6601816,
+  "sha256": "55c6574ae612c966e28cf29f36219f7fe15769b7cb7df9f420117851868c68e2",
+  "bytes": 6851107,
+  "from_local_sources": true,
   "unpacked": [
    "1992.csv",
    "1993.csv",

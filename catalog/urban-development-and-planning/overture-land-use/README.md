@@ -39,7 +39,7 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 | File | Size | Checksum |
 |------|------|----------|
 | ./overture-land-use.parquet | 5.9 MB | 12206a8e7a99... |
-| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles | 179.1 GB | - |
+| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles | - | - |
 | ./styles/default.json | 2.9 KB | 12206b1fe77e... |
 | ./styles/style-greenspace.json | 1.5 KB | 122096cde412... |
 | ./thumbnail.png | 451.4 KB | 1220c8ae4d80... |

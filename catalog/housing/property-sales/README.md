@@ -8,7 +8,7 @@ Dataset describes real estate sale prices for recent property sales in the city.
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.31944177884856, 38.533583647301505, -90.17909196943955, 38.773096408914235]
+- **Bounding Box**: [-90.31943555901456, 38.53357652607961, -90.17908577360657, 38.77308924033859]
 
 ## Temporal Coverage
 
@@ -39,13 +39,13 @@ Dataset describes real estate sale prices for recent property sales in the city.
 | File | Size | Checksum |
 |------|------|----------|
 | ./property-sales.parquet | 2.3 MB | 122088e0e4fe... |
-| ./property-sales.pmtiles | 13.8 MB | 122098554acf... |
+| ./property-sales.pmtiles | 13.7 MB | 122081938be9... |
 | ./thumbnail.png | 390.4 KB | 122004eefc9f... |
 | ./styles/default.json | 1.4 KB | 12209323c67f... |
 | ./styles/style-price-per-sqft.json | 1.5 KB | 12201bc2360a... |
 | ./styles/style-solid.json | 507 B | 122052fe2aab... |
 | ./styles/style-year.json | 1.2 KB | 1220cdf94897... |
-| ./property-sales-joined.parquet | 9.4 MB | 12208ea0c894... |
+| ./property-sales-joined.parquet | 9.4 MB | 12209bdb48ad... |
 | https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip | 6.4 MB | 1220ef374b13... |
 
 ## Quick Start

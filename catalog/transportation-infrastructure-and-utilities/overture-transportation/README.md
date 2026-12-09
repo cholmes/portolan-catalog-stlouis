@@ -48,7 +48,7 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 | File | Size | Checksum |
 |------|------|----------|
 | ./overture-transportation.parquet | 20.8 MB | 122021d42923... |
-| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/transportation.pmtiles | 125.4 GB | - |
+| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/transportation.pmtiles | - | - |
 | ./styles/default.json | 3.1 KB | 12200a88f28c... |
 | ./styles/style-network.json | 1.2 KB | 12205fa10570... |
 | ./styles/style-topology.json | 1.2 KB | 1220315e0c64... |

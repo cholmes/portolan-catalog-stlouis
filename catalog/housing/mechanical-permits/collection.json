@@ -15,10 +15,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.31881187616641,
-          38.53498170097803,
-          -90.18037932345507,
-          38.773096408914235
+          -90.3188056564653,
+          38.534974579584286,
+          -90.1803731280814,
+          38.77308924033859
         ]
       ]
     },
@@ -327,8 +327,8 @@
       ],
       "title": "Mechanical Permits (PMTiles)",
       "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
-      "file:size": 11258290,
-      "file:checksum": "1220443a5a77c4a55aab7a5f33a6c85cb09ee6e3a616203a04f3253542833b3aae0e"
+      "file:size": 11242753,
+      "file:checksum": "12206ae8988c3543ca695482a4c30fcc493745f61c8877d5e65ba9198a499737c1f3"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -338,8 +338,8 @@
       ],
       "title": "Mechanical Permits rendered with the default style",
       "description": "The default style rendered over the collection's extent, for catalog browsing.",
-      "file:size": 401041,
-      "file:checksum": "12201051d41c2e8fb434ac6716c6a99a5392de818db9d2acc2945c979b46666456df"
+      "file:size": 460927,
+      "file:checksum": "12203cb53fbc8c4394f83f303b921728e01c6e87ea9fde38f6298012fb8b00054451"
     },
     "styles/default": {
       "href": "./styles/default.json",
@@ -384,7 +384,7 @@
       "title": "Mechanical Permits joined to parcels (GeoParquet)",
       "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 68381,
+      "table:row_count": 68276,
       "table:columns": [
         {
           "name": "HANDLE",
@@ -422,8 +422,8 @@
           "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
         }
       ],
-      "file:size": 5844493,
-      "file:checksum": "12203f925daf6b16d4cc5ee3f02d557371ff94110e82ad23e4bcf992a74edd5b8905"
+      "file:size": 5835929,
+      "file:checksum": "122066248fcf6fde540b1357882728359ab4af121938fdce2427f2023ea6cd91e9ce"
     },
     "source": {
       "href": "https://www.stlouis-mo.gov/data/upload/data-files/mechanical-permits.zip",
@@ -438,7 +438,7 @@
     }
   },
   "title": "Mechanical Permits",
-  "updated": "2026-08-05T17:48:01+00:00",
+  "updated": "2026-12-09T12:51:55+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",

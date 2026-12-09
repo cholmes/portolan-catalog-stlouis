@@ -5,12 +5,13 @@
  "department": "Building Commissioner",
  "source": "https://www.stlouis-mo.gov/data/upload/data-files/plumbing-permits.zip",
  "source_type": "static",
- "synced": "2026-08-05T17:48:01+00:00",
+ "synced": "2026-12-09T12:51:55+00:00",
  "fetch": {
   "status": "ok",
   "file": "plumbing-permits.zip",
-  "sha256": "aecb49fe14865b52028ba81deaeea95f09c51bad2421d8096558fe928335673d",
-  "bytes": 15917112,
+  "sha256": "f863866c5e6031af64204191b8053faa8c14e5decfb0103116da7f851c41ba5e",
+  "bytes": 16800676,
+  "from_local_sources": true,
   "unpacked": [
    "1992.csv",
    "1993.csv",

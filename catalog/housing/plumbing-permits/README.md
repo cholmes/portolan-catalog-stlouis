@@ -8,7 +8,7 @@ Plumbing permit information by property type, year, neighborhood, ward, and proj
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.31978872031806, 38.53410591506517, -90.17909196943955, 38.773972797941646]
+- **Bounding Box**: [-90.31978250038378, 38.534098793964816, -90.17908577360657, 38.77396562909735]
 
 ## Temporal Coverage
 
@@ -74,12 +74,12 @@ Plumbing permit information by property type, year, neighborhood, ward, and proj
 | File | Size | Checksum |
 |------|------|----------|
 | ./plumbing-permits.parquet | 9.8 MB | 1220555dccef... |
-| ./plumbing-permits.pmtiles | 18.4 MB | 1220ad8c5250... |
+| ./plumbing-permits.pmtiles | 18.3 MB | 1220be45211c... |
 | ./thumbnail.png | 394.7 KB | 122056be5811... |
 | ./styles/default.json | 1.4 KB | 1220adef5ed4... |
 | ./styles/style-recent.json | 1.0 KB | 12209c52c3ac... |
 | ./styles/style-solid.json | 530 B | 12201fc33571... |
-| ./plumbing-permits-joined.parquet | 11.7 MB | 122074d09ade... |
+| ./plumbing-permits-joined.parquet | 11.7 MB | 12206c436314... |
 | https://www.stlouis-mo.gov/data/upload/data-files/plumbing-permits.zip | 15.2 MB | 122020348181... |
 
 ## Quick Start

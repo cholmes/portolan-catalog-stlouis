@@ -2,7 +2,7 @@
 
 Commercial, industrial, and occupancy building permits in the City of St. Louis
 
-76,393 rows; tabular (no geometry).
+76,959 rows; tabular (no geometry).
 
 ## Access
 
@@ -43,4 +43,4 @@ gpio convert shapefile occupancy-permits-geo.parquet occupancy-permits.shp
 
 ## Provenance
 
-Mirror of [Occupancy Permits](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=6) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/occupancy-permits.zip. No explicit license is published — see the source page. Synced 2026-08-05T17:48:01+00:00.
+Mirror of [Occupancy Permits](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=6) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/occupancy-permits.zip. No explicit license is published — see the source page. Synced 2026-12-09T12:51:55+00:00.

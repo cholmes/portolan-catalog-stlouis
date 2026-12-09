@@ -1,0 +1,228 @@
+name: Fetch static city files
+
+# Phase 0 of docs/refresh-plan.md: get the city's static downloads from a
+# US-based runner, because the maintainer's own network cannot.
+#
+# On 2026-12-09 plain DNS at the maintainer's desk answered
+# www.stlouis-mo.gov with 31.169.123.46 (Amsterdam) while DNS-over-HTTPS
+# said 205.235.232.15. A hijacked answer that still serves *something* is
+# the worst case for a mirror, so this job refuses to download from any
+# address outside the city's 205.235.232.0/24 rather than trusting whatever
+# the runner's resolver hands back.
+#
+# This job only downloads and uploads an artifact. It does not touch
+# catalog/, does not commit, does not go near Source Cooperative, and needs
+# no secrets. Everything downstream is a human running fetch/assemble
+# locally with STL_LOCAL_SOURCES — see docs/refresh-plan.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      collections:
+        description: >-
+          Space- or comma-separated collection ids (as in tools/sources.py).
+          Default: the nine whose static file was stale on 2026-12-09.
+        required: false
+        default: >-
+          city-blocks csb-311-requests electrical-permits mechanical-permits
+          occupancy-permits plumbing-permits property-sales property-taxes
+          zoning
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    # The nine default files are ~330 MB and the host throttles, so allow
+    # for a slow serial pull well inside the 6-hour job ceiling.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve the download list from tools/sources.py
+        env:
+          COLLECTIONS: ${{ inputs.collections }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2086
+          python3 tools/static_urls.py $(echo "$COLLECTIONS" | tr ',' ' ') \
+            | tee urls.tsv
+          test -s urls.tsv
+
+      - name: Verify DNS points at the city, not at a hijack
+        run: |
+          set -euo pipefail
+          fail=0
+          for host in $(cut -f3 urls.tsv | awk -F/ '{print $3}' | sort -u); do
+            # getent is always present; dig is not guaranteed on the runner.
+            # getent exits non-zero on an unresolvable name; report that
+            # rather than letting `set -e` kill the step without saying why.
+            addrs=$(getent ahostsv4 "$host" | awk '{print $1}' | sort -u || true)
+            echo "$host -> $(echo $addrs | tr '\n' ' ')"
+            if [ -z "$addrs" ]; then
+              echo "::error::$host did not resolve"; fail=1; continue
+            fi
+            for a in $addrs; do
+              case "$a" in
+                205.235.232.*) ;;
+                *) echo "::error::$host resolved to $a, outside 205.235.232.0/24 — refusing to download (possible DNS hijack)"; fail=1 ;;
+              esac
+            done
+          done
+          exit $fail
+
+      - name: Download, serially, with resume and a byte-count check
+        run: |
+          set -uo pipefail
+          mkdir -p downloads
+          : > manifest.tsv
+          failed=0
+
+          # A ranged GET, not a HEAD. On www.stlouis-mo.gov a HEAD for a file
+          # that no longer exists answers "200 OK, Content-Length: 0" from the
+          # CMS error handler, so HEAD cannot tell a present file from a
+          # missing one. `Range: bytes=0-0` costs one byte, returns 206 with
+          # the real total in Content-Range, proves the server will honour the
+          # resume this job depends on, and 404s honestly when the file is gone.
+          probe() {
+            local url="$1" hdr
+            hdr=$(curl -sS -o /dev/null -D - --max-time 90 -r 0-0 \
+                       -w 'remote_ip=%{remote_ip}\n' "$url" 2>&1) || return 1
+            local ip
+            ip=$(printf '%s' "$hdr" | sed -n 's/^remote_ip=//p' | tail -1)
+            case "$ip" in
+              205.235.232.*) ;;
+              *) echo "    served by $ip, outside 205.235.232.0/24" >&2; return 1 ;;
+            esac
+            P_SIZE=$(printf '%s' "$hdr" \
+              | tr -d '\r' | sed -n 's#^[Cc]ontent-[Rr]ange: bytes 0-0/##p' | tail -1)
+            # Prefer the ETag; fall back to Last-Modified. Either is enough to
+            # notice that csb.zip was regenerated under us mid-download.
+            P_TAG=$(printf '%s' "$hdr" | tr -d '\r' | sed -n 's/^[Ee][Tt]ag: //p' | tail -1)
+            if [ -z "$P_TAG" ]; then
+              P_TAG=$(printf '%s' "$hdr" | tr -d '\r' \
+                | sed -n 's/^[Ll]ast-[Mm]odified: //p' | tail -1)
+            fi
+            [ -n "$P_SIZE" ] && [ -n "$P_TAG" ]
+          }
+
+          while IFS=$'\t' read -r coll fname url; do
+            echo "=== $coll: $fname"
+            dest="downloads/$fname"
+            rm -f "$dest"
+            if ! probe "$url"; then
+              echo "::error::$coll: $fname — probe failed (missing, moved, or unreachable)"
+              failed=1; continue
+            fi
+            size=$P_SIZE; tag=$P_TAG
+            echo "    upstream: $size bytes, validator $tag"
+
+            ok=0
+            for attempt in 1 2 3 4 5; do
+              if [ "$attempt" -gt 1 ]; then
+                sleep $(( attempt * 30 ))
+                # csb.zip is rebuilt daily. Resuming across a regeneration
+                # splices two different files into one that hashes fine and
+                # lies, so re-probe and restart from zero when the validator
+                # moved rather than appending to the old bytes.
+                if ! probe "$url"; then
+                  echo "    attempt $attempt: probe failed, retrying"; continue
+                fi
+                if [ "$P_TAG" != "$tag" ] || [ "$P_SIZE" != "$size" ]; then
+                  echo "    upstream changed mid-download ($tag -> $P_TAG) — restarting from zero"
+                  rm -f "$dest"; size=$P_SIZE; tag=$P_TAG
+                fi
+              fi
+
+              if [ -s "$dest" ]; then
+                # Resuming: If-Range makes the server answer 206 only if the
+                # file is still the one we started. Anything else means the
+                # partial bytes are worthless, so throw them away.
+                code=$(curl -sS -C - -H "If-Range: $tag" -o "$dest" \
+                            --max-time 2400 --speed-time 120 --speed-limit 1024 \
+                            -w '%{http_code}' "$url") || code="000"
+                if [ "$code" != "206" ]; then
+                  echo "    resume answered $code, not 206 — discarding partial file"
+                  rm -f "$dest"; continue
+                fi
+              else
+                code=$(curl -sS -o "$dest" \
+                            --max-time 2400 --speed-time 120 --speed-limit 1024 \
+                            -w '%{http_code}' "$url") || code="000"
+                if [ "$code" != "200" ]; then
+                  echo "    GET answered $code"; rm -f "$dest"; continue
+                fi
+              fi
+
+              got=$(stat -c%s "$dest" 2>/dev/null || echo 0)
+              if [ "$got" != "$size" ]; then
+                echo "    short: $got of $size bytes (attempt $attempt)"
+                continue
+              fi
+              # A dropped connection reads as a clean EOF, so the byte count
+              # is the only thing standing between a truncated file and a
+              # perfectly valid checksum of the wrong bytes (AGENTS.md). And
+              # one last probe: if the validator moved while we were reading,
+              # the complete-looking file may still be a splice.
+              if probe "$url" && [ "$P_TAG" != "$tag" ]; then
+                echo "    upstream changed during the transfer — discarding"
+                rm -f "$dest"; size=$P_SIZE; tag=$P_TAG; continue
+              fi
+              ok=1; break
+            done
+
+            if [ "$ok" != 1 ]; then
+              echo "::error::$coll: $fname — no complete copy after 5 attempts"
+              rm -f "$dest"; failed=1; continue
+            fi
+            sha=$(sha256sum "$dest" | cut -d' ' -f1)
+            echo "    ✓ $size bytes, sha256 $sha"
+            printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
+              "$coll" "$fname" "$url" "$size" "$sha" "$tag" >> manifest.tsv
+            # Be a good citizen: serial, with a pause. See docs/refresh-plan.md.
+            sleep 10
+          done < urls.tsv
+
+          exit $failed
+
+      - name: Write the manifest and the step summary
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p downloads
+          touch manifest.tsv
+          note="Downloaded by .github/workflows/fetch-static.yml. Every byte count was checked against the Content-Range the city served, and the ETag/Last-Modified was unchanged from the start of the transfer to the end."
+          jq -R -s \
+            --arg fetched "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg note "$note" \
+            '{fetched: $fetched, note: $note,
+              files: (split("\n") | map(select(length > 0) | split("\t")
+                      | {collection: .[0], file: .[1], url: .[2],
+                         bytes: (.[3] | tonumber), sha256: .[4],
+                         validator: .[5]}))}' \
+            manifest.tsv > downloads/manifest.json
+          {
+            echo "| Collection | File | Bytes | sha256 |"
+            echo "|---|---|---:|---|"
+            awk -F'\t' '{t+=$4; n++; printf "| %s | %s | %s | `%s…` |\n", $1, $2, $4, substr($5,1,16)}
+                        END {printf "| | **%d files** | **%d** | |\n", n, t}' manifest.tsv
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the downloads as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stl-static-sources
+          path: downloads/
+          # These are already-compressed zips, so the artifact is about as
+          # big as the files: ~330 MB for the nine defaults. That counts
+          # against the repo's Actions storage for as long as it is kept, so
+          # keep it short — download it, unzip it, and let it expire.
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error

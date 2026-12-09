@@ -50,7 +50,7 @@ ZIP code areas from the city's boundaries map service.
 
 **Temporal Extent**
 
-- 2024-11-05 to 2026-07-22
+- 2024-11-05 to 2026-12-31
 
 ---
 

@@ -15,10 +15,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.32035122288609,
-          38.53410591506517,
-          -90.18037932345507,
-          38.773972797941646
+          -90.32034500264406,
+          38.534098793964816,
+          -90.1803731280814,
+          38.77396562909735
         ]
       ]
     },
@@ -303,8 +303,8 @@
       ],
       "title": "Electrical Permits (Parquet)",
       "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
-      "file:size": 14232718,
-      "file:checksum": "122027f011744f407d58cab545681b7bb2b8405c4b295c59fe89e6caab69e3a626fe"
+      "file:size": 14193702,
+      "file:checksum": "1220941dd19d52d4c1759b94e2e0d52dadb9e01472a09fe4d2a08aa2d18833d56ebe"
     },
     "electrical-permits-tiles": {
       "href": "./electrical-permits.pmtiles",
@@ -314,8 +314,8 @@
       ],
       "title": "Electrical Permits (PMTiles)",
       "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
-      "file:size": 21976186,
-      "file:checksum": "12206760edd28d82d39752cb498d3119267c55c541071bca5d981002b6d5de804c9c"
+      "file:size": 21965385,
+      "file:checksum": "1220912db07f5988ec826aafb9d91b79fd7cfc0cb2ee84535f78b2475571b5e83c28"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -325,8 +325,8 @@
       ],
       "title": "Electrical Permits rendered with the default style",
       "description": "The default style rendered over the collection's extent, for catalog browsing.",
-      "file:size": 402574,
-      "file:checksum": "122007b790b22782c2536bdbf8088747504ca91fd6151b1f82ac01a9982430151dd6"
+      "file:size": 448996,
+      "file:checksum": "12207bdd7b0efc98b02a9540800547f0f3959ac7783f98755766ed2c90e4af5bf9d7"
     },
     "styles/default": {
       "href": "./styles/default.json",
@@ -371,7 +371,7 @@
       "title": "Electrical Permits joined to parcels (GeoParquet)",
       "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 295909,
+      "table:row_count": 295473,
       "table:columns": [
         {
           "name": "HANDLE",
@@ -409,8 +409,8 @@
           "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
         }
       ],
-      "file:size": 14014559,
-      "file:checksum": "122056b5e8f18f65b3b7ed03b52ae808a4a7049c53a29427b737cd5be5412858ed07"
+      "file:size": 13999875,
+      "file:checksum": "1220d0d66d1aa5d59c549e7fe392777bb06983e91fa53fee87c62a1cb2d418a33b88"
     },
     "source": {
       "href": "https://www.stlouis-mo.gov/data/upload/data-files/electrical-permits.zip",
@@ -425,7 +425,7 @@
     }
   },
   "title": "Electrical Permits",
-  "updated": "2026-08-05T17:48:01+00:00",
+  "updated": "2026-12-09T12:51:55+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",

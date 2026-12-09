@@ -8,7 +8,7 @@ Data on commercial, industrial, and residential electrical permits in the City o
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.32035122288609, 38.53410591506517, -90.18037932345507, 38.773972797941646]
+- **Bounding Box**: [-90.32034500264406, 38.534098793964816, -90.1803731280814, 38.77396562909735]
 
 ## Temporal Coverage
 
@@ -73,13 +73,13 @@ Data on commercial, industrial, and residential electrical permits in the City o
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./electrical-permits.parquet | 13.6 MB | 122027f01174... |
-| ./electrical-permits.pmtiles | 21.0 MB | 12206760edd2... |
+| ./electrical-permits.parquet | 13.5 MB | 1220941dd19d... |
+| ./electrical-permits.pmtiles | 20.9 MB | 1220912db07f... |
 | ./thumbnail.png | 393.1 KB | 122007b790b2... |
 | ./styles/default.json | 1.4 KB | 122065ccc8c8... |
 | ./styles/style-recent.json | 1.0 KB | 122064658524... |
 | ./styles/style-solid.json | 534 B | 12204cb9eef2... |
-| ./electrical-permits-joined.parquet | 13.4 MB | 122056b5e8f1... |
+| ./electrical-permits-joined.parquet | 13.4 MB | 1220d0d66d1a... |
 | https://www.stlouis-mo.gov/data/upload/data-files/electrical-permits.zip | 21.6 MB | 1220c5debafd... |
 
 ## Quick Start

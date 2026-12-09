@@ -19,7 +19,8 @@
     {
       "rel": "describedby",
       "href": "./README.md",
-      "type": "text/markdown"
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "license",
@@ -281,8 +282,8 @@
       "roles": [
         "source"
       ],
-      "file:size": 1208664,
-      "file:checksum": "1220dcf026dc31355174a737b8ef3c6bfc4d2016e5b79d1c12b6dd7a4500dcf4e50a",
+      "file:size": 1216834,
+      "file:checksum": "1220f6b7fb0c9ed64273f4e8c5a7df615bfabc851bc78896aa3a72e1cb90eb5f8627",
       "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
     }
   },

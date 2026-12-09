@@ -8,7 +8,7 @@ Commercial, industrial, and occupancy building permits in the City of St. Louis 
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.31985270465584, 38.53498170097803, -90.1783798868637, 38.77005402266487]
+- **Bounding Box**: [-90.3198464846539, 38.534974579584286, -90.17837369171596, 38.77004685460086]
 
 ## Temporal Coverage
 
@@ -87,13 +87,13 @@ Commercial, industrial, and occupancy building permits in the City of St. Louis 
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./occupancy-permits.parquet | 6.9 MB | 122038d953bc... |
-| ./occupancy-permits.pmtiles | 10.9 MB | 122060527898... |
+| ./occupancy-permits.parquet | 6.9 MB | 122066368e6b... |
+| ./occupancy-permits.pmtiles | 11.0 MB | 1220046cb3b7... |
 | ./thumbnail.png | 392.9 KB | 122072bae056... |
 | ./styles/default.json | 1.4 KB | 1220b3aab725... |
 | ./styles/style-recent.json | 1.0 KB | 1220d657de5c... |
 | ./styles/style-solid.json | 532 B | 12203d9a9eb3... |
-| ./occupancy-permits-joined.parquet | 5.4 MB | 12207103c6b5... |
+| ./occupancy-permits-joined.parquet | 5.4 MB | 1220fa126ced... |
 | https://www.stlouis-mo.gov/data/upload/data-files/occupancy-permits.zip | 9.9 MB | 1220f794d240... |
 
 ## Quick Start
