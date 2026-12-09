@@ -41,7 +41,7 @@ Lead Service Line Inventory Feature Layer Service Mirrored from [the city's open
 | ./styles/default.json | 1.8 KB | 122090dd0be2... |
 | ./styles/style-customer-side.json | 1.7 KB | 1220e2ad8bc9... |
 | ./styles/style-material.json | 2.0 KB | 12208e90bda8... |
-| ./thumbnail.png | 202.6 KB | 1220db71e624... |
+| ./thumbnail.png | 377.4 KB | 1220706a3b94... |
 
 ## Quick Start
 

@@ -15,10 +15,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.31978872031806,
-          38.53410591506517,
-          -90.17909196943955,
-          38.773972797941646
+          -90.31978250038378,
+          38.534098793964816,
+          -90.17908577360657,
+          38.77396562909735
         ]
       ]
     },
@@ -306,8 +306,8 @@
       ],
       "title": "Plumbing Permits (PMTiles)",
       "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
-      "file:size": 19263212,
-      "file:checksum": "1220ad8c5250c9360372ed60ec13034929277e63655eb747fff3dc6ea49b1747edee"
+      "file:size": 19212709,
+      "file:checksum": "1220be45211cdeb311a728aca817b21bd97345c3d0df894f10e628f0c9be73556438"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -317,8 +317,8 @@
       ],
       "title": "Plumbing Permits rendered with the default style",
       "description": "The default style rendered over the collection's extent, for catalog browsing.",
-      "file:size": 404205,
-      "file:checksum": "122056be581128e46ef955dc47c34f1d5c5c1a2c9aa5f713a1d468076866d8db9188"
+      "file:size": 467018,
+      "file:checksum": "122074e15d8d7bf042f9502f96f75f53a7d14c3f83ffaedb5b2f2b0ae159d94fa39b"
     },
     "styles/default": {
       "href": "./styles/default.json",
@@ -363,7 +363,7 @@
       "title": "Plumbing Permits joined to parcels (GeoParquet)",
       "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 209398,
+      "table:row_count": 209118,
       "table:columns": [
         {
           "name": "HANDLE",
@@ -401,8 +401,8 @@
           "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
         }
       ],
-      "file:size": 12298104,
-      "file:checksum": "122074d09ade00910a3560e6820db2e9ad9b2c9c554d4a748b93e661031fc566befa"
+      "file:size": 12298623,
+      "file:checksum": "12206c436314efed95ba19dd1c1173ea9d2a32282a1975a755f8e063fd609bfbb6b1"
     },
     "source": {
       "href": "https://www.stlouis-mo.gov/data/upload/data-files/plumbing-permits.zip",
@@ -417,7 +417,7 @@
     }
   },
   "title": "Plumbing Permits",
-  "updated": "2026-08-05T17:48:01+00:00",
+  "updated": "2026-12-09T12:51:55+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",

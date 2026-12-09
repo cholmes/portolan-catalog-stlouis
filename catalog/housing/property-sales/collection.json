@@ -15,10 +15,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.31944177884856,
-          38.533583647301505,
-          -90.17909196943955,
-          38.773096408914235
+          -90.31943555901456,
+          38.53357652607961,
+          -90.17908577360657,
+          38.77308924033859
         ]
       ]
     },
@@ -162,8 +162,8 @@
       ],
       "title": "Property Sales (PMTiles)",
       "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
-      "file:size": 14441107,
-      "file:checksum": "122098554acf69f5c1d61d08668e7c3082468b8b68daf0a85136aa08d8b89ae39108"
+      "file:size": 14417857,
+      "file:checksum": "122081938be9ede3dfd994cdb32c3d7fc218007c667fb0512f137fc900fd748c3e49"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -173,8 +173,8 @@
       ],
       "title": "Property Sales rendered with the default style",
       "description": "The default style rendered over the collection's extent, for catalog browsing.",
-      "file:size": 399815,
-      "file:checksum": "122004eefc9fb5bfec29c8a67627584f9aa18556c3c0b1b9781540d5d3f0879de043"
+      "file:size": 440682,
+      "file:checksum": "1220484d6d05202ed60ab96183b95306427a3ec1b4041e6c868844d965b4d2ebb853"
     },
     "styles/default": {
       "href": "./styles/default.json",
@@ -230,7 +230,7 @@
       "title": "Property Sales joined to parcels (GeoParquet)",
       "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 191194,
+      "table:row_count": 191040,
       "table:columns": [
         {
           "name": "AsrParcelId",
@@ -268,8 +268,8 @@
           "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
         }
       ],
-      "file:size": 9907987,
-      "file:checksum": "12208ea0c8946f821c8139658d32c4f0b814861a6d34325c3f405f51381ec31ce7b3"
+      "file:size": 9900282,
+      "file:checksum": "12209bdb48adea51c595f648a9b259fe38791a65f5a9e9b9b2ffc4259c2c78de324b"
     },
     "source": {
       "href": "https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip",
@@ -284,7 +284,7 @@
     }
   },
   "title": "Property Sales",
-  "updated": "2026-08-05T01:04:57+00:00",
+  "updated": "2026-12-09T12:51:55+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",

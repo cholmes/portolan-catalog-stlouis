@@ -8,7 +8,7 @@ Mechanical permit information by property type, year, neighborhood, ward, and pr
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.31881187616641, 38.53498170097803, -90.18037932345507, 38.773096408914235]
+- **Bounding Box**: [-90.3188056564653, 38.534974579584286, -90.1803731280814, 38.77308924033859]
 
 ## Temporal Coverage
 
@@ -79,12 +79,12 @@ Mechanical permit information by property type, year, neighborhood, ward, and pr
 | File | Size | Checksum |
 |------|------|----------|
 | ./mechanical-permits.parquet | 4.2 MB | 1220220e6613... |
-| ./mechanical-permits.pmtiles | 10.7 MB | 1220443a5a77... |
+| ./mechanical-permits.pmtiles | 10.7 MB | 12206ae8988c... |
 | ./thumbnail.png | 391.6 KB | 12201051d41c... |
 | ./styles/default.json | 1.4 KB | 12203a6a7a0f... |
 | ./styles/style-recent.json | 1.0 KB | 122042891edb... |
 | ./styles/style-solid.json | 534 B | 12204341e887... |
-| ./mechanical-permits-joined.parquet | 5.6 MB | 12203f925daf... |
+| ./mechanical-permits-joined.parquet | 5.6 MB | 122066248fcf... |
 | https://www.stlouis-mo.gov/data/upload/data-files/mechanical-permits.zip | 6.3 MB | 122006a4b2d2... |
 
 ## Quick Start

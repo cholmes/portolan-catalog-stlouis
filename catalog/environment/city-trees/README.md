@@ -55,7 +55,7 @@ All mapped planting sites within the city for tree plantings managed by the Fore
 | ./styles/style-planting-sites.json | 1.3 KB | 12207585ec2c... |
 | ./styles/style-size.json | 1.5 KB | 1220448e4357... |
 | ./styles/style-species.json | 2.0 KB | 1220b8a56073... |
-| ./thumbnail.png | 386.0 KB | 12203e30b419... |
+| ./thumbnail.png | 386.2 KB | 122050ba5069... |
 | https://static.stlouis-mo.gov/open-data/FORESTRY/CITY_TREES.geojson | 72.7 MB | 12208b861999... |
 | https://static.stlouis-mo.gov/open-data/FORESTRY/CITY_TREES.zip | 12.5 MB | 1220c43fcd43... |
 

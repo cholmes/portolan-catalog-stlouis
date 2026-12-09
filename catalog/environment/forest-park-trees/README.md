@@ -76,7 +76,7 @@ Forest Park Trees data Mirrored from [the city's open data portal](https://www.s
 | ./styles/default.json | 851 B | 1220755bb30c... |
 | ./styles/style-condition.json | 1.8 KB | 122021f01285... |
 | ./styles/style-size.json | 1.5 KB | 122056623603... |
-| ./thumbnail.png | 514.7 KB | 1220425d563e... |
+| ./thumbnail.png | 810.6 KB | 1220e90fe686... |
 
 ## Quick Start
 

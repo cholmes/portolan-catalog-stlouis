@@ -5,12 +5,13 @@
  "department": "Building Commissioner",
  "source": "https://www.stlouis-mo.gov/data/upload/data-files/electrical-permits.zip",
  "source_type": "static",
- "synced": "2026-08-05T17:48:01+00:00",
+ "synced": "2026-12-09T12:51:55+00:00",
  "fetch": {
   "status": "ok",
   "file": "electrical-permits.zip",
-  "sha256": "99c361c3a6a627a33486e288cf780da1b25f6a29a7557521f69e587044b3ed23",
-  "bytes": 22666999,
+  "sha256": "509fae8bb1cb0321e48def4219bcabf6bd4860dc7d90cb4aaed317eedc6fdebc",
+  "bytes": 23231389,
+  "from_local_sources": true,
   "unpacked": [
    "1992.csv",
    "1993.csv",

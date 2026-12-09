@@ -198,11 +198,29 @@ def prepare_csb(dest: Path) -> None:
 
     Web-Mercator SRX/SRY become lon/lat; points outside the buffered city
     boundary (requires catalog/city-boundary to be assembled first) are
-    nulled but their rows kept. Assumes staging/csb-311-requests/data/csb/
-    holds encoding-normalized per-year CSVs merged to csb-merged.csv by
-    tools/fetch.py.
+    nulled but their rows kept. Reads the per-year CSVs the fetch step
+    unpacked into staging/csb-311-requests/data/csb/ and normalizes their
+    mixed encodings (utf-8 / cp1252) here, the same way the permit families
+    are handled above — nothing upstream of this writes csb-merged.csv.
     """
-    merged = dest.parent / "csb-merged.csv"
+    data = dest.parent
+    src_dir = data / "csb"
+    if not src_dir.is_dir():
+        raise RuntimeError(f"no unpacked 311 CSVs at {src_dir}; run fetch first")
+    norm = data / "csb-utf8"
+    norm.mkdir(exist_ok=True)
+    years = sorted(src_dir.glob("*.csv"))
+    if not years:
+        raise RuntimeError(f"no per-year CSVs under {src_dir}")
+    for fcsv in years:
+        raw = fcsv.read_bytes()
+        try:
+            txt = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            txt = raw.decode("cp1252", errors="replace")
+        (norm / fcsv.name).write_text(txt, encoding="utf-8")
+    print(f"  ↻ csb-311-requests: normalized {len(years)} yearly CSVs")
+    merged = norm / "*.csv"
     boundary = CATALOG / coll_rel("city-boundary") / "city-boundary.parquet"
     if not boundary.exists():
         raise RuntimeError("assemble city-boundary before csb-311-requests")
@@ -223,7 +241,8 @@ def prepare_csb(dest: Path) -> None:
                      THEN ST_X(ST_Transform(ST_Point(TRY_CAST(SRX AS DOUBLE), TRY_CAST(SRY AS DOUBLE)), 'EPSG:3857', 'EPSG:4326', always_xy := true)) END AS lon,
                 CASE WHEN TRY_CAST(SRX AS DOUBLE) IS NOT NULL AND TRY_CAST(SRY AS DOUBLE) IS NOT NULL AND TRY_CAST(SRX AS DOUBLE) <> 0
                      THEN ST_Y(ST_Transform(ST_Point(TRY_CAST(SRX AS DOUBLE), TRY_CAST(SRY AS DOUBLE)), 'EPSG:3857', 'EPSG:4326', always_xy := true)) END AS lat
-              FROM read_csv('{merged}', header=true, all_varchar=true)
+              FROM read_csv('{merged}', header=true, all_varchar=true,
+                            union_by_name=true, filename=false)
             )
           )
         ) TO '{dest}' (HEADER);

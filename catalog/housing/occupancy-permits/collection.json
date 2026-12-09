@@ -15,10 +15,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.31985270465584,
-          38.53498170097803,
-          -90.1783798868637,
-          38.77005402266487
+          -90.3198464846539,
+          38.534974579584286,
+          -90.17837369171596,
+          38.77004685460086
         ]
       ]
     },
@@ -31,7 +31,7 @@
       ]
     }
   },
-  "table:row_count": 76393,
+  "table:row_count": 76959,
   "table:columns": [
     {
       "name": "ADDRADJUSTED",
@@ -355,8 +355,8 @@
       ],
       "title": "Occupancy Permits (Parquet)",
       "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
-      "file:size": 7226566,
-      "file:checksum": "122038d953bca5f8465e85397e0575a186eb6721f4d4d01650db440bd6728c2fecb1"
+      "file:size": 7249165,
+      "file:checksum": "122066368e6b942cb5430af9101af75d476b062688707c5c1dd59d398e8665a5c355"
     },
     "occupancy-permits-tiles": {
       "href": "./occupancy-permits.pmtiles",
@@ -366,8 +366,8 @@
       ],
       "title": "Occupancy Permits (PMTiles)",
       "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
-      "file:size": 11480032,
-      "file:checksum": "122060527898d3c030f831861a0f5700d55658f2e0c61428661761a9edeb0f46b07e"
+      "file:size": 11560125,
+      "file:checksum": "1220046cb3b7aea01dca622651ba6ddd643a9c7b35318af3de1202e63eccc4eee314"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -377,8 +377,8 @@
       ],
       "title": "Occupancy Permits rendered with the default style",
       "description": "The default style rendered over the collection's extent, for catalog browsing.",
-      "file:size": 402325,
-      "file:checksum": "122072bae0566fdde9b8b3a194bd9924c446e0e4d4c02da2063b7ec56ef228e2f918"
+      "file:size": 455714,
+      "file:checksum": "1220b97b8e12929363344b1789095b07710cef381be104e60f5f05c4d5ef5804ad8e"
     },
     "styles/default": {
       "href": "./styles/default.json",
@@ -423,7 +423,7 @@
       "title": "Occupancy Permits joined to parcels (GeoParquet)",
       "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 76289,
+      "table:row_count": 76764,
       "table:columns": [
         {
           "name": "HANDLE",
@@ -460,8 +460,8 @@
           "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
         }
       ],
-      "file:size": 5673485,
-      "file:checksum": "12207103c6b5ff0696a249b2241ed833e935e5e94320a48fb21b82e0c21ab56487a4"
+      "file:size": 5700605,
+      "file:checksum": "1220fa126ced0616e25d9c67fd57033a7e9f1ef0cece492a1aabfb5074a1e004608c"
     },
     "source": {
       "href": "https://www.stlouis-mo.gov/data/upload/data-files/occupancy-permits.zip",
@@ -476,7 +476,7 @@
     }
   },
   "title": "Occupancy Permits",
-  "updated": "2026-08-05T17:48:01+00:00",
+  "updated": "2026-12-09T12:51:55+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",

@@ -53,7 +53,7 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 | File | Size | Checksum |
 |------|------|----------|
 | ./overture-divisions.parquet | 162.0 KB | 1220451a1345... |
-| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/divisions.pmtiles | 18.9 GB | - |
+| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/divisions.pmtiles | - | - |
 | ./styles/default.json | 2.9 KB | 12202fcb921d... |
 | ./styles/style-neighborhoods.json | 2.5 KB | 1220dae7f2c3... |
 | ./thumbnail.png | 365.2 KB | 1220a78a968a... |

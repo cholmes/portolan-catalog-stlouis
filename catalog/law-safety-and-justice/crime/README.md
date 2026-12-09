@@ -52,7 +52,7 @@ Downloadable NIBRS crime data published by the St. Louis Metropolitan Police Dep
 | ./styles/default.json | 1.7 KB | 122064c26483... |
 | ./styles/style-category.json | 2.0 KB | 122069865461... |
 | ./styles/style-firearm.json | 1.2 KB | 12203d45cd2a... |
-| ./thumbnail.png | 436.9 KB | 1220f307ff68... |
+| ./thumbnail.png | 441.3 KB | 1220e8033ea1... |
 | https://slmpd.org/wp-content/uploads/2024/03/2021-2023.csv | 41.4 MB | 122064ea4355... |
 | https://slmpd.org/wp-content/uploads/2024/03/January2024.csv | 1.4 MB | 1220dc14e9c3... |
 | https://slmpd.org/wp-content/uploads/2024/03/February2024.csv | 1.2 MB | 1220a826a72c... |

@@ -5,12 +5,13 @@
  "department": "Building Commissioner",
  "source": "https://www.stlouis-mo.gov/data/upload/data-files/occupancy-permits.zip",
  "source_type": "static",
- "synced": "2026-08-05T17:48:01+00:00",
+ "synced": "2026-12-09T12:51:55+00:00",
  "fetch": {
   "status": "ok",
   "file": "occupancy-permits.zip",
-  "sha256": "3522888dc6898c6f9e21799ec36bc3c145d5a304a81d5d442a0985b52e5048a0",
-  "bytes": 10408850,
+  "sha256": "7036107a6caf5db77ec29d4c725220a5dd24961e89bda1e39793a92f6bee3785",
+  "bytes": 10248863,
+  "from_local_sources": true,
   "unpacked": [
    "1991.csv",
    "1992.csv",

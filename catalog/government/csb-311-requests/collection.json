@@ -33,7 +33,8 @@
     {
       "rel": "describedby",
       "href": "./README.md",
-      "type": "text/markdown"
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "parent",
@@ -56,8 +57,8 @@
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "geoparquet:geometry_type": "Point",
-  "geoparquet:feature_count": 1477057,
-  "table:row_count": 1477057,
+  "geoparquet:feature_count": 1518085,
+  "table:row_count": 1518085,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -204,7 +205,7 @@
   ],
   "portolan:total_size_bytes": 268904224,
   "portolan:asset_count": 8,
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T12:36:18+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -279,8 +280,8 @@
       "href": "./csb-311-requests.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "CSB Service Requests (311) (GeoParquet)",
-      "file:size": 81370983,
-      "file:checksum": "122050da5a4fe0b535a5918214ce1365da2e5911f05a3937d973d718f1bb584fef33",
+      "file:size": 83652949,
+      "file:checksum": "12200fbb4172f903b78c12e5042d07e40e2d9d000399d104a7516c83ba3ab99bc846",
       "roles": [
         "data"
       ],
@@ -290,8 +291,8 @@
       "href": "./csb-311-requests.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "csb-311-requests (vector tiles)",
-      "file:size": 54986053,
-      "file:checksum": "122089ff9f7b02c36eeb89d6fd248ab9bb6b3a43eb16aa8f14a7e3cfd12d3403db38",
+      "file:size": 56599848,
+      "file:checksum": "1220666cbd18aa8cf93c2a7068a450ed6a438cd6814641bd41c337533dea29cb09fc",
       "roles": [
         "visual"
       ],
@@ -346,8 +347,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "CSB Service Requests (311) rendered with the default style",
-      "file:size": 378191,
-      "file:checksum": "1220dca6c18573ad0e30d26f1e826f6cd0f16c47c3c8ec22ae9c574e4b4e11220db6",
+      "file:size": 558482,
+      "file:checksum": "122009c091bfbb0e954398d1506930a312a18c81925e5882023fba422aadaada7287",
       "roles": [
         "thumbnail"
       ],

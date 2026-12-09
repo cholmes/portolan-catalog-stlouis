@@ -26,7 +26,7 @@ AGENTS.md with fields, quirks, and joins.
 ## Read this first
 
 - All geometry is WGS84 lon/lat (EPSG:4326).
-- `csb-311-requests` has 18,177 rows with NULL geometry — table counts ≠ map counts.
+- `csb-311-requests` has 18,244 rows with NULL geometry — table counts ≠ map counts.
 - Access-style booleans appear as 0/-1 (e.g. `parcels.VacantLot`: -1 = vacant).
 - No explicit data license is published by the city; each collection's
   `rel: license` link points at its portal page.

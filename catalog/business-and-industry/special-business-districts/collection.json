@@ -33,7 +33,8 @@
     {
       "rel": "describedby",
       "href": "./README.md",
-      "type": "text/markdown"
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "parent",

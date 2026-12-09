@@ -2,7 +2,7 @@
 
 Property tax records by parcel
 
-135,969 rows; tabular (no geometry).
+135,640 rows; tabular (no geometry).
 
 ## Access
 
@@ -43,4 +43,4 @@ gpio convert shapefile property-taxes-geo.parquet property-taxes.shp
 
 ## Provenance
 
-Mirror of [Property Taxes](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=3) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/prcl.zip. No explicit license is published — see the source page. Synced 2026-08-05T17:48:01+00:00.
+Mirror of [Property Taxes](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=3) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/prcl.zip. No explicit license is published — see the source page. Synced 2026-12-09T12:51:55+00:00.

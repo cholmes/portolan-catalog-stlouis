@@ -39,7 +39,7 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 | File | Size | Checksum |
 |------|------|----------|
 | ./overture-water.parquet | 468.9 KB | 1220f5d58e15... |
-| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles | 179.1 GB | - |
+| https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles | - | - |
 | ./styles/default.json | 3.4 KB | 1220a45e1ee2... |
 | ./styles/style-explorer.json | 1.1 KB | 12207dd11880... |
 | ./thumbnail.png | 389.9 KB | 1220c39bbeaf... |

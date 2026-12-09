@@ -43,4 +43,4 @@ gpio convert shapefile plumbing-permits-geo.parquet plumbing-permits.shp
 
 ## Provenance
 
-Mirror of [Plumbing Permits](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=53) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/plumbing-permits.zip. No explicit license is published — see the source page. Synced 2026-08-05T17:48:01+00:00.
+Mirror of [Plumbing Permits](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=53) from the City of St. Louis; source: https://www.stlouis-mo.gov/data/upload/data-files/plumbing-permits.zip. No explicit license is published — see the source page. Synced 2026-12-09T12:51:55+00:00.
