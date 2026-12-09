@@ -4,6 +4,8 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![property](https://img.shields.io/badge/property-blue) ![taxes](https://img.shields.io/badge/taxes-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32058220569718, 38.53308187377711, -90.17536578502329, 38.774362902635474]
@@ -63,7 +65,7 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 | RedevYearEnd | int64 |  |
 | RedevPhase2 | int64 |  |
 | RedevYearEnd2 | int64 |  |
-| VacantLot | int64 | 0/1 vacant-lot flag (see parcels.VacantLot). |
+| VacantLot | int64 | 0/1 vacant-lot flag (unlike parcels.VacantLot, which encodes the same flag as -1/0). |
 | SpecBusDist | int64 |  |
 | SpecBusDist2 | int64 |  |
 | SpecBusDist3 | int64 |  |
@@ -221,10 +223,10 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./property-taxes.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/property-taxes/property-taxes.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

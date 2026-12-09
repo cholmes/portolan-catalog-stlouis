@@ -4,6 +4,8 @@ Lead Service Line Inventory Feature Layer Service Mirrored from [the city's open
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![lead](https://img.shields.io/badge/lead-blue) ![service](https://img.shields.io/badge/service-blue) ![lines](https://img.shields.io/badge/lines-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3196726708832, 38.5340158845404, -90.1810161864447, 38.7645417490548]
@@ -38,15 +40,18 @@ Lead Service Line Inventory Feature Layer Service Mirrored from [the city's open
 | ./styles/city-renderer.json | 551 B | 1220f6a2278d... |
 | ./styles/default.json | 1.8 KB | 122090dd0be2... |
 | ./styles/style-customer-side.json | 1.7 KB | 1220e2ad8bc9... |
-| ./styles/style-material.json | 2.2 KB | 1220b6416e1b... |
+| ./styles/style-material.json | 2.0 KB | 12208e90bda8... |
 | ./thumbnail.png | 202.6 KB | 1220db71e624... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./lead-service-lines.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/lead-service-lines.parquet"
+urllib.request.urlretrieve(url, "lead-service-lines.parquet")
+gdf = gpd.read_parquet("lead-service-lines.parquet")
 print(gdf.head())
 ```
 

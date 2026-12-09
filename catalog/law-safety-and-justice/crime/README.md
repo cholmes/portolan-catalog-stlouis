@@ -4,6 +4,8 @@ Downloadable NIBRS crime data published by the St. Louis Metropolitan Police Dep
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![crime](https://img.shields.io/badge/crime-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.325252, 38.530218, -90.17843, 38.777615]
@@ -45,12 +47,12 @@ Downloadable NIBRS crime data published by the St. Louis Metropolitan Police Dep
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./crime.parquet | 10.4 MB | 122030b8ecad... |
-| ./crime.pmtiles | 5.3 MB | 122085d2f723... |
+| ./crime.parquet | 10.6 MB | 122063805059... |
+| ./crime.pmtiles | 5.8 MB | 12201feef727... |
 | ./styles/default.json | 1.7 KB | 122064c26483... |
 | ./styles/style-category.json | 2.0 KB | 122069865461... |
 | ./styles/style-firearm.json | 1.2 KB | 12203d45cd2a... |
-| ./thumbnail.png | 430.4 KB | 122073d5e0b2... |
+| ./thumbnail.png | 436.9 KB | 1220f307ff68... |
 | https://slmpd.org/wp-content/uploads/2024/03/2021-2023.csv | 41.4 MB | 122064ea4355... |
 | https://slmpd.org/wp-content/uploads/2024/03/January2024.csv | 1.4 MB | 1220dc14e9c3... |
 | https://slmpd.org/wp-content/uploads/2024/03/February2024.csv | 1.2 MB | 1220a826a72c... |
@@ -88,8 +90,11 @@ Downloadable NIBRS crime data published by the St. Louis Metropolitan Police Dep
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./crime.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/crime/crime.parquet"
+urllib.request.urlretrieve(url, "crime.parquet")
+gdf = gpd.read_parquet("crime.parquet")
 print(gdf.head())
 ```
 

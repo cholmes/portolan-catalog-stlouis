@@ -4,6 +4,8 @@ Forest Park Trees data Mirrored from [the city's open data portal](https://www.s
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![forest](https://img.shields.io/badge/forest-blue) ![park](https://img.shields.io/badge/park-blue) ![trees](https://img.shields.io/badge/trees-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.30422475374915, 38.62892262037322, -90.26397918128154, 38.64754437868794]
@@ -72,7 +74,7 @@ Forest Park Trees data Mirrored from [the city's open data portal](https://www.s
 | ./forest-park-trees.pmtiles | 8.7 MB | 12204572765d... |
 | ./styles/city-renderer.json | 1.4 KB | 1220a4fbaf0e... |
 | ./styles/default.json | 851 B | 1220755bb30c... |
-| ./styles/style-condition.json | 1.9 KB | 12204e292f1e... |
+| ./styles/style-condition.json | 1.8 KB | 122021f01285... |
 | ./styles/style-size.json | 1.5 KB | 122056623603... |
 | ./thumbnail.png | 514.7 KB | 1220425d563e... |
 
@@ -80,8 +82,11 @@ Forest Park Trees data Mirrored from [the city's open data portal](https://www.s
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./forest-park-trees.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/forest-park-trees.parquet"
+urllib.request.urlretrieve(url, "forest-park-trees.parquet")
+gdf = gpd.read_parquet("forest-park-trees.parquet")
 print(gdf.head())
 ```
 

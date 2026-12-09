@@ -5,6 +5,8 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 
 ![overture](https://img.shields.io/badge/overture-blue) ![overture-maps](https://img.shields.io/badge/overture--maps-blue) ![addresses](https://img.shields.io/badge/addresses-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![address](https://img.shields.io/badge/address-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3205182695672, 38.53199954005468, -90.16631356713408, 38.774346652337805]
@@ -45,8 +47,11 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./overture-addresses.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/overture-addresses.parquet"
+urllib.request.urlretrieve(url, "overture-addresses.parquet")
+gdf = gpd.read_parquet("overture-addresses.parquet")
 print(gdf.head())
 ```
 

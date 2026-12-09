@@ -2,7 +2,7 @@
 
 Tax sale parcels from SLDC.
 
-2,200 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+2,200 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

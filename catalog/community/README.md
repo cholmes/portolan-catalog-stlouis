@@ -2,9 +2,13 @@
 
 Neighborhoods, Marriage, Birth, Immigration, Support
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [community/neighborhood-organizations](neighborhood-organizations/)
+### [Neighborhood Organizations](neighborhood-organizations/README.md)
+
+Neighborhood Organizations as exported 6-20-20
 
 ## Coverage
 

@@ -4,6 +4,8 @@ Parcel-level vacancy indicators for St. Louis: vacant buildings, condemnations, 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![vacancy](https://img.shields.io/badge/vacancy-blue) ![composite](https://img.shields.io/badge/composite-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3170069711414, 38.5357964169723, -90.1790919682017, 38.7728451074772]
@@ -72,19 +74,22 @@ Parcel-level vacancy indicators for St. Louis: vacant buildings, condemnations, 
 | File | Size | Checksum |
 |------|------|----------|
 | ./vacancy-composite.parquet | 6.1 MB | 1220dd137697... |
-| ./vacancy-composite.pmtiles | 19.3 MB | 1220b92eac1d... |
+| ./vacancy-composite.pmtiles | 19.2 MB | 1220475f86ca... |
 | ./styles/city-renderer.json | 545 B | 12202c85b3ae... |
 | ./styles/default.json | 1.2 KB | 122007e90173... |
 | ./styles/style-source.json | 1.8 KB | 1220926cbf53... |
 | ./styles/style-year-built.json | 1.4 KB | 122017a8967b... |
-| ./thumbnail.png | 376.3 KB | 1220c8252c3a... |
+| ./thumbnail.png | 720.3 KB | 122010049ea1... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./vacancy-composite.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacancy-composite/vacancy-composite.parquet"
+urllib.request.urlretrieve(url, "vacancy-composite.parquet")
+gdf = gpd.read_parquet("vacancy-composite.parquet")
 print(gdf.head())
 ```
 

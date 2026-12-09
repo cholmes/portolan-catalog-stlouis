@@ -377,8 +377,8 @@
       "type": "application/vnd.mapbox.style+json",
       "title": "Tree condition",
       "description": "Condition rating from Excellent (dark green) to Dead (red).",
-      "file:size": 1946,
-      "file:checksum": "12204e292f1ea21c25ba264aaba8c928c2a5df5ef70092806f447342eb762f907922",
+      "file:size": 1858,
+      "file:checksum": "122021f01285a9abfc415942ab777629a00e48465d51c998323d7dc873d2c19163fc",
       "roles": [
         "style"
       ]

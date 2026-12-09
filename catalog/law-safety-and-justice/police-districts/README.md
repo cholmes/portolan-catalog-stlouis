@@ -4,6 +4,8 @@ GIS data for police district boundaries Mirrored from [the city's open data port
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![police](https://img.shields.io/badge/police-blue) ![districts](https://img.shields.io/badge/districts-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3201970937837, 38.53255684122102, -90.17627181427606, 38.7742449374275]
@@ -42,8 +44,11 @@ GIS data for police district boundaries Mirrored from [the city's open data port
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./police-districts.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/police-districts/police-districts.parquet"
+urllib.request.urlretrieve(url, "police-districts.parquet")
+gdf = gpd.read_parquet("police-districts.parquet")
 print(gdf.head())
 ```
 

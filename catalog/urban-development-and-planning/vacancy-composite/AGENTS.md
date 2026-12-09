@@ -2,7 +2,7 @@
 
 Parcel-level vacancy indicators for St. Louis: vacant buildings, condemnations, tax delinquency, LRA ownership, and private vacancy, compiled by SLDC.
 
-20,694 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+20,694 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

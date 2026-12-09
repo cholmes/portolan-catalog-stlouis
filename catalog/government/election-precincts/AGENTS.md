@@ -2,7 +2,7 @@
 
 Wards & current election precincts for the City of St. Louis.
 
-209 rows; geometry: Polygon (WGS84 lon/lat unless noted).
+209 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

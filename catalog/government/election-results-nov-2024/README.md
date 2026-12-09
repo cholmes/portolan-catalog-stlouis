@@ -4,6 +4,8 @@ This is the detailed vote extract (dve) from the November 5, 2024, General Munic
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![election](https://img.shields.io/badge/election-blue) ![results](https://img.shields.io/badge/results-blue) ![nov](https://img.shields.io/badge/nov-blue) ![2024](https://img.shields.io/badge/2024-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051059298894, 38.532024890458636, -90.16636362934655, 38.774375299544545]
@@ -71,10 +73,10 @@ This is the detailed vote extract (dve) from the November 5, 2024, General Munic
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./election-results-nov-2024.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/election-results-nov-2024.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

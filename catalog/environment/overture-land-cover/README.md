@@ -5,6 +5,8 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 
 ![overture](https://img.shields.io/badge/overture-blue) ![overture-maps](https://img.shields.io/badge/overture--maps-blue) ![base](https://img.shields.io/badge/base-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![land-cover](https://img.shields.io/badge/land--cover-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051856117901, 38.53199630293254, -90.16630892212817, 38.77434671879855]
@@ -32,15 +34,18 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 |------|------|----------|
 | ./overture-land-cover.parquet | 644.0 KB | 12202b8961d7... |
 | https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles | 179.1 GB | - |
-| ./styles/default.json | 1.9 KB | 12204a3e24e2... |
-| ./thumbnail.png | 366.6 KB | 122054ac21ce... |
+| ./styles/default.json | 1.8 KB | 1220cf72dbd0... |
+| ./thumbnail.png | 432.0 KB | 12204dda751c... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./overture-land-cover.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-land-cover/overture-land-cover.parquet"
+urllib.request.urlretrieve(url, "overture-land-cover.parquet")
+gdf = gpd.read_parquet("overture-land-cover.parquet")
 print(gdf.head())
 ```
 

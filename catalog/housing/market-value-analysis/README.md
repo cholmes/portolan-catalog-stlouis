@@ -4,6 +4,8 @@ The Market Value Analysis (MVA) is an in-depth study and mapping of a community'
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![market](https://img.shields.io/badge/market-blue) ![value](https://img.shields.io/badge/value-blue) ![analysis](https://img.shields.io/badge/analysis-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3205212204446, 38.5320191205876, -90.1667231932123, 38.7742951688267]
@@ -69,8 +71,11 @@ The Market Value Analysis (MVA) is an in-depth study and mapping of a community'
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./market-value-analysis.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/market-value-analysis/market-value-analysis.parquet"
+urllib.request.urlretrieve(url, "market-value-analysis.parquet")
+gdf = gpd.read_parquet("market-value-analysis.parquet")
 print(gdf.head())
 ```
 

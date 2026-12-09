@@ -29,7 +29,7 @@ Federal or third-party data, not the city's — see the description. GEOID join 
 
 ## Joins
 
-acs-block-groups.tract = geoid; cdc-places.geoid = geoid.
+acs-block-groups.tract = geoid; cdc-places.geoid = geoid. The us-census-catalog registry mirror's tracts/tract-* collections carry the same indicators for all ~85k US tracts under the same `geoid` — the national context for any city value (demographics group AGENTS.md has a validated percentile query).
 
 ## Links
 

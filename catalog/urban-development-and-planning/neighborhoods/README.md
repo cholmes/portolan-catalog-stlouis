@@ -4,6 +4,8 @@ ESRI shapefiles for city neighborhoods Mirrored from [the city's open data porta
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![neighborhoods](https://img.shields.io/badge/neighborhoods-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3204988703377, 38.53298868754094, -90.17505144558082, 38.77434508151282]
@@ -43,8 +45,11 @@ ESRI shapefiles for city neighborhoods Mirrored from [the city's open data porta
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./neighborhoods.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/neighborhoods/neighborhoods.parquet"
+urllib.request.urlretrieve(url, "neighborhoods.parquet")
+gdf = gpd.read_parquet("neighborhoods.parquet")
 print(gdf.head())
 ```
 

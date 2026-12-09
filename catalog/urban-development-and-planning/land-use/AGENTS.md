@@ -2,7 +2,7 @@
 
 Strategic land use (SLUP),parcel, and zoning data
 
-11,567 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+11,567 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

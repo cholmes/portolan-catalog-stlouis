@@ -54,7 +54,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "Polygon",
   "geoparquet:feature_count": 98,
   "table:row_count": 98,
   "table:primary_geometry": "geometry",
@@ -328,5 +327,9 @@
       "file:checksum": "12209f4eb7de3135b20e9edcfff5ae418001218fd30660883e5e339c9f6afeba0976",
       "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
     }
-  }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ]
 }

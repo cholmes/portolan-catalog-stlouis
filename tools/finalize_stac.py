@@ -1048,6 +1048,13 @@ def finalize_root() -> None:
     # same SVG the data browser uses for its wordmark and favicon.
     ensure_link(links, "icon", "./_assets/fleur-de-lis.svg", "image/svg+xml",
                 "City of St. Louis")
+    # The repository that builds this catalog, and where to report problems.
+    ensure_link(links, "vcs",
+                "https://github.com/cholmes/portolan-catalog-stlouis",
+                "text/html", "Source repository (pipeline and metadata)")
+    ensure_link(links, "issues",
+                "https://github.com/cholmes/portolan-catalog-stlouis/issues",
+                "text/html", "Report a problem with this catalog")
     # children are the department catalogs
     links = [l for l in links if l["rel"] != "child"]
     for g in GROUPS:
@@ -1087,6 +1094,49 @@ def finalize_group(group: str) -> None:
     f.write_text(json.dumps(cat, indent=2) + "\n")
 
 
+def fix_geometry_types() -> None:
+    """Make geoparquet:geometry_type agree with the parquet it describes.
+
+    `portolan add` collapses the parquet geo metadata's geometry_types list
+    to its first element (portolan-cli metadata/geoparquet.py), which
+    labeled six mixed-geometry Overture collections "LineString" while the
+    data is mostly polygons and points. For a single-type file keep the
+    scalar; for a mixed file replace it with the full list under
+    geoparquet:geometry_types, read from the file's own geo metadata.
+    """
+    import pyarrow.parquet as pq_mod
+    for f in sorted(CATALOG.glob("*/*/collection.json")):
+        coll = json.loads(f.read_text())
+        if "geoparquet:geometry_type" not in coll and \
+                "geoparquet:geometry_types" not in coll:
+            continue
+        pq = f.parent / f"{f.parent.name}.parquet"
+        if not pq.exists():
+            continue
+        md = pq_mod.read_schema(pq).metadata or {}
+        if b"geo" not in md:
+            continue
+        geo = json.loads(md[b"geo"])
+        col = geo.get("columns", {}).get(geo.get("primary_column", "geometry"), {})
+        types = sorted(col.get("geometry_types") or [])
+        if not types:
+            continue
+        before = (coll.get("geoparquet:geometry_type"),
+                  coll.get("geoparquet:geometry_types"))
+        if len(types) == 1:
+            coll["geoparquet:geometry_type"] = types[0]
+            coll.pop("geoparquet:geometry_types", None)
+        else:
+            coll.pop("geoparquet:geometry_type", None)
+            coll["geoparquet:geometry_types"] = types
+        after = (coll.get("geoparquet:geometry_type"),
+                 coll.get("geoparquet:geometry_types"))
+        if before != after:
+            f.write_text(json.dumps(coll, indent=2) + "\n")
+            print(f"✓ geometry types: {f.parent.name} -> "
+                  f"{after[0] or ', '.join(after[1])}")
+
+
 def main() -> None:
     for cid in TABULAR:
         build_tabular(cid)
@@ -1098,6 +1148,7 @@ def main() -> None:
     for group in GROUPS:
         finalize_group(group)
     finalize_root()
+    fix_geometry_types()
 
 
 if __name__ == "__main__":

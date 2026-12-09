@@ -21,6 +21,23 @@ relevant open data. Explore it in the
 or query any file directly with DuckDB — no download needed. Not an
 official city service.
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
+## Collections
+
+- [Urban Development and Planning](urban-development-and-planning/README.md) — 14 collections
+- [Government](government/README.md) — 9 collections
+- [Housing](housing/README.md) — 7 collections
+- [Business and Industry](business-and-industry/README.md) — 8 collections
+- [Transportation, Infrastructure, and Utilities](transportation-infrastructure-and-utilities/README.md) — 7 collections
+- [Law, Safety, and Justice](law-safety-and-justice/README.md) — 4 collections
+- [Environment](environment/README.md) — 7 collections
+- [Leisure and Culture](leisure-and-culture/README.md) — 1 collection
+- [Health](health/README.md) — 2 collections
+- [Community](community/README.md) — 1 collection
+- [Education and Training](education-and-training/README.md) — 1 collection
+- [Demographics](demographics/README.md) — 6 collections
+
 ## Source
 
 [https://www.stlouis-mo.gov/data/](https://www.stlouis-mo.gov/data/)

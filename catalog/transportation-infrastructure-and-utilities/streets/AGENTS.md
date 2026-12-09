@@ -2,7 +2,7 @@
 
 City street GIS data
 
-19,858 rows; geometry: MultiLineString (WGS84 lon/lat unless noted).
+19,858 rows; geometry: mixed — LineString, MultiLineString (WGS84 lon/lat unless noted).
 
 ## Access
 

@@ -26,6 +26,13 @@ Full schema: `table:columns` in collection.json.
 
 134,588 records = trees AND empty planting sites; filter COMMON <> 'Vacant' for actual trees.
 
+<!-- claim-check
+SELECT 'vacant planting sites no longer 30,935' AS drifted
+FROM (SELECT count(*) FILTER (COMMON = 'Vacant') AS v
+      FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/city-trees.parquet')
+WHERE v <> 30935;
+-->
+
 ## Joins
 
 Address fields (STREET_NUM, STREET) join loosely to parcel situs addresses.

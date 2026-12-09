@@ -29,7 +29,7 @@ CDC model-based small-area estimates, not direct measurements of St. Louis resid
 
 ## Joins
 
-geoid = acs-tracts.geoid = acs-block-groups.tract.
+geoid = acs-tracts.geoid = acs-block-groups.tract. The national tract release this extract comes from is also on the registry: us-federal-data/health/places_tract (data.source.coop/portolan-mirrors/us-federal-data) — same measures, every US tract, for national comparison.
 
 ## Links
 

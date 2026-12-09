@@ -2,7 +2,7 @@
 
 Land Reutilization Authority data and search.
 
-9,467 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+9,467 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 
@@ -25,6 +25,13 @@ Full schema: `table:columns` in collection.json.
 ## Quirks
 
 The source service layer contains every city parcel with an LRA flag; this collection is the LRA='YES' subset (9,467).
+
+<!-- claim-check
+SELECT 'LRA counts drifted from 9,467 rows / 8,762 Available' AS drifted
+FROM (SELECT count(*) AS n, count(*) FILTER (Status = 'Available') AS a
+      FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/lra-property.parquet')
+WHERE n <> 9467 OR a <> 8762;
+-->
 
 ## Joins
 

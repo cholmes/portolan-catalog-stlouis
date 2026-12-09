@@ -4,6 +4,8 @@ Community improvement districts (CIDs) within the City of Saint Louis. CIDs are 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![community](https://img.shields.io/badge/community-blue) ![improvement](https://img.shields.io/badge/improvement-blue) ![districts](https://img.shields.io/badge/districts-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.30713731553881, 38.533567987293786, -90.17536578387251, 38.77397279793857]
@@ -62,8 +64,11 @@ Community improvement districts (CIDs) within the City of Saint Louis. CIDs are 
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./community-improvement-districts.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/community-improvement-districts.parquet"
+urllib.request.urlretrieve(url, "community-improvement-districts.parquet")
+gdf = gpd.read_parquet("community-improvement-districts.parquet")
 print(gdf.head())
 ```
 

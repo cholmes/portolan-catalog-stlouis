@@ -54,7 +54,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "Polygon",
   "geoparquet:feature_count": 1440,
   "table:row_count": 1440,
   "table:primary_geometry": "geometry",
@@ -783,5 +782,9 @@
   },
   "keywords": [
     "St. Louis Development Corporation"
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
   ]
 }

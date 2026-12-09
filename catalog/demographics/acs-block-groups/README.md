@@ -5,6 +5,8 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 ![census](https://img.shields.io/badge/census-blue) ![acs](https://img.shields.io/badge/acs-blue) ![demographics](https://img.shields.io/badge/demographics-blue) ![income](https://img.shields.io/badge/income-blue) ![poverty](https://img.shields.io/badge/poverty-blue) ![equity](https://img.shields.io/badge/equity-blue) ![block-groups](https://img.shields.io/badge/block--groups-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051589533225, 38.532001591520135, -90.16671561256314, 38.77428387126793]
@@ -118,8 +120,11 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./acs-block-groups.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-block-groups/acs-block-groups.parquet"
+urllib.request.urlretrieve(url, "acs-block-groups.parquet")
+gdf = gpd.read_parquet("acs-block-groups.parquet")
 print(gdf.head())
 ```
 

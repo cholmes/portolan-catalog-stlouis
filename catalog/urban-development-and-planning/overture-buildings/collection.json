@@ -74,7 +74,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "MultiPolygon",
   "geoparquet:feature_count": 194132,
   "table:row_count": 194132,
   "table:primary_geometry": "geometry",
@@ -346,5 +345,9 @@
       ],
       "url": "https://github.com/cholmes/portolan-catalog-stlouis"
     }
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
   ]
 }

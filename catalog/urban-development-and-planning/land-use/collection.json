@@ -61,7 +61,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "MultiPolygon",
   "geoparquet:feature_count": 11567,
   "table:row_count": 11567,
   "table:primary_geometry": "geometry",
@@ -285,8 +284,8 @@
       "type": "application/vnd.mapbox.style+json",
       "title": "Strategic land use categories",
       "description": "The Strategic Land Use Plan by its category codes (NPA neighborhood preservation is the bulk; the source publishes codes only).",
-      "file:size": 1808,
-      "file:checksum": "1220eb78407e7283641716973eeecb934d48506c489f2c8f601ab0e4ddce33b07414",
+      "file:size": 1802,
+      "file:checksum": "1220ed8edd567e2395837e30f6e8547c485668288740100f54343ef9be96707f1d6c",
       "roles": [
         "default",
         "style"
@@ -318,8 +317,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Strategic Land Use Plan rendered with the default style",
-      "file:size": 398440,
-      "file:checksum": "12207f5aad9c64001ca10508c00cb4f4c1cec1ace904e7abf4b9099d982343c95fd2",
+      "file:size": 476957,
+      "file:checksum": "12203f9f50b041ce72ad997a5e2e8286eb7e0c6bafc5ba0af598f96cab34ab43cd0f",
       "roles": [
         "thumbnail"
       ],
@@ -336,5 +335,9 @@
       "file:checksum": "1220aea74851f252d90c013786eed115539afc505e6ef4406e1f666354b521c3c4e5",
       "description": "The 2019 SLUP shapefiles. The collection itself mirrors the 2025 plan from the live service. The city's own alternate distribution of this layer. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
     }
-  }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ]
 }

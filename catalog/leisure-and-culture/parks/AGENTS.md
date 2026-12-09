@@ -2,7 +2,7 @@
 
 A database containing information on city parks, park amenities, and amenity attributes
 
-117 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+117 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 
@@ -20,6 +20,10 @@ PMTiles for maps: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/l
 - `NEW_CLASS` — park classification
 
 Full schema: `table:columns` in collection.json.
+
+## Joins
+
+Spatial: ST_Within against neighborhoods or wards; city-trees LOCATION_TYPE = 'Park' points fall inside these polygons.
 
 ## Links
 

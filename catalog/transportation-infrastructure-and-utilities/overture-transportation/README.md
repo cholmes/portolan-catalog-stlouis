@@ -5,6 +5,8 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 
 ![overture](https://img.shields.io/badge/overture-blue) ![overture-maps](https://img.shields.io/badge/overture--maps-blue) ![transportation](https://img.shields.io/badge/transportation-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![segment](https://img.shields.io/badge/segment-blue) ![connector](https://img.shields.io/badge/connector-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051856117901, 38.53199630293254, -90.16630892212817, 38.77434671879855]
@@ -56,8 +58,11 @@ Unlike everything else in this catalog, this is **not** City of St. Louis data: 
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./overture-transportation.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/overture-transportation.parquet"
+urllib.request.urlretrieve(url, "overture-transportation.parquet")
+gdf = gpd.read_parquet("overture-transportation.parquet")
 print(gdf.head())
 ```
 

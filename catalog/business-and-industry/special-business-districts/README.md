@@ -4,6 +4,8 @@ Special business districts (SBDs) within the City of Saint Louis. SBDs are estab
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![special](https://img.shields.io/badge/special-blue) ![business](https://img.shields.io/badge/business-blue) ![districts](https://img.shields.io/badge/districts-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31400838630158, 38.562378757005, -90.18091048460606, 38.716173826575705]
@@ -60,8 +62,11 @@ Special business districts (SBDs) within the City of Saint Louis. SBDs are estab
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./special-business-districts.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/special-business-districts.parquet"
+urllib.request.urlretrieve(url, "special-business-districts.parquet")
+gdf = gpd.read_parquet("special-business-districts.parquet")
 print(gdf.head())
 ```
 

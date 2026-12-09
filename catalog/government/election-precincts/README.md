@@ -4,6 +4,8 @@ Wards & current election precincts for the City of St. Louis. Mirrored from [the
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![election](https://img.shields.io/badge/election-blue) ![precincts](https://img.shields.io/badge/precincts-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051059298894, 38.532024890458636, -90.16636362934655, 38.774375299544545]
@@ -38,8 +40,11 @@ Wards & current election precincts for the City of St. Louis. Mirrored from [the
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./election-precincts.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-precincts/election-precincts.parquet"
+urllib.request.urlretrieve(url, "election-precincts.parquet")
+gdf = gpd.read_parquet("election-precincts.parquet")
 print(gdf.head())
 ```
 

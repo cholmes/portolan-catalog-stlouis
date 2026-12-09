@@ -378,8 +378,8 @@
       "type": "application/vnd.mapbox.style+json",
       "title": "By school system",
       "description": "Colored by the source's school-system field.",
-      "file:size": 1472,
-      "file:checksum": "122070582846a9c536624d1f3ee1508c31124d800a4f56687078de2d848c4b6983d8",
+      "file:size": 1572,
+      "file:checksum": "1220171b1fa2d330a4ed1e90f1901b705092181694205f75240de981c153e8bcec81",
       "roles": [
         "style"
       ]

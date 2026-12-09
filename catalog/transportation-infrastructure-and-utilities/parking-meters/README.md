@@ -4,6 +4,8 @@ Parking meters from the Streets Division parking services map. Mirrored from [th
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![parking](https://img.shields.io/badge/parking-blue) ![meters](https://img.shields.io/badge/meters-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.30092499999995, 38.58927600000004, -90.18351699999994, 38.66198300000008]
@@ -52,8 +54,11 @@ Parking meters from the Streets Division parking services map. Mirrored from [th
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./parking-meters.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/parking-meters.parquet"
+urllib.request.urlretrieve(url, "parking-meters.parquet")
+gdf = gpd.read_parquet("parking-meters.parquet")
 print(gdf.head())
 ```
 

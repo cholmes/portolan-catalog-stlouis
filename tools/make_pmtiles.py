@@ -61,7 +61,12 @@ TILING = {
         "columns": ["address", "utilmaterial_desc", "utilstatus_desc",
                     "custmaterial_desc", "custstatus_desc",
                     "utilsource", "custsource"]},
-    "vacancy-composite": {"maxzoom": 15, "cap": 800_000, "columns": None},
+    # Coalesce, not drop: 20k tiny parcel polygons blow the tile cap at the
+    # full-city zooms, and --drop-densest-as-needed erased all but a few
+    # specks from the first view. Merging neighbors keeps the vacancy
+    # crescent visible at every zoom.
+    "vacancy-composite": {"maxzoom": 15, "cap": 800_000, "columns": None,
+                          "drop": "--coalesce-densest-as-needed"},
     "land-use": {"maxzoom": 15, "cap": 800_000, "columns": None},
     # Full parquet holds all 24 yearly snapshots (3.1M rows); tiles carry
     # 5-year snapshots only, or 24 overlapping fabrics turn to soup.
@@ -110,7 +115,7 @@ def make(coll_id: str) -> None:
               "-l", coll_id,
               "-Z", "0", "-z", str(cfg["maxzoom"]),
               f"--maximum-tile-bytes={cfg['cap']}",
-              "--drop-densest-as-needed",
+              cfg.get("drop", "--drop-densest-as-needed"),
               "--no-simplification-of-shared-nodes",
               f"--attribution={attribution}"]
     for col in cfg["columns"] or []:

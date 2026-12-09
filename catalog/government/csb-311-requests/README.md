@@ -4,6 +4,8 @@ The Citizens' Service Bureau (CSB) is the customer service department for the Ci
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![csb](https://img.shields.io/badge/csb-blue) ![311](https://img.shields.io/badge/311-blue) ![requests](https://img.shields.io/badge/requests-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3196727, 38.5338176, -90.1808012, 38.7741115]
@@ -63,8 +65,11 @@ The Citizens' Service Bureau (CSB) is the customer service department for the Ci
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./csb-311-requests.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/csb-311-requests.parquet"
+urllib.request.urlretrieve(url, "csb-311-requests.parquet")
+gdf = gpd.read_parquet("csb-311-requests.parquet")
 print(gdf.head())
 ```
 

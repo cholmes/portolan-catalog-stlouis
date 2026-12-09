@@ -4,7 +4,7 @@ Land features from the Overture base theme: representations of physical land sur
 
 Unlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-07-22.0. The map tiles reference Overture's own global PMTiles for release 2026-11-18.0 — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/) — because Overture removes older tile builds from its bucket. The map can therefore show slightly newer features than the extract.
 
-64,469 rows; geometry: LineString (WGS84 lon/lat unless noted).
+64,469 rows; geometry: mixed — LineString, MultiPolygon, Point, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

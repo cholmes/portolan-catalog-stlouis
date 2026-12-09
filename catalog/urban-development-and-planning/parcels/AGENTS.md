@@ -2,7 +2,7 @@
 
 Current and historic parcel data
 
-134,362 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+134,362 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

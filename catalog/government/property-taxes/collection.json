@@ -236,7 +236,7 @@
     {
       "name": "VacantLot",
       "type": "int64",
-      "description": "0/1 vacant-lot flag (see parcels.VacantLot)."
+      "description": "0/1 vacant-lot flag (unlike parcels.VacantLot, which encodes the same flag as -1/0)."
     },
     {
       "name": "SpecBusDist",

@@ -4,6 +4,8 @@ Boundaries of City of St. Louis wards Mirrored from [the city's open data portal
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![wards](https://img.shields.io/badge/wards-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051499970312, 38.53201199995981, -90.16627099969693, 38.774368000291375]
@@ -295,8 +297,11 @@ Boundaries of City of St. Louis wards Mirrored from [the city's open data portal
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./wards.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/wards.parquet"
+urllib.request.urlretrieve(url, "wards.parquet")
+gdf = gpd.read_parquet("wards.parquet")
 print(gdf.head())
 ```
 

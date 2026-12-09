@@ -4,6 +4,8 @@ City street GIS data Mirrored from [the city's open data portal](https://www.stl
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![streets](https://img.shields.io/badge/streets-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31916903735433, 38.53323504055748, -90.16789351152435, 38.774692111816165]
@@ -105,8 +107,11 @@ City street GIS data Mirrored from [the city's open data portal](https://www.stl
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./streets.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/streets/streets.parquet"
+urllib.request.urlretrieve(url, "streets.parquet")
+gdf = gpd.read_parquet("streets.parquet")
 print(gdf.head())
 ```
 

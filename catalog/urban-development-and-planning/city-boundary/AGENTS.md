@@ -17,7 +17,7 @@ Full schema: `table:columns` in collection.json.
 
 ## Quirks
 
-One polygon. St. Louis is an independent city — inside no county since 1876.
+One polygon. St. Louis is an independent city — inside no county since 1876; its county-equivalent FIPS is 29510, the key into any national county-level dataset.
 
 ## Links
 

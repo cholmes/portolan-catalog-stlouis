@@ -2,7 +2,7 @@
 
 Floods Controls
 
-71 rows; geometry: LineString (WGS84 lon/lat unless noted).
+71 rows; geometry: mixed — LineString, Point (WGS84 lon/lat unless noted).
 
 ## Access
 

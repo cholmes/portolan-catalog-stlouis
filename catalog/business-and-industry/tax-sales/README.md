@@ -4,6 +4,8 @@ Tax sale parcels from SLDC. Mirrored from [the city's open data portal](https://
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![tax](https://img.shields.io/badge/tax-blue) ![sales](https://img.shields.io/badge/sales-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31475414516635, 38.5393093116633, -90.18394760049364, 38.741245019881234]
@@ -51,8 +53,11 @@ Tax sale parcels from SLDC. Mirrored from [the city's open data portal](https://
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./tax-sales.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/tax-sales.parquet"
+urllib.request.urlretrieve(url, "tax-sales.parquet")
+gdf = gpd.read_parquet("tax-sales.parquet")
 print(gdf.head())
 ```
 

@@ -4,6 +4,8 @@ Strategic land use (SLUP),parcel, and zoning data Mirrored from [the city's open
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![land](https://img.shields.io/badge/land-blue) ![use](https://img.shields.io/badge/use-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3205682511757, 38.5332830931291, -90.1751264641654, 38.7743467187954]
@@ -49,18 +51,21 @@ Strategic land use (SLUP),parcel, and zoning data Mirrored from [the city's open
 | ./land-use.parquet | 5.3 MB | 1220dfbfaa37... |
 | ./land-use.pmtiles | 8.0 MB | 1220aef68863... |
 | ./styles/city-renderer.json | 542 B | 12204baffe53... |
-| ./styles/default.json | 1.8 KB | 1220eb78407e... |
+| ./styles/default.json | 1.8 KB | 1220ed8edd56... |
 | ./styles/style-amendments.json | 1.2 KB | 1220021c03a0... |
 | ./styles/style-boundaries.json | 462 B | 122028fc3221... |
-| ./thumbnail.png | 389.1 KB | 12207f5aad9c... |
+| ./thumbnail.png | 465.8 KB | 12203f9f50b0... |
 | https://www.stlouis-mo.gov/data/upload/data-files/SLUPShapefiles2019.zip | 4.4 MB | 1220aea74851... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./land-use.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/land-use.parquet"
+urllib.request.urlretrieve(url, "land-use.parquet")
+gdf = gpd.read_parquet("land-use.parquet")
 print(gdf.head())
 ```
 

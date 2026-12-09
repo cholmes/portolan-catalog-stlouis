@@ -5,6 +5,8 @@ This is a tabular collection with no geometry: join `home_geoid` or `work_geoid`
 
 ![census](https://img.shields.io/badge/census-blue) ![lehd](https://img.shields.io/badge/lehd-blue) ![lodes](https://img.shields.io/badge/lodes-blue) ![commutes](https://img.shields.io/badge/commutes-blue) ![origin-destination](https://img.shields.io/badge/origin--destination-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.320522, 38.531907, -90.166409, 38.774362]
@@ -36,10 +38,10 @@ This is a tabular collection with no geometry: join `home_geoid` or `work_geoid`
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./lodes-commutes.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-commutes/lodes-commutes.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

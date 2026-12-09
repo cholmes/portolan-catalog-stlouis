@@ -4,6 +4,8 @@ Neighborhood Organizations as exported 6-20-20 Mirrored from [the city's open da
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![neighborhood](https://img.shields.io/badge/neighborhood-blue) ![organizations](https://img.shields.io/badge/organizations-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3204926500021, 38.5330161000027, -90.1750452510021, 38.7743379120027]
@@ -65,8 +67,11 @@ Neighborhood Organizations as exported 6-20-20 Mirrored from [the city's open da
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./neighborhood-organizations.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/neighborhood-organizations.parquet"
+urllib.request.urlretrieve(url, "neighborhood-organizations.parquet")
+gdf = gpd.read_parquet("neighborhood-organizations.parquet")
 print(gdf.head())
 ```
 

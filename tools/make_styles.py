@@ -1007,11 +1007,12 @@ LSLI_STATUS = match("utilstatus_desc", {
 LSLI_CUST = match("custstatus_desc", {
     "Lead": RED, "Galvanized Requiring Replacement": ORANGE,
     "Non-Lead": GREEN, "Unknown": GRAY}, LIGHT)
+# Only the materials the inventory actually records — no Polyethylene or
+# Asbestos Cement rows exist in the data.
 LSLI_MAT = match("utilmaterial_desc", {
     "Lead": RED, "Galvanized Pipe": ORANGE, "Copper": GREEN,
     "Ductile Iron": "#4a9d9c", "Cast Iron": "#7c5295",
-    "Polyvinyl Chloride": LIGHTBLUE, "Polyethylene": "#a6c96a",
-    "Asbestos Cement": "#8b6f5e", "Brass": "#c98bab",
+    "Polyvinyl Chloride": LIGHTBLUE, "Brass": "#c98bab",
     "Unknown": GRAY}, LIGHT)
 emit("lead-service-lines", "default", style(
     "lead-service-lines", "Utility-side service line status",
@@ -1094,10 +1095,12 @@ emit("vacancy-composite", "style-year-built", style(
     [fill("vacancy-composite", VAC_YEAR, 0.75, "#FFFFFF")], legend=VAC_YEAR))
 
 # land-use — 11,567 SLUP polygons
+# The data's SLUP_LATES codes include OA and RCA (not OGPA/SPCA, which
+# never occur); the source publishes codes only, so codes are the labels.
 SLUP = match("SLUP_LATES", {
     "NPA": "#a6c96a", "NCA": GREEN, "NDA": "#3f6600", "IPDA": "#7c5295",
     "SMUA": ORANGE, "BIPA": "#e8c46a", "BIDA": "#d0752e", "ROSPDA": "#4a9d9c",
-    "OGPA": "#88b8a3", "SPCA": LIGHTBLUE}, GRAY)
+    "OA": "#88b8a3", "RCA": LIGHTBLUE}, GRAY)
 emit("land-use", "default", style(
     "land-use", "Strategic land use categories",
     "The Strategic Land Use Plan by its category codes (NPA neighborhood "
@@ -1116,7 +1119,7 @@ emit("land-use", "style-boundaries", style(
 
 # forest-park-trees — 15,450 trees
 FP_COND = match("Condition", {
-    "Excellent": "#1a6b1a", "Very Good": "#2e8b2e", "Good": GREEN,
+    "Excellent": "#1a6b1a", "Good": GREEN,
     "Fair": "#c9c93e", "Poor": ORANGE, "Critical": "#d05f27",
     "Dead": RED, "Stump": "#8b6f5e"}, LIGHT)
 FP_SIZE = step("DBH", "#c8e6c9", [6, "#8fce8f", 15, GREEN, 30, "#2d6a2d"])
@@ -1138,8 +1141,12 @@ emit("forest-park-trees", "style-size", style(
             stroke="#FFFFFF")], legend=FP_SIZE))
 
 # schools — 133 points
+# USER_School_System's values are Public/Charter/Parochial/Independent
+# (plus "Public - *" program variants, left to the fallback) — never
+# SLPS or Private.
 SCHOOLS_SYS = match("USER_School_System", {
-    "SLPS": BLUE, "Charter": ORANGE, "Private": "#7c5295"}, GRAY)
+    "Public": BLUE, "Charter": ORANGE, "Parochial": "#7c5295",
+    "Independent": "#4a9d9c"}, GRAY)
 emit("schools", "default", style(
     "schools", "City schools",
     "The 133 school locations, labeled.",
@@ -1223,8 +1230,11 @@ emit("siren-locations", "style-plain", style(
     [circle("siren-locations", DARK, zoom_radius(4), stroke="#FFFFFF")]))
 
 # polling-places — 152 polling centers
-POLL_ACCESS = match("disabledentry", {"Yes": GREEN, "No": RED}, GRAY)
-POLL_CITYWIDE = match("cityWideVoting", {"Yes": BLUE}, LIGHT)
+# disabledentry is free text naming the accessible entrance ("Door #8 off
+# John Ave."), with the literal string 'None' on 88 of 152 centers;
+# cityWideVoting is a 0/1 smallint — neither column ever holds Yes/No.
+POLL_ACCESS = match("disabledentry", {"None": GRAY}, GREEN)
+POLL_CITYWIDE = match("cityWideVoting", {1: BLUE, 0: LIGHT}, LIGHT)
 emit("polling-places", "default", style(
     "polling-places", "Polling centers",
     "The 152 polling centers, labeled.",
@@ -1232,14 +1242,14 @@ emit("polling-places", "default", style(
      label("polling-places", "pollingPlace", 10, 12)]), default=True)
 emit("polling-places", "style-accessible", style(
     "polling-places", "Accessible entry",
-    "Sites with a marked accessible entrance (green) vs. not (red); "
-    "unrecorded gray.",
+    "Centers whose record names an accessible entrance (green); gray where "
+    "the record reads 'None'.",
     [circle("polling-places", POLL_ACCESS, zoom_radius(4.5),
             stroke="#FFFFFF")], legend=POLL_ACCESS))
 emit("polling-places", "style-citywide", style(
     "polling-places", "Citywide voting sites",
-    "Centers where any city voter can vote (blue) against precinct-bound "
-    "sites (light).",
+    "Centers where any city voter can vote (1, blue) against precinct-bound "
+    "sites (0, light); the source records the flag as 0/1.",
     [circle("polling-places", POLL_CITYWIDE, zoom_radius(4.5),
             stroke="#FFFFFF")], legend=POLL_CITYWIDE))
 
@@ -1598,12 +1608,30 @@ emit("parking-meters", "style-bold", style(
     "Larger orange markers.",
     [circle("parking-meters", ORANGE, zoom_radius(4), stroke="#FFFFFF")]))
 
-SWEEP_DAY = match("Day_Wk", {
+# Day_Wk holds compound week-of-month schedules ("First Monday/First
+# Tuesday"), never bare weekdays — enumerate the 20 real values, colored by
+# the weekday the sweep starts on, so every legend entry exists in the data.
+_SWEEP_START = {
     "Monday": BLUE, "Tuesday": GREEN, "Wednesday": ORANGE,
-    "Thursday": "#7c5295", "Friday": RED}, GRAY)
+    "Thursday": "#7c5295", "Friday": RED}
+_SWEEP_VALUES = [
+    "First Friday/Second Monday", "First Monday/First Tuesday",
+    "First Monday/Last Friday", "First Thursday/First Friday",
+    "First Tuesday/First Wednesday", "First Wednesday/First Thursday",
+    "Last Monday/Last Tuesday", "Last Thursday/Last Friday",
+    "Last Tuesday/Last Wednesday", "Last Wednesday/Last Thursday",
+    "Second Friday/Third Monday", "Second Monday/Second Tuesday",
+    "Second Thursday/Second Friday", "Second Tuesday/Second Wednesday",
+    "Second Wednesday/Second Thursday", "Third Friday/Last Monday",
+    "Third Monday/Third Tuesday", "Third Thursday/Third Friday",
+    "Third Tuesday/Third Wednesday", "Third Wednesday/Third Thursday"]
+SWEEP_DAY = match("Day_Wk", {
+    v: _SWEEP_START[v.split()[1].split("/")[0]] for v in _SWEEP_VALUES}, GRAY)
 emit("street-sweeping", "default", style(
-    "street-sweeping", "Sweeping day",
-    "Street sweeping areas colored by their scheduled weekday.",
+    "street-sweeping", "Sweeping schedule",
+    "Street sweeping areas colored by the weekday their monthly schedule "
+    "starts on (blue Monday through red Friday); each legend entry is the "
+    "area's full week-of-month schedule.",
     [fill("street-sweeping", SWEEP_DAY, 0.55, "#FFFFFF"),
      line("street-sweeping", "#FFFFFF", 0.8)], legend=SWEEP_DAY),
     default=True)
@@ -1983,16 +2011,18 @@ emit("overture-land", "style-trees", ostyle(
              filt=["all", ONLY_POINT, ["==", ["get", "subtype"], "tree"]])]))
 
 # overture-land-cover — 922 WorldCover polygons; Explorer's own palette
+# The St. Louis extract carries six of WorldCover's classes — no grass
+# polygons in the box, so grass stays out of the legend.
 COVER = match("subtype", {
     "forest": "hsl(122, 52%, 76%)", "shrub": "hsl(78, 58%, 80%)",
-    "grass": "hsl(95, 60%, 79%)", "crop": "hsl(62, 62%, 81%)",
+    "crop": "hsl(62, 62%, 81%)",
     "wetland": "hsl(178, 56%, 80%)", "barren": "hsl(48, 52%, 87%)",
     "urban": "hsl(13, 18%, 85%)"}, LIGHT)
 
 emit("overture-land-cover", "default", ostyle(
     "overture-land-cover", "Land cover",
     "ESA WorldCover surface classes in the Explorer site's own palette — "
-    "forest, shrub, grass, crop, wetland, barren, and built-up. Drawn at "
+    "forest, shrub, crop, wetland, barren, and built-up. Drawn at "
     "full opacity here (the Explorer fades land cover out above z11; a data "
     "collection should not hide its data).",
     [ofill("land_cover", COVER, 0.8, "#FFFFFF")],

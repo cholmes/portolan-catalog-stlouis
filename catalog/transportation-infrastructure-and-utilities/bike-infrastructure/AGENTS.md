@@ -2,7 +2,7 @@
 
 Bicycle infrastructure from the city's Biking Infrastructure Map service: existing bike facilities by type, the Brickline Greenway and Hodiamont Trail, park paths, multi-use paths, and planned and funded major bike facility projects.
 
-2,387 rows; geometry: LineString (WGS84 lon/lat unless noted).
+2,387 rows; geometry: mixed — LineString, MultiLineString (WGS84 lon/lat unless noted).
 
 ## Access
 

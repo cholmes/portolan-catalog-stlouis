@@ -2,7 +2,7 @@
 
 ESRI shapefiles for city neighborhoods
 
-88 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+88 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

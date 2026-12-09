@@ -61,7 +61,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "LineString",
   "geoparquet:feature_count": 71,
   "table:row_count": 71,
   "table:primary_geometry": "geometry",
@@ -270,5 +269,9 @@
       ],
       "description": "The default style rendered over the collection's extent, for catalog browsing."
     }
-  }
+  },
+  "geoparquet:geometry_types": [
+    "LineString",
+    "Point"
+  ]
 }

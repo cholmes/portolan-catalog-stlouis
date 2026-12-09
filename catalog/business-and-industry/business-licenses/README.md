@@ -4,6 +4,8 @@ Business licenses as of October 2025, from SLDC. Mirrored from [the city's open 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![business](https://img.shields.io/badge/business-blue) ![licenses](https://img.shields.io/badge/licenses-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31803288233131, 38.537709831821836, -90.18101621192292, 38.76869128000458]
@@ -70,8 +72,11 @@ Business licenses as of October 2025, from SLDC. Mirrored from [the city's open 
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./business-licenses.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/business-licenses.parquet"
+urllib.request.urlretrieve(url, "business-licenses.parquet")
+gdf = gpd.read_parquet("business-licenses.parquet")
 print(gdf.head())
 ```
 

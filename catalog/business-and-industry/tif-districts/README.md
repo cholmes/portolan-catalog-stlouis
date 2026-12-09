@@ -4,6 +4,8 @@ Tax Increment Financing is a development tool designed to help finance certain e
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![tif](https://img.shields.io/badge/tif-blue) ![districts](https://img.shields.io/badge/districts-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31106484018788, 38.53358364549502, -90.1784387857798, 38.700005561412404]
@@ -50,8 +52,11 @@ Tax Increment Financing is a development tool designed to help finance certain e
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./tif-districts.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tif-districts/tif-districts.parquet"
+urllib.request.urlretrieve(url, "tif-districts.parquet")
+gdf = gpd.read_parquet("tif-districts.parquet")
 print(gdf.head())
 ```
 

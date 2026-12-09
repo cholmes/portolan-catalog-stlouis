@@ -4,6 +4,8 @@ St. Louis City limits Mirrored from [the city's open data portal](https://www.st
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![city](https://img.shields.io/badge/city-blue) ![boundary](https://img.shields.io/badge/boundary-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051856117901, 38.53199630293254, -90.16630892212817, 38.77434671879855]
@@ -43,8 +45,11 @@ St. Louis City limits Mirrored from [the city's open data portal](https://www.st
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./city-boundary.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/city-boundary.parquet"
+urllib.request.urlretrieve(url, "city-boundary.parquet")
+gdf = gpd.read_parquet("city-boundary.parquet")
 print(gdf.head())
 ```
 

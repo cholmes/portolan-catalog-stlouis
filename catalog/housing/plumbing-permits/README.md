@@ -4,6 +4,8 @@ Plumbing permit information by property type, year, neighborhood, ward, and proj
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![plumbing](https://img.shields.io/badge/plumbing-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31978872031806, 38.53410591506517, -90.17909196943955, 38.773972797941646]
@@ -83,10 +85,10 @@ Plumbing permit information by property type, year, neighborhood, ward, and proj
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./plumbing-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/plumbing-permits/plumbing-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

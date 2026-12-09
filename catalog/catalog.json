@@ -39,6 +39,18 @@
       "title": "City of St. Louis"
     },
     {
+      "rel": "vcs",
+      "href": "https://github.com/cholmes/portolan-catalog-stlouis",
+      "type": "text/html",
+      "title": "Source repository (pipeline and metadata)"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/cholmes/portolan-catalog-stlouis/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
       "rel": "child",
       "href": "./urban-development-and-planning/catalog.json",
       "type": "application/json",

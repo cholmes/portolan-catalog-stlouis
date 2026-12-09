@@ -2,7 +2,7 @@
 
 Neighborhood Organizations as exported 6-20-20
 
-103 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+103 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

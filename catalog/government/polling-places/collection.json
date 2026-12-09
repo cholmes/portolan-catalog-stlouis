@@ -263,9 +263,9 @@
       "href": "./styles/style-accessible.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Accessible entry",
-      "description": "Sites with a marked accessible entrance (green) vs. not (red); unrecorded gray.",
-      "file:size": 1431,
-      "file:checksum": "12209bc43f284fa2b4c61aea4d48a1281ea8c675e9e864ab84787f4f80768b8d9afe",
+      "description": "Centers whose record names an accessible entrance (green); gray where the record reads 'None'.",
+      "file:size": 1374,
+      "file:checksum": "1220c74a625cfdfa7e1ae6db3822d90d5343936700a1c23a3fb25ece65df992bb4c0",
       "roles": [
         "style"
       ]
@@ -274,9 +274,9 @@
       "href": "./styles/style-citywide.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Citywide voting sites",
-      "description": "Centers where any city voter can vote (blue) against precinct-bound sites (light).",
-      "file:size": 1367,
-      "file:checksum": "1220cab25d7b3ba9e5361f15f507fad1f9a02a789a406cd94d9f4cdf6a3ae7ae4869",
+      "description": "Centers where any city voter can vote (1, blue) against precinct-bound sites (0, light); the source records the flag as 0/1.",
+      "file:size": 1469,
+      "file:checksum": "1220930e115102e6cb67b641a933be593dad727988f3647c095f7c2cb352e4cd72cf",
       "roles": [
         "style"
       ]

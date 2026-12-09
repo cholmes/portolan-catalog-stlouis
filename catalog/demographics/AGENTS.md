@@ -205,6 +205,54 @@ ORDER BY per_1000_residents DESC NULLS LAST LIMIT 8;
 -- centers; LODES is the fix.
 ```
 
+### 7. The city against the nation — other registry catalogs
+
+City data stops at the city line; three
+[Portolan registry](https://github.com/portolan-sdi/portolan-registry)
+catalogs continue past it on the same keys (see the root AGENTS.md).
+The same `geoid` columns index the national
+[us-census-catalog](https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json)
+mirror, so any city indicator can be placed in the national distribution:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+WITH nation AS (
+  SELECT geoid, median_hh_income,
+         percent_rank() OVER (ORDER BY median_hh_income) AS natl_pctl
+  FROM 'https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-income/tract-income.parquet'
+  WHERE median_hh_income IS NOT NULL)
+SELECT count(*) AS stl_tracts,
+       round(100 * avg(natl_pctl), 1) AS mean_natl_percentile,
+       round(100 * quantile_cont(natl_pctl, 0.5), 1) AS median_natl_percentile,
+       count(*) FILTER (natl_pctl < 0.10) AS tracts_in_bottom_decile
+FROM nation WHERE geoid LIKE '29510%';
+-- Against that mirror's ACS 2020-2024 release: the median St. Louis tract
+-- sits at the 17th national income percentile, 38 of 103 tracts are in the
+-- bottom decile — and the same file puts St. Louis County (prefix 29189)
+-- at a median income 60% above the city's. Swap in tract-wellbeing or
+-- tract-housing for the same comparison on health or rent.
+```
+
+County-keyed federal data joins on `county_geoid = '29510'` — the city's
+own FIPS, since it sits in no county. From
+[us-federal-data](https://data.source.coop/portolan-mirrors/us-federal-data/catalog.json),
+the employment base behind the LODES job counts:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT industry_title, employment, avg_annual_pay
+FROM 'https://data.source.coop/portolan-mirrors/us-federal-data/economy/qcew_county/year=2025/qcew_county.parquet'
+WHERE geoid = '29510' AND own_code = 5 AND agglvl_code = 74
+ORDER BY employment DESC NULLS LAST LIMIT 5;
+-- QCEW 2025 (private, county x NAICS sector): health care and social
+-- assistance is the city's dominant private industry at 55k jobs paying
+-- $83k on average; accommodation/food serves 18k jobs at $33k. Also
+-- county-keyed there: FEMA disaster declarations (the flood history
+-- behind the floodplain collection), BEA regional accounts, IPEDS
+-- colleges, USACE port tonnage, and the national CDC PLACES release this
+-- group's cdc-places was extracted from.
+```
+
 Other angles these collections support: 311 reporting rate vs
 `pct_no_internet` (digital-divide bias in complaint data), commute-flow
 maps from `lodes-commutes` joined to block-group geometry, CDC PLACES

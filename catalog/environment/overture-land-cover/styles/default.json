@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Land cover",
   "metadata": {
-    "description": "ESA WorldCover surface classes in the Explorer site's own palette \u2014 forest, shrub, grass, crop, wetland, barren, and built-up. Drawn at full opacity here (the Explorer fades land cover out above z11; a data collection should not hide its data)."
+    "description": "ESA WorldCover surface classes in the Explorer site's own palette \u2014 forest, shrub, crop, wetland, barren, and built-up. Drawn at full opacity here (the Explorer fades land cover out above z11; a data collection should not hide its data)."
   },
   "sources": {
     "data": {
@@ -27,8 +27,6 @@
           "hsl(122, 52%, 76%)",
           "shrub",
           "hsl(78, 58%, 80%)",
-          "grass",
-          "hsl(95, 60%, 79%)",
           "crop",
           "hsl(62, 62%, 81%)",
           "wetland",
@@ -58,8 +56,6 @@
           "hsl(122, 52%, 76%)",
           "shrub",
           "hsl(78, 58%, 80%)",
-          "grass",
-          "hsl(95, 60%, 79%)",
           "crop",
           "hsl(62, 62%, 81%)",
           "wetland",

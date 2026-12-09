@@ -15,6 +15,10 @@ PMTiles for maps: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/e
 
 Full schema: `table:columns` in collection.json.
 
+## Joins
+
+Spatial against parcels or block groups for exposure counts. For the disaster history behind the zones, the us-federal-data registry catalog's hazards/fema_disaster_declarations collection lists every federal declaration touching the city — filter county_geoid = '29510'; severe storms and floods lead (data.source.coop/portolan-mirrors/us-federal-data).
+
 ## Links
 
 - [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/environment/floodplain/collection.json) — map, styles, legends, downloads

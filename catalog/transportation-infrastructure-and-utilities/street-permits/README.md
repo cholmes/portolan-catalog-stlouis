@@ -4,6 +4,8 @@ Permits issued by the Street Department to allow for blocking of the right of wa
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![street](https://img.shields.io/badge/street-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3204988703377, 38.544818999599975, -90.17505144558082, 38.77434508151282]
@@ -46,10 +48,10 @@ Permits issued by the Street Department to allow for blocking of the right of wa
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./street-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/street-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

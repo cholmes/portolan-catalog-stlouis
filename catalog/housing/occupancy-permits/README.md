@@ -4,6 +4,8 @@ Commercial, industrial, and occupancy building permits in the City of St. Louis 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![occupancy](https://img.shields.io/badge/occupancy-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31985270465584, 38.53498170097803, -90.1783798868637, 38.77005402266487]
@@ -97,10 +99,10 @@ Commercial, industrial, and occupancy building permits in the City of St. Louis 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./occupancy-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/occupancy-permits/occupancy-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

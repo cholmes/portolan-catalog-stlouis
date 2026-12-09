@@ -4,6 +4,8 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![parcels](https://img.shields.io/badge/parcels-blue) ![history](https://img.shields.io/badge/history-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32057687721576, 38.532670087845, -90.17512199644693, 38.77435160356174]
@@ -127,8 +129,11 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./parcels-history.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels-history/parcels-history.parquet"
+urllib.request.urlretrieve(url, "parcels-history.parquet")
+gdf = gpd.read_parquet("parcels-history.parquet")
 print(gdf.head())
 ```
 

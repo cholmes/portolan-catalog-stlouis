@@ -4,6 +4,8 @@ Bicycle infrastructure from the city's Biking Infrastructure Map service: existi
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![bike](https://img.shields.io/badge/bike-blue) ![infrastructure](https://img.shields.io/badge/infrastructure-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32566218588272, 38.53389522980284, -90.13553780482623, 38.77066922575684]
@@ -89,8 +91,11 @@ Bicycle infrastructure from the city's Biking Infrastructure Map service: existi
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./bike-infrastructure.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/bike-infrastructure.parquet"
+urllib.request.urlretrieve(url, "bike-infrastructure.parquet")
+gdf = gpd.read_parquet("bike-infrastructure.parquet")
 print(gdf.head())
 ```
 

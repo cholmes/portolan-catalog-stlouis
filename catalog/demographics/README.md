@@ -2,19 +2,33 @@
 
 Census, Income, Age, Equity, Jobs, Health — federal and third-party data, not the city's
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [demographics/acs-block-groups](acs-block-groups/)
+### [ACS Demographics — Block Groups](acs-block-groups/README.md)
 
-### [demographics/acs-tracts](acs-tracts/)
+Curated demographic, economic, housing and transportation indicators for all 314 census block groups in the City of St.
 
-### [demographics/cdc-places](cdc-places/)
+### [ACS Demographics — Tracts](acs-tracts/README.md)
 
-### [demographics/holc-redlining](holc-redlining/)
+Indicators the U.S.
 
-### [demographics/lodes-commutes](lodes-commutes/)
+### [CDC PLACES Health Measures](cdc-places/README.md)
 
-### [demographics/lodes-jobs](lodes-jobs/)
+Forty model-based health measures for all 104 census tracts in the City of St.
+
+### [HOLC Redlining Grades (1930s)](holc-redlining/README.md)
+
+The 1930s Home Owners' Loan Corporation (HOLC) "residential security" grades for St.
+
+### [LODES Commute Flows](lodes-commutes/README.md)
+
+Home→work commute flows touching the City of St.
+
+### [LODES Jobs](lodes-jobs/README.md)
+
+Jobs by workplace and employed residents by home location for every census block group in the City of St.
 
 ## Coverage
 

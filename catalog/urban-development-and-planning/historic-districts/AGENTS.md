@@ -2,7 +2,7 @@
 
 Data on St. Louis certified local historic districts
 
-109 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+109 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

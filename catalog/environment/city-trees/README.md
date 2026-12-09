@@ -4,6 +4,8 @@ All mapped planting sites within the city for tree plantings managed by the Fore
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![city](https://img.shields.io/badge/city-blue) ![trees](https://img.shields.io/badge/trees-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31905014666943, 38.53803360742266, -90.18166533240996, 38.77227897343304]
@@ -61,8 +63,11 @@ All mapped planting sites within the city for tree plantings managed by the Fore
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./city-trees.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/city-trees.parquet"
+urllib.request.urlretrieve(url, "city-trees.parquet")
+gdf = gpd.read_parquet("city-trees.parquet")
 print(gdf.head())
 ```
 

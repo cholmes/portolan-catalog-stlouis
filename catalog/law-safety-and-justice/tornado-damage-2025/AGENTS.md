@@ -2,7 +2,7 @@
 
 NWS/NOAA damage assessment data for the May 2025 St. Louis tornado, with Prop NS property stabilization and sales status.
 
-287 rows; geometry: LineString (WGS84 lon/lat unless noted).
+287 rows; geometry: mixed — LineString, Point (WGS84 lon/lat unless noted).
 
 ## Access
 

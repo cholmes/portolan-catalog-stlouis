@@ -2,9 +2,13 @@
 
 Arts, Entertainment, Tourism, Cultural Venues, Sports
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [leisure-and-culture/parks](parks/)
+### [City Parks](parks/README.md)
+
+A database containing information on city parks, park amenities, and amenity attributes
 
 ## Coverage
 

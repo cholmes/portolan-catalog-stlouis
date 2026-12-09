@@ -4,6 +4,8 @@ Dataset describes real estate sale prices for recent property sales in the city.
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![property](https://img.shields.io/badge/property-blue) ![sales](https://img.shields.io/badge/sales-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31944177884856, 38.533583647301505, -90.17909196943955, 38.773096408914235]
@@ -49,10 +51,10 @@ Dataset describes real estate sale prices for recent property sales in the city.
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./property-sales.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/property-sales.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

@@ -4,6 +4,8 @@ Polling Centers Mirrored from [the city's open data portal](https://stlcity.maps
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![polling](https://img.shields.io/badge/polling-blue) ![places](https://img.shields.io/badge/places-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3050004904117, 38.5547563625089, -90.189081401042, 38.7213217471834]
@@ -44,16 +46,19 @@ Polling Centers Mirrored from [the city's open data portal](https://stlcity.maps
 | ./polling-places.pmtiles | 203.7 KB | 122014f74230... |
 | ./styles/city-renderer.json | 532 B | 12204d13d332... |
 | ./styles/default.json | 1.3 KB | 122038b36713... |
-| ./styles/style-accessible.json | 1.4 KB | 12209bc43f28... |
-| ./styles/style-citywide.json | 1.3 KB | 1220cab25d7b... |
+| ./styles/style-accessible.json | 1.3 KB | 1220c74a625c... |
+| ./styles/style-citywide.json | 1.4 KB | 1220930e1151... |
 | ./thumbnail.png | 196.6 KB | 12205b6aac9d... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./polling-places.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/polling-places.parquet"
+urllib.request.urlretrieve(url, "polling-places.parquet")
+gdf = gpd.read_parquet("polling-places.parquet")
 print(gdf.head())
 ```
 
