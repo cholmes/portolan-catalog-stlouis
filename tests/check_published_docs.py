@@ -37,10 +37,10 @@ FENCE = re.compile(
 CLAIM = re.compile(r"<!-- claim-check\n(.*?)-->", re.DOTALL)
 
 
-def run_sql(sql: str) -> tuple[bool, int, str]:
+def run_sql(sql: str, cwd: Path | None = None) -> tuple[bool, int, str]:
     """Returns (ok, n_result_rows, message)."""
     pre = "INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;\n"
-    p = subprocess.run(["duckdb", "-list", "-c", pre + sql],
+    p = subprocess.run(["duckdb", "-list", "-c", pre + sql], cwd=cwd,
                        capture_output=True, text=True, timeout=TIMEOUT)
     if p.returncode != 0:
         return False, 0, p.stderr.strip()[-400:]
@@ -70,10 +70,15 @@ def main() -> int:
                 continue
             if lang == "sql":
                 n_sql += 1
-                ok, rows, msg = run_sql(code)
+                ok, rows, msg = run_sql(code, cwd=tmp)
+                # A COPY ... TO block writes a file instead of returning
+                # rows; an error is still a failure, empty output is not.
+                writes_file = re.search(r"^\s*COPY\b", code,
+                                        re.MULTILINE | re.IGNORECASE)
                 if not ok:
                     failures.append(f"{rel}: sql error: {msg}")
-                elif rows == 0 and marker != "may-return-empty":
+                elif (rows == 0 and marker != "may-return-empty"
+                      and not writes_file):
                     failures.append(f"{rel}: sql returned no rows")
             else:
                 n_py += 1
