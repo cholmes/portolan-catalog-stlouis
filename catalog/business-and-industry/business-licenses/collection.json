@@ -285,17 +285,6 @@
       "file:checksum": "122037dea341b606b34525d65b49f11b289a2ca679128465348c759b458441d7099a",
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
-    "styles/city-renderer": {
-      "href": "./styles/city-renderer.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "City renderer",
-      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
-      "file:size": 618,
-      "file:checksum": "122013a4e551ca8ad6e096a258da07e18f1ab4c52b075e6ac11b03851e7db6377918"
-    },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
@@ -340,6 +329,17 @@
       "file:size": 246874,
       "file:checksum": "12201c56836f04c36fb9c3e855800c766d218abff7a9c6050b4c1610b72126ce814e",
       "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-employees": {
+      "href": "./styles/style-employees.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "By employees",
+      "description": "Graduated by the licence's reported employee count.",
+      "file:size": 1769,
+      "file:checksum": "12205c255bd6d053da626b822c0d3037365055d474e7b1996da89b3650b693fcf412"
     }
   },
   "updated": "2026-08-05T19:58:51+00:00",

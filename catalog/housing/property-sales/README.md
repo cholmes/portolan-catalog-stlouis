@@ -40,7 +40,7 @@ Dataset describes real estate sale prices for recent property sales in the city.
 |------|------|----------|
 | ./property-sales.parquet | 2.3 MB | 122088e0e4fe... |
 | ./property-sales.pmtiles | 13.7 MB | 122081938be9... |
-| ./thumbnail.png | 390.4 KB | 122004eefc9f... |
+| ./thumbnail.png | 430.4 KB | 1220484d6d05... |
 | ./styles/default.json | 1.4 KB | 12209323c67f... |
 | ./styles/style-price-per-sqft.json | 1.5 KB | 12201bc2360a... |
 | ./styles/style-solid.json | 507 B | 122052fe2aab... |

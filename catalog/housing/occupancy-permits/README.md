@@ -89,7 +89,7 @@ Commercial, industrial, and occupancy building permits in the City of St. Louis 
 |------|------|----------|
 | ./occupancy-permits.parquet | 6.9 MB | 122066368e6b... |
 | ./occupancy-permits.pmtiles | 11.0 MB | 1220046cb3b7... |
-| ./thumbnail.png | 392.9 KB | 122072bae056... |
+| ./thumbnail.png | 445.0 KB | 1220b97b8e12... |
 | ./styles/default.json | 1.4 KB | 1220b3aab725... |
 | ./styles/style-recent.json | 1.0 KB | 1220d657de5c... |
 | ./styles/style-solid.json | 532 B | 12203d9a9eb3... |

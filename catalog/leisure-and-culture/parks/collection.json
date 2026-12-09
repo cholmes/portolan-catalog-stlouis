@@ -229,17 +229,6 @@
       ],
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
-    "styles/city-renderer": {
-      "href": "./styles/city-renderer.json",
-      "type": "application/vnd.mapbox.style+json",
-      "title": "City renderer",
-      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
-      "file:size": 480,
-      "file:checksum": "1220007769233c7b62b30c9080a401bc8d737a77bc07fffe44481ae64f4cf66cdd74",
-      "roles": [
-        "style"
-      ]
-    },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",

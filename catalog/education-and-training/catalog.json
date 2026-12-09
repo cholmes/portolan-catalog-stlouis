@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-graduation-cap.svg",
+      "type": "image/svg+xml",
+      "title": "Education and Training icon"
+    },
+    {
       "rel": "child",
       "href": "./schools/collection.json",
       "type": "application/json",

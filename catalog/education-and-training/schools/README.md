@@ -69,10 +69,9 @@ City of St. Louis public school information including school name, school addres
 |------|------|----------|
 | ./schools.parquet | 37.2 KB | 1220ebe08bc6... |
 | ./schools.pmtiles | 382.0 KB | 1220ad6cd505... |
-| ./styles/city-renderer.json | 1.9 KB | 12204cb5a208... |
 | ./styles/default.json | 1.3 KB | 1220b1c57489... |
 | ./styles/style-plain.json | 799 B | 1220662e5b84... |
-| ./styles/style-system.json | 1.5 KB | 1220171b1fa2... |
+| ./styles/style-system.json | 2.1 KB | 12201be29dd5... |
 | ./thumbnail.png | 195.4 KB | 12209b87b3ed... |
 
 ## Quick Start

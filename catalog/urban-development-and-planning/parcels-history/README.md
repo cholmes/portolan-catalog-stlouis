@@ -118,11 +118,11 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 | ./styles/style-2020.json | 1.0 KB | 1220cdd8fb56... |
 | ./thumbnail.png | 598.8 KB | 12205e8080d7... |
 | ./styles/style-zoning-1997.json | 2.1 KB | 122034b4142c... |
-| https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_1997-2000.zip | 90.4 MB | 122077ed89fa... |
-| https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2001-2005.zip | 114.8 MB | 122099d283df... |
-| https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2006-2010.zip | 114.7 MB | 1220d4d45521... |
-| https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2011-2015.zip | 121.0 MB | 1220cff03990... |
-| https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2016-2020.zip | 52.1 MB | 12204fd896e9... |
+| https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_1997-2000.zip | 90.4 MB | 122077ed89fa... |
+| https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2001-2005.zip | 114.8 MB | 122099d283df... |
+| https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2006-2010.zip | 114.7 MB | 1220d4d45521... |
+| https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2011-2015.zip | 121.0 MB | 1220cff03990... |
+| https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2016-2020.zip | 52.1 MB | 12204fd896e9... |
 | https://static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-2017-2025.zip | 83.6 MB | 1220f58dd5fa... |
 
 ## Quick Start

@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-map.svg",
+      "type": "image/svg+xml",
+      "title": "Urban Development and Planning icon"
+    },
+    {
       "rel": "child",
       "href": "./parcels/collection.json",
       "type": "application/json",

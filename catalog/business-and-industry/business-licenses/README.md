@@ -62,11 +62,11 @@ Business licenses as of October 2025, from SLDC. Mirrored from [the city's open 
 |------|------|----------|
 | ./business-licenses.parquet | 787.3 KB | 1220ecb0208e... |
 | ./business-licenses.pmtiles | 9.3 MB | 122037dea341... |
-| ./styles/city-renderer.json | 618 B | 122013a4e551... |
 | ./styles/default.json | 823 B | 1220d8f7e518... |
 | ./styles/style-bold.json | 810 B | 1220e49e649b... |
 | ./styles/style-plain.json | 726 B | 122030df7de8... |
 | ./thumbnail.png | 241.1 KB | 12201c56836f... |
+| ./styles/style-employees.json | 1.7 KB | 12205c255bd6... |
 
 ## Quick Start
 

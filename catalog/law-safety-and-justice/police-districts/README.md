@@ -34,7 +34,6 @@ GIS data for police district boundaries Mirrored from [the city's open data port
 |------|------|----------|
 | ./police-districts.parquet | 29.0 KB | 122070bc4bc5... |
 | ./police-districts.pmtiles | 43.6 KB | 1220031cf64f... |
-| ./styles/city-renderer.json | 769 B | 12203a97278b... |
 | ./styles/default.json | 2.2 KB | 12206fc6deef... |
 | ./styles/style-boundaries.json | 478 B | 1220aacc4a9f... |
 | ./styles/style-subtle.json | 734 B | 122004969b96... |

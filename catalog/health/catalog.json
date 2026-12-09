@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-heart-pulse.svg",
+      "type": "image/svg+xml",
+      "title": "Health icon"
+    },
+    {
       "rel": "child",
       "href": "./animal-bites/collection.json",
       "type": "application/json",

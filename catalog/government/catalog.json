@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-landmark.svg",
+      "type": "image/svg+xml",
+      "title": "Government icon"
+    },
+    {
       "rel": "child",
       "href": "./wards/collection.json",
       "type": "application/json",

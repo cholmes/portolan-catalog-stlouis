@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-route.svg",
+      "type": "image/svg+xml",
+      "title": "Transportation, Infrastructure, and Utilities icon"
+    },
+    {
       "rel": "child",
       "href": "./streets/collection.json",
       "type": "application/json",

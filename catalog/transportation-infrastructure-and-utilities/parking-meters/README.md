@@ -44,11 +44,11 @@ Parking meters from the Streets Division parking services map. Mirrored from [th
 |------|------|----------|
 | ./parking-meters.parquet | 93.1 KB | 1220749b719a... |
 | ./parking-meters.pmtiles | 1.2 MB | 1220d4c1ab7a... |
-| ./styles/city-renderer.json | 532 B | 122001a52440... |
 | ./styles/default.json | 789 B | 12207c87d484... |
 | ./styles/style-bold.json | 775 B | 12206a632116... |
 | ./styles/style-plain.json | 693 B | 12202e92b415... |
 | ./thumbnail.png | 302.3 KB | 122070ad9728... |
+| ./styles/style-zone.json | 1.9 KB | 12204496992a... |
 
 ## Quick Start
 

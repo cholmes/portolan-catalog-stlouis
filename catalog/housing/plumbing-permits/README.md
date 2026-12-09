@@ -75,7 +75,7 @@ Plumbing permit information by property type, year, neighborhood, ward, and proj
 |------|------|----------|
 | ./plumbing-permits.parquet | 9.8 MB | 1220555dccef... |
 | ./plumbing-permits.pmtiles | 18.3 MB | 1220be45211c... |
-| ./thumbnail.png | 394.7 KB | 122056be5811... |
+| ./thumbnail.png | 456.1 KB | 122074e15d8d... |
 | ./styles/default.json | 1.4 KB | 1220adef5ed4... |
 | ./styles/style-recent.json | 1.0 KB | 12209c52c3ac... |
 | ./styles/style-solid.json | 530 B | 12201fc33571... |

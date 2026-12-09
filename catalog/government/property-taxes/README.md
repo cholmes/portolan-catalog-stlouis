@@ -215,7 +215,7 @@ Property tax records by parcel Mirrored from [the city's open data portal](https
 |------|------|----------|
 | ./property-taxes.parquet | 14.4 MB | 1220cf704ad1... |
 | ./property-taxes.pmtiles | 22.6 MB | 1220072ab2c2... |
-| ./thumbnail.png | 382.7 KB | 1220bd41a282... |
+| ./thumbnail.png | 420.8 KB | 1220b1f85bf2... |
 | ./styles/default.json | 1.3 KB | 1220b7f6be0a... |
 | ./styles/style-land-value.json | 1.3 KB | 122019ca0a76... |
 | ./styles/style-solid.json | 506 B | 1220fa3a2804... |

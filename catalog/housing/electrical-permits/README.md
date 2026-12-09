@@ -75,7 +75,7 @@ Data on commercial, industrial, and residential electrical permits in the City o
 |------|------|----------|
 | ./electrical-permits.parquet | 13.5 MB | 1220941dd19d... |
 | ./electrical-permits.pmtiles | 20.9 MB | 1220912db07f... |
-| ./thumbnail.png | 393.1 KB | 122007b790b2... |
+| ./thumbnail.png | 438.5 KB | 12207bdd7b0e... |
 | ./styles/default.json | 1.4 KB | 122065ccc8c8... |
 | ./styles/style-recent.json | 1.0 KB | 122064658524... |
 | ./styles/style-solid.json | 534 B | 12204cb9eef2... |

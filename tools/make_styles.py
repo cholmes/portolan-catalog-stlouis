@@ -885,6 +885,35 @@ def rescue_hollow_fill(coll_id: str, s: dict) -> bool:
     return True
 
 
+def renderer_colors(style: dict) -> set:
+    """The distinct colours a city renderer actually paints its features.
+
+    Only the data-driven branches and flat paint values of the *visible*
+    layers count. Strokes and halos are excluded: a grey dot with a white
+    outline is still one colour's worth of information. Fewer than two means
+    every feature looks the same, whatever the renderer's category list says.
+    """
+    out = set()
+    for layer in style.get("layers", []):
+        if layer.get("paint", {}).get("fill-opacity") == 0:
+            continue                      # the inert legend layer
+        for prop in ("fill-color", "line-color", "circle-color"):
+            v = layer.get("paint", {}).get(prop)
+            if isinstance(v, str):
+                out.add(v.lower())
+            elif isinstance(v, list) and v and v[0] == "match":
+                # ["match", input, label, out, label, out, ..., fallback].
+                # Count the per-category outputs only. The fallback paints
+                # whatever the renderer did not name, so counting it would
+                # make a nine-category grey renderer look two-coloured.
+                out.update(x.lower() for x in v[3:-1:2]
+                           if isinstance(x, str) and x.startswith("#"))
+            elif isinstance(v, list) and v and v[0] == "step":
+                out.update(x.lower() for x in v[2:] if isinstance(x, str)
+                           and x.startswith("#"))
+    return out
+
+
 def normalize_city_renderers() -> None:
     """Finish the styles extracted from the city's ArcGIS renderers.
 
@@ -935,6 +964,22 @@ def normalize_city_renderers() -> None:
                 "paint": {"fill-color": legend, "fill-opacity": 0},
             }] + s["layers"]
         rescued = rescue_hollow_fill(coll_id, s)
+
+        # Drop a renderer that tells a reader nothing. The city publishes a
+        # single-symbol renderer for most layers, and for schools a nine-way
+        # `match` whose every branch is the same grey. Either way the style
+        # paints one flat colour and the browser shows no legend, so offering
+        # it as a choice beside our own styles is worse than not offering it:
+        # the reader picks "City renderer", gets undifferentiated dots, and
+        # learns nothing. Our `default` style covers the same ground better.
+        # This is not inventing metadata — it is declining to publish a
+        # rendering that carries none.
+        if len(renderer_colors(s)) < 2:
+            f.unlink()
+            print(f"– dropped {coll_id}/styles/city-renderer.json "
+                  f"(single symbol: no categories, no legend)")
+            continue
+
         f.write_text(json.dumps(s, indent=2) + "\n")
         print(f"✓ normalized {coll_id}/styles/city-renderer.json"
               f"{' (outline rescued)' if rescued else ''}")
@@ -1141,12 +1186,24 @@ emit("forest-park-trees", "style-size", style(
             stroke="#FFFFFF")], legend=FP_SIZE))
 
 # schools — 133 points
-# USER_School_System's values are Public/Charter/Parochial/Independent
-# (plus "Public - *" program variants, left to the fallback) — never
-# SLPS or Private.
+# Every USER_School_System value present in the data, counts as of the
+# 2026-12-09 extract: Public 66, Charter 31, Parochial 17, Independent 10,
+# then five specialty programs of 1-2 schools each, and one NULL. The four
+# sectors keep the catalog's usual hues; the specialty programs get hues
+# chosen for separation rather than family resemblance, because at one or
+# two points apiece a shade-of-blue ramp is indistinguishable on a map.
+# The city's own renderer paints all of these a single grey, so it tells a
+# reader nothing — see the city-renderer note in make_styles' docstring.
 SCHOOLS_SYS = match("USER_School_System", {
-    "Public": BLUE, "Charter": ORANGE, "Parochial": "#7c5295",
-    "Independent": "#4a9d9c"}, GRAY)
+    "Public": BLUE,
+    "Charter": ORANGE,
+    "Parochial": "#7c5295",
+    "Independent": "#4a9d9c",
+    "Public - Alternative": "#c1121f",
+    "Public - College & Career Readiness": "#588157",
+    "Public - ESOL": "#e07a5f",
+    "Public - Early Childood Center": "#3d5a80",
+    "Public - Special Education": "#9c6644"}, GRAY)
 emit("schools", "default", style(
     "schools", "City schools",
     "The 133 school locations, labeled.",
@@ -1607,6 +1664,20 @@ emit("parking-meters", "style-bold", style(
     "parking-meters", "High-visibility",
     "Larger orange markers.",
     [circle("parking-meters", ORANGE, zoom_radius(4), stroke="#FFFFFF")]))
+# STL_Zone is the city's own parking-zone number, 1-9, and every zone holds
+# 54-197 meters, so a nine-way categorical reads as real geography rather
+# than noise. The values are the zone numbers themselves — nothing invented,
+# and nothing to look up.
+METER_ZONE = match("STL_Zone", {
+    "1": "#1e526b", "2": "#2a7f9e", "3": "#4aa3a2", "4": "#6aa84f",
+    "5": "#c9c93e", "6": ORANGE, "7": "#d05f27", "8": "#b5446e",
+    "9": "#7c5295"})
+emit("parking-meters", "style-zone", style(
+    "parking-meters", "By parking zone",
+    "Colored by the city's parking-zone number.",
+    [circle("parking-meters", METER_ZONE, zoom_radius(3.2),
+            stroke="#FFFFFF")],
+    legend=METER_ZONE))
 
 # Day_Wk holds compound week-of-month schedules ("First Monday/First
 # Tuesday"), never bare weekdays — enumerate the 20 real values, colored by
@@ -1656,6 +1727,23 @@ emit("business-licenses", "style-bold", style(
     "business-licenses", "High-visibility",
     "Larger blue markers.",
     [circle("business-licenses", BLUE, zoom_radius(3.6), stroke="#FFFFFF")]))
+# Employee count is the one field here a reader can act on. Its range is
+# extreme — 0 to 661,000, median 2 — because a few records carry the owner's
+# company-wide headcount rather than the licensed site's, so the breaks follow
+# the distribution's own quartiles (p50 2, p75 6, p90 20, p95 39, p99 130)
+# instead of an even split, which would put every point in one bucket.
+# The other candidate columns are unusable: USER_DocType and USER_Status_Cd_
+# hold opaque codes (L421408, 62) that the city publishes no lookup for, and
+# guessing at their meaning would be inventing metadata.
+LICENSE_SIZE = step("USER_Nbr__Of_Employees", "#cfe0ea",
+                    [3, "#9ec5da", 7, "#6aa6c6", 20, "#3f82a8",
+                     40, "#275f85", 130, DARK], to_number=True)
+emit("business-licenses", "style-employees", style(
+    "business-licenses", "By employees",
+    "Graduated by the licence's reported employee count.",
+    [circle("business-licenses", LICENSE_SIZE, zoom_radius(3.0),
+            stroke="#FFFFFF")],
+    legend=LICENSE_SIZE))
 
 TAXSALE_BID = step("Opening_Bid", "#9fc4da",
                    [1000, "#6ea7c7", 3000, "#4388ad", 7500, "#2a6a8f",

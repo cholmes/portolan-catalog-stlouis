@@ -67,7 +67,6 @@ Public emergency siren locations. While these sirens are generally thought of as
 |------|------|----------|
 | ./siren-locations.parquet | 27.3 KB | 122038641156... |
 | ./siren-locations.pmtiles | 293.5 KB | 12209c0f49ce... |
-| ./styles/city-renderer.json | 534 B | 1220dae106a3... |
 | ./styles/default.json | 836 B | 1220ba06d0cf... |
 | ./styles/style-ownership.json | 1.4 KB | 122005c68a9e... |
 | ./styles/style-plain.json | 782 B | 1220b3ef72cc... |

@@ -106,29 +106,48 @@ lives in `catalog/` and is synced 1:1 to
   MDB's own CdSaleType lookup joined in as `SaleTypeDescr`.
 - Parcel join key: `HANDLE` / `ParcelId` on parcels; `AsrParcelId` on
   property-sales.
-- `static.stlouis-mo.gov` and `www.stlouis-mo.gov` drop TLS handshakes under
-  sustained load — the same URL 200s one minute and fails to connect the
-  next, and it stays unhappy for a while after a big pull. Not a block on any
-  particular path. `tools/fetch_source_meta.py --retries N` rides it out.
-  **Check for a local tunnel before believing any of that.** On 2026-12-09
-  these hosts looked rate-limited for hours — TCP refusals, then
-  `SSL_ERROR_SYSCALL`, then `ERR_CONNECTION_CLOSED` in the browser, while
-  downforeveryoneorjustme said the site was up. The cause was entirely
-  local: the **Lantern** VPN was running, intercepting DNS in fake-IP mode
-  and routing `128.0/1` (which contains the city's `205.235.232.0/24`)
-  through its own tunnel. A third-party fetcher got HTTP 200 from all three
-  hosts throughout, so nothing was throttled. Turning on another VPN does
-  not help — Lantern sits in front and owns the route. Two commands tell
-  local from remote in seconds:
+- **"The city is blocking us" has twice turned out to be DNS.** Confirmed
+  2026-12-09: `www.stlouis-mo.gov` resolved to `31.169.123.46` (Amsterdam,
+  Cyberzone S.A.) on every plain-UDP query — including queries aimed straight
+  at `1.1.1.1`, `8.8.8.8` and `9.9.9.9` — while DNS-over-HTTPS returned the
+  real `205.235.232.15`. Every symptom (TCP refusals on 443,
+  `SSL_ERROR_SYSCALL`, `ERR_CONNECTION_CLOSED` in the browser, "but it's up
+  for everyone else") was a connection to a Dutch machine that does not serve
+  the city. No VPN fixes this, because the hijack rides the DNS answer, not
+  the route: a verified-US Surfshark exit still failed. `maps8` kept working
+  because only `www` was affected, which makes the failure look
+  path-specific when it is not. Earlier the same day a **Lantern** VPN was
+  doing its own fake-IP interception (`198.18.x.x`); quitting it — quit, not
+  disconnect, the packet-tunnel system extension keeps capturing while the UI
+  says off — was necessary but not sufficient.
 
-      dig +short static.stlouis-mo.gov   # 198.18.x.x => local tunnel, not the city
-      curl -s https://api.ipify.org      # datacenter IP => you are being proxied
+  Before blaming the city, compare plain DNS against DoH:
 
-  The fix is to **quit Lantern** (quit, not disconnect — the packet-tunnel
-  system extension keeps capturing while the UI says off). Note the symptom
-  is indistinguishable from the load behaviour described above, so the
-  "sustained load" claim may itself have been this all along; treat it as
-  unconfirmed until it is seen with no tunnel running.
+      dig +short www.stlouis-mo.gov                 # suspect answer
+      curl -s -H 'accept: application/dns-json' \
+        'https://cloudflare-dns.com/dns-query?name=www.stlouis-mo.gov&type=A'
+      curl -s https://api.ipify.org                 # datacenter IP => proxied
+
+  When they disagree, pin the DoH answer and carry on:
+  `curl --resolve www.stlouis-mo.gov:443:205.235.232.15 ...`.
+- **The host really does cut long transfers, and this part is now confirmed
+  separately from the DNS problem.** Against the correct IP, a 129 MB
+  `csb.zip` reached HTTP 200 and then died at 47 MB, after which that egress
+  IP was refused at TLS for minutes while *small* requests to the same host
+  still answered 200. So "sustained load" was a real effect, not only the
+  tunnel — but it was never the reason the hosts looked unreachable.
+  **Fetch large files in ranged chunks**, not one stream: 4 MiB `Range`
+  requests with an `If-Range: <etag>` guard pulled all 330 MB of stale static
+  sources without a single failure, where `curl -C -` retry loops made zero
+  progress across 40 attempts. The `If-Range` guard is not optional —
+  `csb.zip` is regenerated daily (129,400,350 B on Dec 07, 129,469,946 B
+  hours later), and resuming across a regeneration silently splices two
+  different files into one corrupt archive.
+- **`HEAD` lies on this host.** A file that is *gone* answers
+  `200 OK, Content-Length: 0` from the CMS error handler; only a ranged GET
+  (`-r 0-0`) returns the honest `404`. Any freshness survey built on `HEAD`
+  reports a deleted file as a zero-byte one — this is how the five
+  `parcels-history` source URLs sat dead without being noticed.
 - **The ArcGIS extracts arrive in the service's native CRS, not WGS84.**
   `maps8`/`maps9` answer in MO State Plane East (ESRI:102696), the Zoning and
   polling-place services in Web Mercator, and the water division's lead

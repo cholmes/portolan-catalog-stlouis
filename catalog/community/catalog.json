@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-users.svg",
+      "type": "image/svg+xml",
+      "title": "Community icon"
+    },
+    {
       "rel": "child",
       "href": "./neighborhood-organizations/collection.json",
       "type": "application/json",

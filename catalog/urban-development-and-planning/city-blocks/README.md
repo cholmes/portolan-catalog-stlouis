@@ -67,7 +67,6 @@ Information about city blocks. A city block, residential block, urban block, or 
 |------|------|----------|
 | ./city-blocks.parquet | 6.9 MB | 122047a49613... |
 | ./city-blocks.pmtiles | 2.3 MB | 122036a2ad24... |
-| ./styles/city-renderer.json | 533 B | 1220d9fd7162... |
 | ./styles/default.json | 1.4 KB | 1220b391f63b... |
 | ./styles/style-block-number.json | 1.4 KB | 12205bcd2c5f... |
 | ./styles/style-tint.json | 511 B | 1220bb0e5e3f... |

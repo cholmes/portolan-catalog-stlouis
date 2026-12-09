@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-house.svg",
+      "type": "image/svg+xml",
+      "title": "Housing icon"
+    },
+    {
       "rel": "child",
       "href": "./lra-property/collection.json",
       "type": "application/json",
