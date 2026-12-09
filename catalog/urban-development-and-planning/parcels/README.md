@@ -8,7 +8,7 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.32058220569718, 38.53308187377711, -90.17536578502329, 38.774362902635474]
+- **Bounding Box**: [-90.32057598533227, 38.533074752683994, -90.17535959016925, 38.77435573383712]
 
 ## Temporal Coverage
 
@@ -164,8 +164,8 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./parcels.parquet | 29.9 MB | 122004b0a978... |
-| ./parcels.pmtiles | 34.4 MB | 1220e8854ee2... |
+| ./parcels.parquet | 30.1 MB | 12205a71db58... |
+| ./parcels.pmtiles | 34.8 MB | 1220c7b961e9... |
 | ./styles/city-renderer.json | 525 B | 1220d4ff4909... |
 | ./styles/default.json | 801 B | 12207be6f755... |
 | ./styles/style-assessed-value.json | 1.4 KB | 1220fd5b0b12... |

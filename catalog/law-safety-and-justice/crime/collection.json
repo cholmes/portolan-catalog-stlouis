@@ -62,8 +62,8 @@
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "geoparquet:geometry_type": "Point",
-  "geoparquet:feature_count": 367449,
-  "table:row_count": 367449,
+  "geoparquet:feature_count": 389454,
+  "table:row_count": 389454,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -209,8 +209,8 @@
     "crime": {
       "href": "./crime.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 11094604,
-      "file:checksum": "122063805059c01ffa5087971156f4b5736770f703254a8ac2169bf8c0968e143328",
+      "file:size": 11746869,
+      "file:checksum": "122016c72ebafb0d3f4b1087dd586f7ff1b905fcd4282ff2b47ae03726a665a9f44c",
       "roles": [
         "data"
       ],
@@ -224,8 +224,8 @@
         "visual"
       ],
       "title": "Crime (NIBRS) (PMTiles)",
-      "file:size": 6111517,
-      "file:checksum": "12201feef727da49891feefb75844f6afcba2c7488f5e1443ac53fa35178247b9648",
+      "file:size": 6400192,
+      "file:checksum": "12205e1166b0682e72ff13fddf5b4ca9c09487169baeab43b6c0da39661a2647652f",
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
     "styles/default": {
@@ -269,8 +269,8 @@
         "thumbnail"
       ],
       "title": "Crime (NIBRS) rendered with the default style",
-      "file:size": 447396,
-      "file:checksum": "1220f307ff68b85f849488fac19a0f29ced01fdd86bb07cd0a9df0a9e80d3acf8a9d",
+      "file:size": 451895,
+      "file:checksum": "1220e8033ea1f50556072abcfc7e97ad8ef7a8d147521b3cc1f192ef5a57198669c9",
       "description": "The default style rendered over the collection's extent, for catalog browsing."
     },
     "source-2021-2023": {
@@ -626,7 +626,7 @@
       "description": "The file this collection was built from. Served upstream by slmpd.org, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
     }
   },
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T10:03:06+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",

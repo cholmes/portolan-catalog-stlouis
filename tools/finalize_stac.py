@@ -30,6 +30,44 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 SYNC = (ROOT / "staging" / "synced.txt").read_text().strip()
 
+
+def coll_synced(coll_id: str, coll: dict) -> str:
+    """When this collection was last pulled from its source (PORTO-CORE-057).
+
+    `staging/synced.txt` records when the last *fetch run* happened, not
+    when each collection was pulled, so using it for every collection
+    backdates nothing but forward-dates everything: a run that re-extracts
+    8 of 67 collections would claim all 67 were synced today.
+
+    `tools/fetch.py` stamps each collection's own fetch time into
+    `staging/<id>/dataset-info.json`, so prefer that. With neither that
+    file nor an `updated` already in the collection, fall back to the run
+    time — that only happens for a collection being created.
+    """
+    info = ROOT / "staging" / coll_id / "dataset-info.json"
+    if info.exists():
+        d = json.loads(info.read_text())
+        # A failed fetch still writes dataset-info with the run's time.
+        # Nothing was synced, so that time is not this collection's; the
+        # data on disk is whatever the last good run produced.
+        if d.get("fetch", {}).get("status") == "ok" and d.get("synced"):
+            return d["synced"]
+    return coll.get("updated") or SYNC
+
+
+def newest_updated(*paths) -> str:
+    """The newest `updated` among the given catalog/collection files."""
+    stamps = []
+    for p in paths:
+        for f in p:
+            try:
+                u = json.loads(f.read_text()).get("updated")
+            except (OSError, ValueError):
+                continue
+            if u:
+                stamps.append(u)
+    return max(stamps) if stamps else SYNC
+
 PORTOLAN_SCHEMA = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
 FILE_EXT = "https://stac-extensions.github.io/file/v2.1.0/schema.json"
 TABLE_EXT = "https://stac-extensions.github.io/table/v1.2.0/schema.json"
@@ -321,24 +359,6 @@ def schema_ref(theme: str, feature_type: str) -> str:
     live at base/<type>/ rather than under a theme of their own.
     """
     return f"{OVERTURE_SCHEMA_REF}/{theme}/{feature_type}/"
-_ov_tile_sizes: dict = {}
-
-
-def overture_tile_size(theme: str) -> int | None:
-    """Content-Length of Overture's remote theme pmtiles (cached per theme)."""
-    from sources import OVERTURE_TILES
-    if theme not in _ov_tile_sizes:
-        import urllib.request
-        req = urllib.request.Request(f"{OVERTURE_TILES}/{theme}.pmtiles",
-                                     method="HEAD")
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                _ov_tile_sizes[theme] = int(r.headers["Content-Length"])
-        except Exception:  # noqa: BLE001 — size is nice-to-have
-            _ov_tile_sizes[theme] = None
-    return _ov_tile_sizes[theme]
-
-
 def finalize_collection(coll_id: str) -> None:
     coll_dir = CATALOG / coll_rel(coll_id)
     f = coll_dir / "collection.json"
@@ -368,7 +388,7 @@ def finalize_collection(coll_id: str) -> None:
     coll["stac_extensions"] = sorted(ext)
 
     coll["license"] = "other"
-    coll["updated"] = SYNC
+    coll["updated"] = coll_synced(coll_id, coll)
 
     # Portal main topics as STAC themes; portal tags as keywords (verbatim —
     # the browser's topic browse and tag cloud read these).
@@ -599,7 +619,7 @@ def finalize_overture(coll_id: str, coll_dir, f, coll: dict, src: dict) -> None:
     coll["stac_extensions"] = sorted(ext)
 
     coll["license"] = src["license"]
-    coll["updated"] = SYNC
+    coll["updated"] = coll_synced(coll_id, coll)
     # The data is a snapshot of one Overture release; its date is the
     # collection's temporal extent.
     rel_date = OVERTURE_RELEASE.split(".")[0]
@@ -737,15 +757,12 @@ def finalize_overture(coll_id: str, coll_dir, f, coll: dict, src: dict) -> None:
                 f"this collection's layers ({', '.join(src['types'])}) "
                 "from them."),
         }
-        size = overture_tile_size(src["theme"])
-        if size:
-            tiles["file:size"] = size
-        elif "file:size" in assets.get(f"{coll_id}-tiles", {}):
-            # Overture rotates tiles out of its bucket after about four
-            # releases, so a HEAD of the pinned URL can 404 between syncs.
-            # Keep the size recorded at sync time instead of dropping it;
-            # the real repair is an OVERTURE_RELEASE bump in lockstep.
-            tiles["file:size"] = assets[f"{coll_id}-tiles"]["file:size"]
+        # No file:size here, deliberately. These are a convenience link to
+        # Overture's own whole-planet tileset, not bytes this catalog
+        # stores, and each is 19–195 GB; recording them inflated the
+        # catalog's size rollup by orders of magnitude across 9
+        # collections. tests/test_catalog.py forbids it.
+        tiles.pop("file:size", None)
     assets[f"{coll_id}-tiles"] = tiles
     if (coll_dir / "thumbnail.png").exists() and "thumbnail" not in assets:
         assets["thumbnail"] = {
@@ -876,7 +893,7 @@ def finalize_census(coll_id: str, coll_dir, f, coll: dict, src: dict) -> None:
     coll["stac_extensions"] = sorted(ext)
 
     coll["license"] = src["license"]
-    coll["updated"] = SYNC
+    coll["updated"] = coll_synced(coll_id, coll)
     coll.setdefault("extent", {})["temporal"] = {
         "interval": [list(meta["interval"])]}
 
@@ -1032,7 +1049,24 @@ def finalize_root() -> None:
     f = CATALOG / "catalog.json"
     cat = json.loads(f.read_text())
     cat["stac_extensions"] = sorted(set_portolan_ext(set(cat.get("stac_extensions", []))))
-    cat["updated"] = SYNC
+    # The root is as fresh as its freshest collection, not as fresh as the
+    # run that touched it.
+    cat["updated"] = newest_updated(CATALOG.glob("*/*/collection.json"))
+    # Size rollup over the bytes this catalog actually stores: assets with
+    # a relative href. Remote assets — Overture's release-pinned global
+    # basemap tiles, and the `source` assets pointing at the city's own
+    # downloads — carry a file:size that is not ours to count.
+    size = count = 0
+    colls = sorted(CATALOG.glob("*/*/collection.json"))
+    for p in colls:
+        for a in (json.loads(p.read_text()).get("assets") or {}).values():
+            if not str(a.get("href", "")).startswith("./"):
+                continue
+            count += 1
+            size += a.get("file:size", 0)
+    cat["portolan:total_size_bytes"] = size
+    cat["portolan:asset_count"] = count
+    cat["portolan:collection_count"] = len(colls)
     cat["providers"] = [
         {"name": "City of St. Louis", "roles": ["producer", "licensor"],
          "url": "https://www.stlouis-mo.gov/data/"},
@@ -1076,7 +1110,8 @@ def finalize_group(group: str) -> None:
         return
     cat = json.loads(f.read_text())
     cat["stac_extensions"] = sorted(set_portolan_ext(set(cat.get("stac_extensions", []))))
-    cat["updated"] = SYNC
+    # Same rule as the root: the newest collection in this group.
+    cat["updated"] = newest_updated((CATALOG / group).glob("*/collection.json"))
     # A group catalog created bare by `portolan add` arrives with no title
     # and a "Catalog: <slug>" description; fill both from sources.py so a
     # new group (demographics) matches the established ones.

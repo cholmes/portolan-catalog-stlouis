@@ -52,6 +52,93 @@ def restore_stats(path) -> None:
                    write_statistics=True)
 
 
+def geo_crs(path) -> str | None:
+    """The `geo` metadata CRS of a GeoParquet file, as "AUTHORITY:CODE".
+
+    None means the file declares no CRS, which GeoParquet defines as
+    OGC:CRS84 — already what we want, so nothing to reproject.
+    """
+    import json
+    import pyarrow.parquet as pq
+    raw = (pq.read_schema(path).metadata or {}).get(b"geo")
+    if not raw:
+        return None
+    geo = json.loads(raw.decode())
+    crs = geo.get("columns", {}).get(
+        geo.get("primary_column", "geometry"), {}).get("crs")
+    if crs is None:
+        return None
+    if isinstance(crs, str):          # e.g. "EPSG:3857", "OGC:CRS84"
+        return crs
+    ident = crs.get("id") or {}       # PROJJSON
+    auth, code = ident.get("authority"), ident.get("code")
+    return f"{auth}:{code}" if auth and code else None
+
+
+# GeoParquet spellings that already mean WGS84 lon/lat.
+WGS84 = {"OGC:CRS84", "EPSG:4326"}
+
+
+def assert_lonlat(path) -> None:
+    """Fail when a supposedly-WGS84 file holds coordinates that are not.
+
+    This is the backstop for the whole CRS question. `gpio convert
+    geoparquet` has been seen to drop a PROJJSON CRS it did not recognise
+    (EPSG:6455 on lead-service-lines) while leaving the projected
+    coordinates alone, so the file then *claims* CRS84 and lies. Tiles
+    built from such a file come out empty, which is easy to miss. A range
+    check on the coordinates cannot be fooled that way.
+    """
+    out = subprocess.run(
+        ["duckdb", "-noheader", "-list", "-c",
+         "INSTALL spatial; LOAD spatial; "
+         "SELECT min(ST_XMin(geometry)), max(ST_XMax(geometry)), "
+         "min(ST_YMin(geometry)), max(ST_YMax(geometry)) "
+         f"FROM read_parquet('{path}') WHERE geometry IS NOT NULL"],
+        capture_output=True, text=True)
+    if out.returncode != 0 or not out.stdout.strip():
+        return  # no geometry to judge (tabular, or all-null)
+    xmin, xmax, ymin, ymax = (float(v) for v in out.stdout.strip().split("|"))
+    if not (-180 <= xmin and xmax <= 180 and -90 <= ymin and ymax <= 90):
+        raise RuntimeError(
+            f"{path.name}: coordinates are not lon/lat after assembly "
+            f"(x {xmin:.1f}..{xmax:.1f}, y {ymin:.1f}..{ymax:.1f}). The "
+            "source CRS was probably dropped rather than reprojected.")
+
+
+def to_4326(path, declared: str | None = None) -> str | None:
+    """Reproject `path` to WGS84 in place unless it is already there.
+
+    The city's ArcGIS services answer in their own native CRS — MO State
+    Plane East (ESRI:102696) for the maps8/maps9 services, Web Mercator or
+    Illinois East for others — and `portolan extract arcgis --raw` keeps
+    whatever it is given. Tiles and every documented lon/lat query need
+    WGS84, so normalize here rather than trusting the source.
+
+    `declared` is the CRS read from the *staged source* before conversion.
+    Pass it: the conversion step can lose a CRS it does not recognise, and
+    then `path` claims CRS84 while holding projected coordinates. Returns
+    the CRS it converted from, or None when nothing was needed.
+    """
+    src_crs = declared or geo_crs(path)
+    if src_crs is None or src_crs in WGS84:
+        return None
+    tmp = path.parent / f".{path.stem}.4326.parquet"
+    run(["gpio", "convert", "reproject", path, tmp,
+         "-s", src_crs, "-d", "EPSG:4326"])
+    tmp.replace(path)
+    # `convert reproject` can drop the `geo` schema block. rename_geom
+    # rebuilds it, but only for a column still named "geom"; a parquet
+    # source already calls its column "geometry", so catch that here
+    # instead of letting a geo-less file reach make_pmtiles.
+    import pyarrow.parquet as pq
+    if (pq.read_schema(path).metadata or {}).get(b"geo") is None:
+        raise RuntimeError(
+            f"{path.name}: reprojection from {src_crs} dropped the `geo` "
+            "schema metadata; downstream tiling needs it")
+    return src_crs
+
+
 def rename_geom(path) -> None:
     """Rename gpio's shapefile geometry column "geom" to "geometry".
 
@@ -471,22 +558,30 @@ def assemble(coll_id: str) -> dict:
         run(["gpio", "convert", "geoparquet", src, out,
              "--allow-no-geometry", "--skip-hilbert"])
     else:
+        # Read the staged source's CRS before converting — the conversion
+        # can drop one it does not recognise (see to_4326).
+        staged_crs = geo_crs(src) if src.suffix == ".parquet" else None
         run(["gpio", "convert", "geoparquet", src, out])
-        # gpio's parquet→parquet convert does not re-order rows; guarantee
-        # Hilbert ordering explicitly (spec PTL-DAT-006).
-        if src.suffix == ".parquet":
+        # Normalize the CRS before anything depends on the coordinates:
+        # city shapefiles ship in MO State Plane East, and the ArcGIS
+        # services answer in their own native CRS too (see to_4326).
+        was = to_4326(out, staged_crs)
+        if was:
+            print(f"  ↻ {coll_id}: reprojected {was} → EPSG:4326")
+        # gpio names shapefile geometry "geom" — rename to "geometry" for
+        # cross-catalog consistency, rebuilding the `geo` block if the
+        # reprojection dropped it.
+        if src.suffix == ".shp":
+            rename_geom(out)
+        # gpio's parquet→parquet convert does not re-order rows, and a
+        # reprojection does not either; guarantee Hilbert ordering
+        # explicitly, in the final CRS (spec PTL-DAT-006).
+        if src.suffix == ".parquet" or was:
             tmp_sorted = out.parent / f".{out.stem}.sorted.parquet"
             run(["gpio", "sort", "hilbert", out, tmp_sorted])
             tmp_sorted.replace(out)
-        # City shapefiles ship in MO State Plane East; normalize to WGS84
-        # like the service extracts. gpio names shapefile geometry "geom" —
-        # rename to "geometry" for cross-catalog consistency.
-        if src.suffix == ".shp":
-            tmp = out.with_suffix(".4326.parquet")
-            run(["gpio", "convert", "reproject", out, tmp, "-d", "EPSG:4326"])
-            tmp.replace(out)
-            rename_geom(out)
         restore_stats(out)
+        assert_lonlat(out)
 
     # Lead service lines: bake the service's own coded-value domains into
     # *_desc columns so styles and legends read as names, not codes.

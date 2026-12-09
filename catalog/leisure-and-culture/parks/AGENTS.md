@@ -33,4 +33,4 @@ Spatial: ST_Within against neighborhoods or wards; city-trees LOCATION_TYPE = 'P
 
 ## Provenance
 
-Mirror of [City Parks](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=46) from the City of St. Louis; source: https://maps9.stlouis-mo.gov/arcgis/rest/services/PARKS/Reservable_Park_Amenities/FeatureServer. No explicit license is published — see the source page. Synced 2026-08-14T12:21:16+00:00.
+Mirror of [City Parks](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=46) from the City of St. Louis; source: https://maps9.stlouis-mo.gov/arcgis/rest/services/PARKS/Reservable_Park_Amenities/FeatureServer. No explicit license is published — see the source page. Synced 2026-08-05T01:04:57+00:00.

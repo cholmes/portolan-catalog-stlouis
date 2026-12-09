@@ -8,7 +8,7 @@ Forest Park Trees data Mirrored from [the city's open data portal](https://www.s
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.30422475374915, 38.62892262037322, -90.26397918128154, 38.64754437868794]
+- **Bounding Box**: [-90.30421853468577, 38.62891548208673, -90.26397297350374, 38.64753723811479]
 
 ## Temporal Coverage
 
@@ -70,8 +70,8 @@ Forest Park Trees data Mirrored from [the city's open data portal](https://www.s
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./forest-park-trees.parquet | 1.4 MB | 12207287763a... |
-| ./forest-park-trees.pmtiles | 8.7 MB | 12204572765d... |
+| ./forest-park-trees.parquet | 1.4 MB | 1220f092bc91... |
+| ./forest-park-trees.pmtiles | 8.7 MB | 12200933dfaa... |
 | ./styles/city-renderer.json | 1.4 KB | 1220a4fbaf0e... |
 | ./styles/default.json | 851 B | 1220755bb30c... |
 | ./styles/style-condition.json | 1.8 KB | 122021f01285... |

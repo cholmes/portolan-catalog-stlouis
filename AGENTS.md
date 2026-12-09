@@ -110,6 +110,38 @@ lives in `catalog/` and is synced 1:1 to
   sustained load — the same URL 200s one minute and fails to connect the
   next, and it stays unhappy for a while after a big pull. Not a block on any
   particular path. `tools/fetch_source_meta.py --retries N` rides it out.
+  **Check for a local tunnel before believing any of that.** On 2026-12-09
+  these hosts looked rate-limited for hours — TCP refusals, then
+  `SSL_ERROR_SYSCALL`, then `ERR_CONNECTION_CLOSED` in the browser, while
+  downforeveryoneorjustme said the site was up. The cause was entirely
+  local: the **Lantern** VPN was running, intercepting DNS in fake-IP mode
+  and routing `128.0/1` (which contains the city's `205.235.232.0/24`)
+  through its own tunnel. A third-party fetcher got HTTP 200 from all three
+  hosts throughout, so nothing was throttled. Turning on another VPN does
+  not help — Lantern sits in front and owns the route. Two commands tell
+  local from remote in seconds:
+
+      dig +short static.stlouis-mo.gov   # 198.18.x.x => local tunnel, not the city
+      curl -s https://api.ipify.org      # datacenter IP => you are being proxied
+
+  The fix is to **quit Lantern** (quit, not disconnect — the packet-tunnel
+  system extension keeps capturing while the UI says off). Note the symptom
+  is indistinguishable from the load behaviour described above, so the
+  "sustained load" claim may itself have been this all along; treat it as
+  unconfirmed until it is seen with no tunnel running.
+- **The ArcGIS extracts arrive in the service's native CRS, not WGS84.**
+  `maps8`/`maps9` answer in MO State Plane East (ESRI:102696), the Zoning and
+  polling-place services in Web Mercator, and the water division's lead
+  service lines in NAD83(2011) Illinois East (EPSG:6455).
+  `tools/assemble.py` used to reproject only `.shp` sources and pass parquet
+  through, which silently published projected coordinates and produced
+  near-empty PMTiles (a few KB). `to_4326` now normalizes every source.
+  Two traps inside that: `gpio convert geoparquet` **drops a PROJJSON CRS it
+  does not recognise** (seen with EPSG:6455) while leaving the projected
+  coordinates in place, so the output *claims* CRS84 and lies — read the CRS
+  from the staged source and pass it as `--src-crs`. And because a liar
+  cannot be caught by reading metadata, `assert_lonlat` range-checks the
+  coordinates after assembly and fails the collection.
 - A dropped connection reads as a clean EOF, so a truncated download hashes
   fine and lies. `hash_url` checks the byte count against `Content-Length`;
   rashid's PTL-DAT-001/002 catch anything that slips past.

@@ -32,8 +32,8 @@ Strategic land use (SLUP),parcel, and zoning data Mirrored from [the city's open
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./zoning.parquet | 16.2 MB | 1220c46633ca... |
-| ./zoning.pmtiles | 9.2 MB | 12207500861d... |
+| ./zoning.parquet | 16.2 MB | 122068074a32... |
+| ./zoning.pmtiles | 9.2 MB | 1220ce35368f... |
 | ./styles/city-renderer.json | 1.0 KB | 12203fa66b38... |
 | ./styles/default.json | 1.8 KB | 122072ea8e07... |
 | ./styles/style-boundaries.json | 513 B | 1220aa7e721c... |

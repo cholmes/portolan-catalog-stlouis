@@ -8,7 +8,7 @@ Tax Increment Financing is a development tool designed to help finance certain e
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.31106484018788, 38.53358364549502, -90.1784387857798, 38.700005561412404]
+- **Bounding Box**: [-90.31105862089287, 38.533576524273116, -90.17843260219051, 38.6999984102192]
 
 ## Temporal Coverage
 
@@ -37,8 +37,8 @@ Tax Increment Financing is a development tool designed to help finance certain e
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./tif-districts.parquet | 80.7 KB | 12206e8d434a... |
-| ./tif-districts.pmtiles | 229.5 KB | 1220f74bd474... |
+| ./tif-districts.parquet | 81.1 KB | 12205904dd67... |
+| ./tif-districts.pmtiles | 232.6 KB | 1220a22b79ab... |
 | ./styles/city-renderer.json | 896 B | 122058c2a0ba... |
 | ./styles/default.json | 1.5 KB | 12209e7d982d... |
 | ./styles/style-active.json | 1.1 KB | 12206c460731... |

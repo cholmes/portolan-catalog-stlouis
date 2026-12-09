@@ -60,8 +60,8 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:feature_count": 191,
-  "table:row_count": 191,
+  "geoparquet:feature_count": 199,
+  "table:row_count": 199,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -126,7 +126,7 @@
     "styles/default",
     "styles/city-renderer"
   ],
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T09:57:53+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -156,10 +156,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.31106484018788,
-          38.53358364549502,
-          -90.1784387857798,
-          38.700005561412404
+          -90.31105862089287,
+          38.533576524273116,
+          -90.17843260219051,
+          38.6999984102192
         ]
       ]
     },
@@ -203,8 +203,8 @@
       "href": "./tif-districts.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Tax Increment Financing (TIF) Districts (GeoParquet)",
-      "file:size": 82679,
-      "file:checksum": "12206e8d434ae792184e83e8f6ce974bfa2cc1313ec211315a5af615bb1f2dc53260",
+      "file:size": 83043,
+      "file:checksum": "12205904dd678f95b0d0531946087de1e3481d40f80ad9f6f0fb19f8a241e7e6b179",
       "roles": [
         "data"
       ],
@@ -214,8 +214,8 @@
       "href": "./tif-districts.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "tif-districts (vector tiles)",
-      "file:size": 235047,
-      "file:checksum": "1220f74bd4741b4ad8e9fa089d07fcdb16672e5b2050af973383b102c205028ac19f",
+      "file:size": 238174,
+      "file:checksum": "1220a22b79ab4bb39e54a18d94ade91b66fda22071549324cb6b8c97fdfa4e5a3eed",
       "roles": [
         "visual"
       ],
@@ -270,8 +270,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Tax Increment Financing (TIF) Districts rendered with the default style",
-      "file:size": 354737,
-      "file:checksum": "12208cee29626fa2b5bf8b399f35c2e840076bb8e292df9c129b228f41cbca3e8b1a",
+      "file:size": 669334,
+      "file:checksum": "1220ed27aec16303781423afa67214c6121d91c29830e7c6dfdacc18c9cc3a197efa",
       "roles": [
         "thumbnail"
       ],

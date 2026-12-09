@@ -19,9 +19,9 @@
   "editorField": "Editor"
  },
  "editingInfo": {
-  "lastEditDate": 1785435590009,
-  "schemaLastEditDate": 1772826862817,
-  "dataLastEditDate": 1785435590009
+  "lastEditDate": 1796769081823,
+  "schemaLastEditDate": 1795448526818,
+  "dataLastEditDate": 1796769081823
  },
  "relationships": [],
  "isDataVersioned": false,
@@ -140,7 +140,11 @@
    "SUM",
    "AVG",
    "VAR",
+   "VAR_SAMP",
+   "VAR_POP",
    "STDDEV",
+   "STDDEV_SAMP",
+   "STDDEV_POP",
    "MIN",
    "MAX",
    "PERCENTILE_CONT",
@@ -1089,6 +1093,38 @@
    "isUnique": false,
    "description": "Shape Index",
    "indexType": "Spatial"
+  },
+  {
+   "name": "utilmaterial_Index",
+   "fields": "utilmaterial",
+   "isAscending": true,
+   "isUnique": false,
+   "description": "utilmaterial_Index",
+   "indexType": "Attribute"
+  },
+  {
+   "name": "utilstatus_Index",
+   "fields": "utilstatus",
+   "isAscending": true,
+   "isUnique": false,
+   "description": "utilstatus_Index",
+   "indexType": "Attribute"
+  },
+  {
+   "name": "custmaterial_Index",
+   "fields": "custmaterial",
+   "isAscending": true,
+   "isUnique": false,
+   "description": "custmaterial_Index",
+   "indexType": "Attribute"
+  },
+  {
+   "name": "custstatus_Index",
+   "fields": "custstatus",
+   "isAscending": true,
+   "isUnique": false,
+   "description": "custstatus_Index",
+   "indexType": "Attribute"
   }
  ],
  "dateFieldsTimeReference": {
@@ -1487,7 +1523,7 @@
  "supportsEditingContingentValues": true,
  "supportedContingentValuesFormats": "JSON, PBF",
  "supportsFieldGroups": true,
- "supportedSyncDataOptions": 260,
+ "supportedSyncDataOptions": 49412,
  "hasStaticData": false,
  "maxRecordCount": 2000,
  "standardMaxRecordCount": 16000,

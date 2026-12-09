@@ -47,8 +47,8 @@ Downloadable NIBRS crime data published by the St. Louis Metropolitan Police Dep
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./crime.parquet | 10.6 MB | 122063805059... |
-| ./crime.pmtiles | 5.8 MB | 12201feef727... |
+| ./crime.parquet | 11.2 MB | 122016c72eba... |
+| ./crime.pmtiles | 6.1 MB | 12205e1166b0... |
 | ./styles/default.json | 1.7 KB | 122064c26483... |
 | ./styles/style-category.json | 2.0 KB | 122069865461... |
 | ./styles/style-firearm.json | 1.2 KB | 12203d45cd2a... |

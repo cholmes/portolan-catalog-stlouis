@@ -124,7 +124,7 @@
   ],
   "portolan:total_size_bytes": 8781788,
   "portolan:asset_count": 1,
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T09:57:53+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -154,10 +154,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.3196726708832,
-          38.5340158845404,
-          -90.1810161864447,
-          38.7645417490548
+          -90.31966647594233,
+          38.53400871619736,
+          -90.18101002674041,
+          38.764534534857155
         ]
       ]
     },
@@ -198,8 +198,8 @@
       "href": "./lead-service-lines.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Lead Service Line Inventory (GeoParquet)",
-      "file:size": 8871466,
-      "file:checksum": "12205a267c78110eebd7e2105152f7d7fb7e378d2e07ccf0d1d7413f3017a2084155",
+      "file:size": 8875793,
+      "file:checksum": "1220c4251232522bcf2404ba5443d659d69ecf7e806cf32fa937ebb7e51ca766e1ff",
       "roles": [
         "data"
       ],
@@ -209,8 +209,8 @@
       "href": "./lead-service-lines.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Lead Service Line Inventory (PMTiles)",
-      "file:size": 2342056,
-      "file:checksum": "122073641b68e2e306a12290f443357c02be63e530bb440e8e2b1e0768b15eb6ed2c",
+      "file:size": 2343296,
+      "file:checksum": "12206dff187a49e836b668789972da0f8ffc4a8b635f9c773dd05008971b82422c05",
       "roles": [
         "visual"
       ],
@@ -265,8 +265,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Lead Service Line Inventory rendered with the default style",
-      "file:size": 207469,
-      "file:checksum": "1220db71e624070bbca60ec61c8bc851d6b73f36fe1e20b576266fc1644c3cb29aa5",
+      "file:size": 386457,
+      "file:checksum": "1220706a3b94b5b2006419e19aa7f3494ca000202142b7d6ed1513be84d991611ac6",
       "roles": [
         "thumbnail"
       ],

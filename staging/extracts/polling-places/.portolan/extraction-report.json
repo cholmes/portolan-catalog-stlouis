@@ -1,8 +1,8 @@
 {
-  "extraction_date": "2026-08-05T16:53:59.994922+00:00",
+  "extraction_date": "2026-12-09T10:04:16.619223+00:00",
   "source_url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Polling_Centers_WFL1/FeatureServer",
-  "portolan_version": "1.0.0a0",
-  "gpio_version": "1.3.0",
+  "portolan_version": "0.8.0",
+  "gpio_version": "1.6.0",
   "metadata_extracted": {
     "source_url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Polling_Centers_WFL1/FeatureServer",
     "description": null,
@@ -21,8 +21,8 @@
       "warnings": [],
       "attempts": 1,
       "features": 152,
-      "size_bytes": 12236,
-      "duration_seconds": 1.3783621250186116,
+      "size_bytes": 19466,
+      "duration_seconds": 3.6483791660284624,
       "output_path": "polling_centers/polling_centers.parquet"
     }
   ],
@@ -33,7 +33,7 @@
     "skipped": 0,
     "empty": 0,
     "total_features": 152,
-    "total_size_bytes": 12236,
-    "total_duration_seconds": 1.3783621250186116
+    "total_size_bytes": 19466,
+    "total_duration_seconds": 3.6483791660284624
   }
 }

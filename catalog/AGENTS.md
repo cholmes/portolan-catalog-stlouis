@@ -16,7 +16,7 @@ AGENTS.md with fields, quirks, and joins.
 
 ## The join graph
 
-`parcels` is the hub (134,362 rows):
+`parcels` is the hub (134,298 rows):
 
 - `property-sales.AsrParcelId` = `parcels.ParcelId`
 - `lra-property.Handle` / `tax-abated-parcels.HANDLE` = `parcels.HANDLE`

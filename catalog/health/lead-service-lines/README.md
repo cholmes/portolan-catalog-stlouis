@@ -8,7 +8,7 @@ Lead Service Line Inventory Feature Layer Service Mirrored from [the city's open
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.3196726708832, 38.5340158845404, -90.1810161864447, 38.7645417490548]
+- **Bounding Box**: [-90.31966647594233, 38.53400871619736, -90.18101002674041, 38.764534534857155]
 
 ## Temporal Coverage
 
@@ -35,8 +35,8 @@ Lead Service Line Inventory Feature Layer Service Mirrored from [the city's open
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./lead-service-lines.parquet | 8.5 MB | 12205a267c78... |
-| ./lead-service-lines.pmtiles | 2.2 MB | 122073641b68... |
+| ./lead-service-lines.parquet | 8.5 MB | 1220c4251232... |
+| ./lead-service-lines.pmtiles | 2.2 MB | 12206dff187a... |
 | ./styles/city-renderer.json | 551 B | 1220f6a2278d... |
 | ./styles/default.json | 1.8 KB | 122090dd0be2... |
 | ./styles/style-customer-side.json | 1.7 KB | 1220e2ad8bc9... |
