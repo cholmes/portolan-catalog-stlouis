@@ -2,7 +2,7 @@
 
 All mapped planting sites within the city for tree plantings managed by the Forestry Division. Street tree planting sites are re-used, while park tree sites tend not to be. This data contains vacant sites, as well.
 
-134,588 rows; geometry: Point (WGS84 lon/lat unless noted).
+135,241 rows; geometry: Point (WGS84 lon/lat unless noted).
 
 ## Access
 
@@ -45,4 +45,4 @@ Address fields (STREET_NUM, STREET) join loosely to parcel situs addresses.
 
 ## Provenance
 
-Mirror of [City Trees (Planting Sites)](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=121) from the City of St. Louis; source: https://maps9.stlouis-mo.gov/arcgis/rest/services/FORESTRY/FORESTRY_TREES/MapServer. No explicit license is published — see the source page. Synced 2026-08-14T12:21:16+00:00.
+Mirror of [City Trees (Planting Sites)](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=121) from the City of St. Louis; source: https://maps9.stlouis-mo.gov/arcgis/rest/services/FORESTRY/FORESTRY_TREES/MapServer. No explicit license is published — see the source page. Synced 2026-12-09T09:57:53+00:00.

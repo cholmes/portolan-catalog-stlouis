@@ -2,7 +2,7 @@
 
 Downloadable NIBRS crime data published by the St. Louis Metropolitan Police Department.
 
-367,449 rows; geometry: Point (WGS84 lon/lat unless noted).
+389,454 rows; geometry: Point (WGS84 lon/lat unless noted).
 
 ## Access
 
@@ -48,4 +48,4 @@ NbhdNum = neighborhoods.NHD_NUM; District = police-districts.DISTNO; spatial joi
 
 ## Provenance
 
-Mirror of [Crime (NIBRS)](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=69) from the City of St. Louis; source: https://www.slmpd.org/crime_stats.shtml. No explicit license is published — see the source page. Synced 2026-08-14T12:21:16+00:00.
+Mirror of [Crime (NIBRS)](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=69) from the City of St. Louis; source: https://www.slmpd.org/crime_stats.shtml. No explicit license is published — see the source page. Synced 2026-12-09T10:03:06+00:00.

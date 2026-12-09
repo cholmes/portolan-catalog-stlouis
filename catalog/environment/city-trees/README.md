@@ -8,7 +8,7 @@ All mapped planting sites within the city for tree plantings managed by the Fore
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.31905014666943, 38.53803360742266, -90.18166533240996, 38.77227897343304]
+- **Bounding Box**: [-90.31904392699794, 38.53802648580809, -90.18165914755824, 38.77227180490985]
 
 ## Temporal Coverage
 
@@ -47,8 +47,8 @@ All mapped planting sites within the city for tree plantings managed by the Fore
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./city-trees.parquet | 11.4 MB | 12205adb4ef4... |
-| ./city-trees.pmtiles | 3.0 MB | 12204a962946... |
+| ./city-trees.parquet | 11.5 MB | 122014d271ae... |
+| ./city-trees.pmtiles | 3.0 MB | 122057dd7fe8... |
 | ./styles/city-renderer.json | 2.5 KB | 122078e05835... |
 | ./styles/default.json | 815 B | 1220efab6528... |
 | ./styles/style-condition.json | 2.0 KB | 1220e15a6f05... |

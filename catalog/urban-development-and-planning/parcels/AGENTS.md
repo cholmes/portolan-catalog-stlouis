@@ -2,7 +2,7 @@
 
 Current and historic parcel data
 
-134,362 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
+134,298 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 
@@ -43,4 +43,4 @@ property-sales.AsrParcelId = parcels.ParcelId; tax-abated-parcels and lra-proper
 
 ## Provenance
 
-Mirror of [Parcels](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=82) from the City of St. Louis; source: https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/PARCELS_PUBLIC/MapServer. No explicit license is published — see the source page. Synced 2026-08-14T12:21:16+00:00.
+Mirror of [Parcels](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=82) from the City of St. Louis; source: https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/PARCELS_PUBLIC/MapServer. No explicit license is published — see the source page. Synced 2026-12-09T09:57:53+00:00.

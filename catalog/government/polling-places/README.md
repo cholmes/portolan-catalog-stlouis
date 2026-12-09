@@ -8,7 +8,7 @@ Polling Centers Mirrored from [the city's open data portal](https://stlcity.maps
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-90.3050004904117, 38.5547563625089, -90.189081401042, 38.7213217471834]
+- **Bounding Box**: [-90.30500049041171, 38.55475636250894, -90.18908140104203, 38.72132174718343]
 
 ## Temporal Coverage
 
@@ -42,8 +42,8 @@ Polling Centers Mirrored from [the city's open data portal](https://stlcity.maps
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./polling-places.parquet | 21.0 KB | 1220db38dfc9... |
-| ./polling-places.pmtiles | 203.7 KB | 122014f74230... |
+| ./polling-places.parquet | 21.0 KB | 1220ec26d93f... |
+| ./polling-places.pmtiles | 203.8 KB | 1220055f5d31... |
 | ./styles/city-renderer.json | 532 B | 12204d13d332... |
 | ./styles/default.json | 1.3 KB | 122038b36713... |
 | ./styles/style-accessible.json | 1.3 KB | 1220c74a625c... |

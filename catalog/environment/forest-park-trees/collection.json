@@ -62,8 +62,8 @@
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "geoparquet:geometry_type": "Point",
-  "geoparquet:feature_count": 15450,
-  "table:row_count": 15450,
+  "geoparquet:feature_count": 15183,
+  "table:row_count": 15183,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -260,7 +260,7 @@
   ],
   "portolan:total_size_bytes": 1450857,
   "portolan:asset_count": 1,
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T09:57:53+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -286,10 +286,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.30422475374915,
-          38.62892262037322,
-          -90.26397918128154,
-          38.64754437868794
+          -90.30421853468577,
+          38.62891548208673,
+          -90.26397297350374,
+          38.64753723811479
         ]
       ]
     },
@@ -331,8 +331,8 @@
       "href": "./forest-park-trees.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Forest Park Trees (GeoParquet)",
-      "file:size": 1450857,
-      "file:checksum": "12207287763a4586cec26bbd8bce97df45baeea494169d7961654fd145a27a61fd25",
+      "file:size": 1425461,
+      "file:checksum": "1220f092bc91d623c4d869ac763d2ec4c2b55fabe6905cac99a3724cea2450711ac9",
       "roles": [
         "data"
       ],
@@ -342,8 +342,8 @@
       "href": "./forest-park-trees.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Forest Park Trees (PMTiles)",
-      "file:size": 9165378,
-      "file:checksum": "12204572765de15f8a194fa46dd313952f990db114ad62c031c5c828b93aee27dc23",
+      "file:size": 9134735,
+      "file:checksum": "12200933dfaadfe49792ef2a683ba7ef7b73b3884c90d07f2927784950bd6f98a681",
       "roles": [
         "visual"
       ],
@@ -398,8 +398,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Forest Park Trees rendered with the default style",
-      "file:size": 527049,
-      "file:checksum": "1220425d563e2fe99631645efced22b62ba37941abe420985cf99d576350ee2d6c6a",
+      "file:size": 830057,
+      "file:checksum": "1220e90fe686ca788665d8470cd5b4b9f2a40fa0e9944b6a6b5daffbf52668475d07",
       "roles": [
         "thumbnail"
       ],

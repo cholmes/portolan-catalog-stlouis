@@ -61,8 +61,8 @@
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "geoparquet:geometry_type": "Point",
-  "geoparquet:feature_count": 134588,
-  "table:row_count": 134588,
+  "geoparquet:feature_count": 135241,
+  "table:row_count": 135241,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -164,7 +164,7 @@
     "styles/default",
     "styles/city-renderer"
   ],
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T09:57:53+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -198,10 +198,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.31905014666943,
-          38.53803360742266,
-          -90.18166533240996,
-          38.77227897343304
+          -90.31904392699794,
+          38.53802648580809,
+          -90.18165914755824,
+          38.77227180490985
         ]
       ]
     },
@@ -237,8 +237,8 @@
       "href": "./city-trees.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "City Trees (Planting Sites) (GeoParquet)",
-      "file:size": 11992746,
-      "file:checksum": "12205adb4ef46db8e121aa3095b958bcd35f3625ac806234c62b2fe9f13daa80e583",
+      "file:size": 12069867,
+      "file:checksum": "122014d271aefb00b08ea55acc536842bb1c3b6679f5f73a97f242ce0f7b817689a4",
       "roles": [
         "data"
       ],
@@ -248,8 +248,8 @@
       "href": "./city-trees.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "city-trees (vector tiles)",
-      "file:size": 3099604,
-      "file:checksum": "12204a962946f84ea4698252a4c042d4bcafa6c6fc5c351f9506235b42a33d745499",
+      "file:size": 3108986,
+      "file:checksum": "122057dd7fe8fa60f3f35d41fc04bc8a8ac0cbb5d7a573ea3865360696be6f3554f5",
       "roles": [
         "visual"
       ],
@@ -326,8 +326,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "City Trees (Planting Sites) rendered with the default style",
-      "file:size": 395311,
-      "file:checksum": "12203e30b419af96f9d9cd0e4370f634c917723bb3a517872a9d0fa8434910f40af6",
+      "file:size": 395491,
+      "file:checksum": "122050ba5069627533ed63d0c0b93ea5d81e81e997f1217558abcf74a2675b5f012e",
       "roles": [
         "thumbnail"
       ],

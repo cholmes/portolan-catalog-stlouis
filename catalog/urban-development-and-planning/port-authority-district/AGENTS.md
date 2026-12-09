@@ -27,4 +27,4 @@ The river trade the district exists for is quantified in the us-federal-data reg
 
 ## Provenance
 
-Mirror of [Port Authority District](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=55) from the City of St. Louis; source: https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Port_Authority_District_Boundary/FeatureServer. No explicit license is published — see the source page. Synced 2026-08-14T12:21:16+00:00.
+Mirror of [Port Authority District](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=55) from the City of St. Louis; source: https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Port_Authority_District_Boundary/FeatureServer. No explicit license is published — see the source page. Synced 2026-08-05T16:51:48+00:00.

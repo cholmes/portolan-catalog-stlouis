@@ -60,8 +60,8 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:feature_count": 126945,
-  "table:row_count": 126945,
+  "geoparquet:feature_count": 126911,
+  "table:row_count": 126911,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -107,7 +107,7 @@
     "styles/style-boundaries",
     "styles/style-broad-use"
   ],
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T09:57:53+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -172,8 +172,8 @@
       "href": "./zoning.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Zoning (GeoParquet)",
-      "file:size": 16981825,
-      "file:checksum": "1220c46633ca06ffe944bf978bf25721a1fe37595b49dc6b5b4c8742e4bb7cfb2bd3",
+      "file:size": 16974552,
+      "file:checksum": "122068074a329a407c481e3b4197596cff6fe33da172d819b5d883d57459f6ed4178",
       "roles": [
         "data"
       ],
@@ -183,8 +183,8 @@
       "href": "./zoning.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "zoning (vector tiles)",
-      "file:size": 9670713,
-      "file:checksum": "12207500861df5ac8b49857a2c7873feefba11b47a89f753e0f210cbc4ab023e4adb",
+      "file:size": 9663203,
+      "file:checksum": "1220ce35368fb8a209acd60267b5c40124f89ffd96b778928b7bcff753e5a0b79e86",
       "roles": [
         "visual"
       ],
@@ -239,8 +239,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Zoning rendered with the default style",
-      "file:size": 314314,
-      "file:checksum": "1220cae9c9d6513e1466932de1386932693e0b0259cbf4b801a9476460799571be65",
+      "file:size": 464665,
+      "file:checksum": "122027c3c3208b16abd96decdf065bf782b70c937a61d4a00e011b6f67a0e7c7b410",
       "roles": [
         "thumbnail"
       ],

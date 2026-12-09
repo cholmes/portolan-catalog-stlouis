@@ -27,4 +27,4 @@ Spatial against parcels or block groups for exposure counts. For the disaster hi
 
 ## Provenance
 
-Mirror of [Floodplain](https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer) from the City of St. Louis; source: https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer. No explicit license is published — see the source page. Synced 2026-08-14T12:21:16+00:00.
+Mirror of [Floodplain](https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer) from the City of St. Louis; source: https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer. No explicit license is published — see the source page. Synced 2026-08-05T16:51:48+00:00.

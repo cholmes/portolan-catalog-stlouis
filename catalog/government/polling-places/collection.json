@@ -148,7 +148,7 @@
   ],
   "portolan:total_size_bytes": 21526,
   "portolan:asset_count": 1,
-  "updated": "2026-08-14T12:21:16+00:00",
+  "updated": "2026-12-09T09:57:53+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -174,10 +174,10 @@
     "spatial": {
       "bbox": [
         [
-          -90.3050004904117,
-          38.5547563625089,
-          -90.189081401042,
-          38.7213217471834
+          -90.30500049041171,
+          38.55475636250894,
+          -90.18908140104203,
+          38.72132174718343
         ]
       ]
     },
@@ -218,8 +218,8 @@
       "href": "./polling-places.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Polling Centers (GeoParquet)",
-      "file:size": 21526,
-      "file:checksum": "1220db38dfc9644b153035dc581019acadba779907a939e4f2f8e3182375bc7f2ac0",
+      "file:size": 21532,
+      "file:checksum": "1220ec26d93f690027a3dc4ae9f2ca9348f57889cce914b291e713d233f2692d5f8f",
       "roles": [
         "data"
       ],
@@ -229,8 +229,8 @@
       "href": "./polling-places.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Polling Centers (PMTiles)",
-      "file:size": 208634,
-      "file:checksum": "122014f742308c8c045174279a298de529faf6bf9f422d52177325e98e8adca9acb2",
+      "file:size": 208690,
+      "file:checksum": "1220055f5d31101fb7afa288bae2dcd996ea76c7f5b5007ffd969092a90d62ec201a",
       "roles": [
         "visual"
       ],
@@ -285,8 +285,8 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Polling Centers rendered with the default style",
-      "file:size": 201270,
-      "file:checksum": "12205b6aac9d0b42089e2d29a9a10574edbe1fb1104b0ab416136289eb47a6a897fe",
+      "file:size": 383978,
+      "file:checksum": "1220a0391554931154f19ab28719e61a9eb0288c7482fdc736afcd869bbab991db1f",
       "roles": [
         "thumbnail"
       ],

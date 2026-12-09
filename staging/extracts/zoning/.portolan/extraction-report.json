@@ -1,8 +1,8 @@
 {
-  "extraction_date": "2026-08-05T01:08:22.163722+00:00",
+  "extraction_date": "2026-12-09T10:00:26.830254+00:00",
   "source_url": "https://maps9.stlouis-mo.gov/arcgis/rest/services/PDA/Zoning/MapServer",
-  "portolan_version": "0.7.0",
-  "gpio_version": "1.3.0",
+  "portolan_version": "0.8.0",
+  "gpio_version": "1.6.0",
   "metadata_extracted": {
     "source_url": "https://maps9.stlouis-mo.gov/arcgis/rest/services/PDA/Zoning/MapServer",
     "description": null,
@@ -22,9 +22,9 @@
       "status": "success",
       "warnings": [],
       "attempts": 1,
-      "features": 126945,
-      "size_bytes": 11447350,
-      "duration_seconds": 20.999724792083725,
+      "features": 126911,
+      "size_bytes": 14758118,
+      "duration_seconds": 28.0970949580078,
       "output_path": "zoning/zoning.parquet"
     }
   ],
@@ -33,8 +33,9 @@
     "succeeded": 1,
     "failed": 0,
     "skipped": 0,
-    "total_features": 126945,
-    "total_size_bytes": 11447350,
-    "total_duration_seconds": 20.999724792083725
+    "empty": 0,
+    "total_features": 126911,
+    "total_size_bytes": 14758118,
+    "total_duration_seconds": 28.0970949580078
   }
 }

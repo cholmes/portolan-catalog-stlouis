@@ -10,9 +10,9 @@
  "copyrightText": "",
  "defaultVisibility": true,
  "editingInfo": {
-  "lastEditDate": 1785619510501,
-  "schemaLastEditDate": 1785610676569,
-  "dataLastEditDate": 1785619510501
+  "lastEditDate": 1790883417204,
+  "schemaLastEditDate": 1789582276018,
+  "dataLastEditDate": 1790883417204
  },
  "relationships": [],
  "isDataVersioned": false,
@@ -126,7 +126,11 @@
    "SUM",
    "AVG",
    "VAR",
+   "VAR_SAMP",
+   "VAR_POP",
    "STDDEV",
+   "STDDEV_SAMP",
+   "STDDEV_POP",
    "MIN",
    "MAX",
    "PERCENTILE_CONT",
@@ -482,7 +486,7 @@
  "supportsEditingContingentValues": true,
  "supportedContingentValuesFormats": "JSON, PBF",
  "supportsFieldGroups": true,
- "supportedSyncDataOptions": 260,
+ "supportedSyncDataOptions": 49412,
  "hasStaticData": true,
  "maxRecordCount": 2000,
  "standardMaxRecordCount": 16000,
