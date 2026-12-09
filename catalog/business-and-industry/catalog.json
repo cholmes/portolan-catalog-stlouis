@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-briefcase.svg",
+      "type": "image/svg+xml",
+      "title": "Business and Industry icon"
+    },
+    {
       "rel": "child",
       "href": "./tif-districts/collection.json",
       "type": "application/json",

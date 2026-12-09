@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-trees.svg",
+      "type": "image/svg+xml",
+      "title": "Leisure and Culture icon"
+    },
+    {
       "rel": "child",
       "href": "./parks/collection.json",
       "type": "application/json",

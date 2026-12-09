@@ -42,7 +42,6 @@ A database containing information on city parks, park amenities, and amenity att
 |------|------|----------|
 | ./parks.parquet | 55.9 KB | 1220eaff8644... |
 | ./parks.pmtiles | 145.8 KB | 1220acaf63e0... |
-| ./styles/city-renderer.json | 480 B | 122000776923... |
 | ./styles/default.json | 1.0 KB | 122015c26ff6... |
 | ./styles/style-class.json | 1.7 KB | 1220fd983f64... |
 | ./styles/style-size.json | 1.1 KB | 12208f7e1a30... |

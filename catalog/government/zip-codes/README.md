@@ -42,7 +42,6 @@ ZIP code areas from the city's boundaries map service. Mirrored from [the city's
 |------|------|----------|
 | ./zip-codes.parquet | 28.4 KB | 1220939b241d... |
 | ./zip-codes.pmtiles | 127.3 KB | 1220b947413b... |
-| ./styles/city-renderer.json | 741 B | 12203fe270bd... |
 | ./styles/default.json | 1.3 KB | 1220cbf4bc51... |
 | ./styles/style-boundaries.json | 459 B | 1220dc4a979f... |
 | ./styles/style-subtle.json | 1.1 KB | 1220695b255f... |

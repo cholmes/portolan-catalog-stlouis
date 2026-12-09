@@ -35,7 +35,6 @@ This feature represents the District boundary for the St. Louis Port Authority. 
 |------|------|----------|
 | ./port-authority-district.parquet | 16.5 KB | 1220c315317b... |
 | ./port-authority-district.pmtiles | 30.5 KB | 12205ad1cc13... |
-| ./styles/city-renderer.json | 557 B | 1220fcf447b7... |
 | ./styles/default.json | 807 B | 1220f493599e... |
 | ./styles/style-dashed.json | 570 B | 1220ba222a0f... |
 | ./styles/style-outline.json | 485 B | 122071b2778f... |

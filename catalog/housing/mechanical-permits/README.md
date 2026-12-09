@@ -80,7 +80,7 @@ Mechanical permit information by property type, year, neighborhood, ward, and pr
 |------|------|----------|
 | ./mechanical-permits.parquet | 4.2 MB | 1220220e6613... |
 | ./mechanical-permits.pmtiles | 10.7 MB | 12206ae8988c... |
-| ./thumbnail.png | 391.6 KB | 12201051d41c... |
+| ./thumbnail.png | 450.1 KB | 12203cb53fbc... |
 | ./styles/default.json | 1.4 KB | 12203a6a7a0f... |
 | ./styles/style-recent.json | 1.0 KB | 122042891edb... |
 | ./styles/style-solid.json | 534 B | 12204341e887... |

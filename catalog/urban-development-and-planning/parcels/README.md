@@ -166,7 +166,6 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 |------|------|----------|
 | ./parcels.parquet | 30.1 MB | 12205a71db58... |
 | ./parcels.pmtiles | 34.8 MB | 1220c7b961e9... |
-| ./styles/city-renderer.json | 525 B | 1220d4ff4909... |
 | ./styles/default.json | 801 B | 12207be6f755... |
 | ./styles/style-assessed-value.json | 1.4 KB | 1220fd5b0b12... |
 | ./styles/style-city-assessor.json | 545 B | 12200930a396... |
@@ -175,7 +174,7 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 | ./thumbnail.png | 668.5 KB | 1220dfe0c20a... |
 | ./styles/style-zoning.json | 1.9 KB | 1220d402120c... |
 | https://static.stlouis-mo.gov/open-data/ASSESSOR/PARCELS.zip | 37.2 MB | 12208764dc57... |
-| https://static.stlouis-mo.gov/open-data/PLANNING/parcels/parcels-basic-info.csv | 14.5 MB | 122070546fdf... |
+| https://static.stlouis-mo.gov/open-data/PLANNING/parcels/parcels-basic-info.csv | 14.5 MB | 1220890d32ae... |
 
 ## Quick Start
 

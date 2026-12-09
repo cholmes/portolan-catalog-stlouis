@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T13:01:02+00:00",
+  "generated": "2026-12-09T13:48:56+00:00",
   "note": "Size and sha2-256 multihash of the City of St. Louis source files each collection mirrors, as served at the time above. Written by tools/fetch_source_meta.py; consumed by tools/finalize_stac.py to emit `source`-role assets.",
   "collections": {
     "wards": [
@@ -78,7 +78,7 @@
       {
         "key": "source-1997-2000",
         "primary": true,
-        "url": "https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_1997-2000.zip",
+        "url": "https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_1997-2000.zip",
         "title": "Historical parcels 1997\u20132000 (zipped Shapefiles)",
         "type": "application/zip",
         "size": 94809214,
@@ -87,7 +87,7 @@
       {
         "key": "source-2001-2005",
         "primary": true,
-        "url": "https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2001-2005.zip",
+        "url": "https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2001-2005.zip",
         "title": "Historical parcels 2001\u20132005 (zipped Shapefiles)",
         "type": "application/zip",
         "size": 120326328,
@@ -96,7 +96,7 @@
       {
         "key": "source-2006-2010",
         "primary": true,
-        "url": "https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2006-2010.zip",
+        "url": "https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2006-2010.zip",
         "title": "Historical parcels 2006\u20132010 (zipped Shapefiles)",
         "type": "application/zip",
         "size": 120276545,
@@ -105,7 +105,7 @@
       {
         "key": "source-2011-2015",
         "primary": true,
-        "url": "https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2011-2015.zip",
+        "url": "https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2011-2015.zip",
         "title": "Historical parcels 2011\u20132015 (zipped Shapefiles)",
         "type": "application/zip",
         "size": 126829173,
@@ -114,7 +114,7 @@
       {
         "key": "source-2016-2020",
         "primary": true,
-        "url": "https://www.stlouis-mo.gov/data/upload/data-files/stl_parcels_2016-2020.zip",
+        "url": "https://static.stlouis-mo.gov/open-data/assessor/legacy/stl_parcels_2016-2020.zip",
         "title": "Historical parcels 2016\u20132020 (zipped Shapefiles)",
         "type": "application/zip",
         "size": 54584255,

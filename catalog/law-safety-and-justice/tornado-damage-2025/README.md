@@ -70,7 +70,6 @@ NWS/NOAA damage assessment data for the May 2025 St. Louis tornado, with Prop NS
 |------|------|----------|
 | ./tornado-damage-2025.parquet | 38.8 KB | 1220071dd387... |
 | ./tornado-damage-2025.pmtiles | 102.3 KB | 12204e19ae59... |
-| ./styles/city-renderer.json | 552 B | 122088a60d8d... |
 | ./styles/default.json | 2.2 KB | 12205d7013aa... |
 | ./styles/style-layers.json | 1.5 KB | 1220b5a362a2... |
 | ./styles/style-path.json | 738 B | 12206e3b52b4... |

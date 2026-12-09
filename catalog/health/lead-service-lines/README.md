@@ -37,7 +37,6 @@ Lead Service Line Inventory Feature Layer Service Mirrored from [the city's open
 |------|------|----------|
 | ./lead-service-lines.parquet | 8.5 MB | 1220c4251232... |
 | ./lead-service-lines.pmtiles | 2.2 MB | 12206dff187a... |
-| ./styles/city-renderer.json | 551 B | 1220f6a2278d... |
 | ./styles/default.json | 1.8 KB | 122090dd0be2... |
 | ./styles/style-customer-side.json | 1.7 KB | 1220e2ad8bc9... |
 | ./styles/style-material.json | 2.0 KB | 12208e90bda8... |

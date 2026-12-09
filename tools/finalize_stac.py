@@ -516,6 +516,13 @@ def finalize_collection(coll_id: str) -> None:
             assets[key] = {"href": f"./styles/{sf.name}",
                            "type": "application/vnd.mapbox.style+json",
                            "roles": ["style"]}
+    # ...and that no asset outlives its file. make_styles drops a city
+    # renderer that paints every feature one colour, so the entry it left
+    # behind would otherwise point at a 404.
+    have = {f"styles/{sf.stem}" for sf in style_files}
+    for key in [k for k in assets
+                if k.startswith("styles/") and k not in have]:
+        del assets[key]
     joined = coll_dir / f"{coll_id}-joined.parquet"
     if joined.exists():
         right = JOINS[coll_id]["right"]
@@ -778,6 +785,13 @@ def finalize_overture(coll_id: str, coll_dir, f, coll: dict, src: dict) -> None:
             assets[key] = {"href": f"./styles/{sf.name}",
                            "type": "application/vnd.mapbox.style+json",
                            "roles": ["style"]}
+    # ...and that no asset outlives its file. make_styles drops a city
+    # renderer that paints every feature one colour, so the entry it left
+    # behind would otherwise point at a 404.
+    have = {f"styles/{sf.stem}" for sf in style_files}
+    for key in [k for k in assets
+                if k.startswith("styles/") and k not in have]:
+        del assets[key]
     for key, a in assets.items():
         href = a.get("href", "")
         if href.endswith(".parquet"):
@@ -993,6 +1007,13 @@ def finalize_census(coll_id: str, coll_dir, f, coll: dict, src: dict) -> None:
             assets[key] = {"href": f"./styles/{sf.name}",
                            "type": "application/vnd.mapbox.style+json",
                            "roles": ["style"]}
+    # ...and that no asset outlives its file. make_styles drops a city
+    # renderer that paints every feature one colour, so the entry it left
+    # behind would otherwise point at a 404.
+    have = {f"styles/{sf.stem}" for sf in style_files}
+    for key in [k for k in assets
+                if k.startswith("styles/") and k not in have]:
+        del assets[key]
     for key, a in assets.items():
         href = a.get("href", "")
         if href.endswith(".parquet"):
@@ -1103,6 +1124,28 @@ def finalize_root() -> None:
     print("✓ catalog.json finalized")
 
 
+# One lucide glyph per topic group, served from catalog/_assets/icons/ and
+# linked with rel:"icon" — the convention us-federal-data already uses, so a
+# browser that reads one catalog's icons reads this one's too. The glyphs are
+# lucide-static (ISC); the choices mirror the slug-to-icon map that
+# stlouis-data-browser carries in src/utils/stlHome.js, so the hosted browser
+# and a generic STAC browser show the same symbol for a group.
+GROUP_ICONS = {
+    "business-and-industry": "briefcase",
+    "community": "users",
+    "demographics": "chart-line",
+    "education-and-training": "graduation-cap",
+    "environment": "leaf",
+    "government": "landmark",
+    "health": "heart-pulse",
+    "housing": "house",
+    "law-safety-and-justice": "shield",
+    "leisure-and-culture": "trees",
+    "transportation-infrastructure-and-utilities": "route",
+    "urban-development-and-planning": "map",
+}
+
+
 def finalize_group(group: str) -> None:
     from sources import GROUP_CAPTIONS
     f = CATALOG / group / "catalog.json"
@@ -1121,6 +1164,13 @@ def finalize_group(group: str) -> None:
     links = [l for l in cat["links"] if l["rel"] not in ("child", "self")]
     ensure_link(links, "describedby", "./README.md", "text/markdown")
     ensure_link(links, "agents", "./AGENTS.md", "text/markdown")
+    glyph = GROUP_ICONS.get(group)
+    if glyph and (CATALOG / "_assets" / "icons" / f"lucide-{glyph}.svg").exists():
+        links = [l for l in links if l.get("rel") != "icon"]
+        links.append({"rel": "icon",
+                      "href": f"../_assets/icons/lucide-{glyph}.svg",
+                      "type": "image/svg+xml",
+                      "title": f"{GROUP_TITLES[group]} icon"})
     for cid in GROUPS[group]:
         if (CATALOG / group / cid / "collection.json").exists():
             links.append({"rel": "child", "href": f"./{cid}/collection.json",

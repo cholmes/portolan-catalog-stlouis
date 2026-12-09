@@ -34,7 +34,6 @@ ESRI shapefiles for city neighborhoods Mirrored from [the city's open data porta
 |------|------|----------|
 | ./neighborhoods.parquet | 46.2 KB | 122025f29ee7... |
 | ./neighborhoods.pmtiles | 172.7 KB | 12202d867471... |
-| ./styles/city-renderer.json | 537 B | 12205758c219... |
 | ./styles/default.json | 1.9 KB | 122072c69be5... |
 | ./styles/style-boundaries.json | 483 B | 1220e4a863d6... |
 | ./styles/style-number.json | 1.6 KB | 1220c069b5cd... |

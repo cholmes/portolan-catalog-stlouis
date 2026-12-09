@@ -47,7 +47,6 @@ Floodplain areas for the City of St. Louis, from the city's Floodplain map servi
 |------|------|----------|
 | ./floodplain.parquet | 3.7 MB | 122074477608... |
 | ./floodplain.pmtiles | 689.2 KB | 1220907922fd... |
-| ./styles/city-renderer.json | 531 B | 12201b542461... |
 | ./styles/default.json | 1.3 KB | 1220b07ba1aa... |
 | ./styles/style-boundaries.json | 462 B | 122031b21afe... |
 | ./styles/style-sfha.json | 1.0 KB | 1220d0c79c3c... |

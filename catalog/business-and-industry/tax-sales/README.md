@@ -43,7 +43,6 @@ Tax sale parcels from SLDC. Mirrored from [the city's open data portal](https://
 |------|------|----------|
 | ./tax-sales.parquet | 396.9 KB | 1220e7b9cb05... |
 | ./tax-sales.pmtiles | 1.0 MB | 12205e982f66... |
-| ./styles/city-renderer.json | 529 B | 12200bb7c96b... |
 | ./styles/default.json | 1.9 KB | 1220fd0fcf4a... |
 | ./styles/style-boundaries.json | 460 B | 1220a8e696fe... |
 | ./styles/style-solid.json | 488 B | 12206ce86ca6... |

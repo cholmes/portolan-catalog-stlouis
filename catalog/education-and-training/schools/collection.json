@@ -340,17 +340,6 @@
       ],
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
-    "styles/city-renderer": {
-      "href": "./styles/city-renderer.json",
-      "type": "application/vnd.mapbox.style+json",
-      "title": "City renderer",
-      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
-      "file:size": 1915,
-      "file:checksum": "12204cb5a2084b24cd409569b2cccab7fa1eb0997677a8267782a10faf57ed1bbdb7",
-      "roles": [
-        "style"
-      ]
-    },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
@@ -379,8 +368,8 @@
       "type": "application/vnd.mapbox.style+json",
       "title": "By school system",
       "description": "Colored by the source's school-system field.",
-      "file:size": 1572,
-      "file:checksum": "1220171b1fa2d330a4ed1e90f1901b705092181694205f75240de981c153e8bcec81",
+      "file:size": 2170,
+      "file:checksum": "12201be29dd5c44adb3ac85f33a857561a123038044075ca82c74261b1d6bc496a3b",
       "roles": [
         "style"
       ]

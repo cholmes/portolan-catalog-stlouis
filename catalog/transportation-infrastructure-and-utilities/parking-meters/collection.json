@@ -185,17 +185,6 @@
       "file:checksum": "1220d4c1ab7a724eb694d98802f2d622672a12755a016fbc903386411f241471cb73",
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
-    "styles/city-renderer": {
-      "href": "./styles/city-renderer.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "City renderer",
-      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
-      "file:size": 532,
-      "file:checksum": "122001a524405e2364f34b333f8ec72fef6a783cdf27c240f708e6ccf0429d462b5d"
-    },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
@@ -240,6 +229,17 @@
       "file:size": 309563,
       "file:checksum": "122070ad97284c80aaa31fbd8a0b3cee0d4b77ecb5cae4056f12252f6454b4f5df2a",
       "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-zone": {
+      "href": "./styles/style-zone.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "By parking zone",
+      "description": "Colored by the city's parking-zone number.",
+      "file:size": 1910,
+      "file:checksum": "12204496992a3df9a0c8f598e96d9e90e4be6889b860f6d7795b79d37bf19662d740"
     }
   },
   "updated": "2026-08-05T19:58:51+00:00",

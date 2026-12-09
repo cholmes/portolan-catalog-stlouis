@@ -27,6 +27,12 @@
       "title": "Human-readable documentation"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-chart-line.svg",
+      "type": "image/svg+xml",
+      "title": "Demographics icon"
+    },
+    {
       "rel": "child",
       "href": "./acs-block-groups/collection.json",
       "type": "application/json",

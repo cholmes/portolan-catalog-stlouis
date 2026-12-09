@@ -40,7 +40,6 @@ Floods Controls Mirrored from [the city's open data portal](https://stlcity.maps
 |------|------|----------|
 | ./flood-controls.parquet | 14.5 KB | 12206a435498... |
 | ./flood-controls.pmtiles | 28.4 KB | 1220327430e4... |
-| ./styles/city-renderer.json | 610 B | 12202c19f93e... |
 | ./styles/default.json | 1.5 KB | 12209e5f5530... |
 | ./styles/style-closing-stage.json | 1.9 KB | 12203011e5c9... |
 | ./styles/style-plain.json | 969 B | 122011731c92... |

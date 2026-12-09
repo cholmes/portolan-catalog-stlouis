@@ -32,6 +32,12 @@
       "type": "text/markdown"
     },
     {
+      "rel": "icon",
+      "href": "../_assets/icons/lucide-leaf.svg",
+      "type": "image/svg+xml",
+      "title": "Environment icon"
+    },
+    {
       "rel": "child",
       "href": "./floodplain/collection.json",
       "type": "application/json",

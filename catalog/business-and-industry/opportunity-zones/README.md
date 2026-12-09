@@ -35,7 +35,6 @@ Qualified Opportunity Zones (QOZs) within the City of Saint Louis. Qualified Opp
 |------|------|----------|
 | ./opportunity-zones.parquet | 66.6 KB | 1220bb7771da... |
 | ./opportunity-zones.pmtiles | 56.3 KB | 1220a8f07589... |
-| ./styles/city-renderer.json | 545 B | 12200176b48e... |
 | ./styles/default.json | 775 B | 12208ac754b0... |
 | ./styles/style-boundaries.json | 476 B | 122031c4a4d9... |
 | ./styles/style-labeled.json | 1.1 KB | 122087df6f51... |

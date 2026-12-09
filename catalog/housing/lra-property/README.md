@@ -98,8 +98,8 @@ Land Reutilization Authority data and search. Mirrored from [the city's open dat
 | ./styles/style-source.json | 1.6 KB | 12201a65e0c5... |
 | ./styles/style-usage.json | 1.6 KB | 1220b6d23480... |
 | ./thumbnail.png | 216.3 KB | 122089ce1c02... |
-| https://static.stlouis-mo.gov/open-data/SLDC/REAL-ESTATE/LRA_INVENTORY.csv | 2.8 MB | 1220b44528d7... |
-| https://static.stlouis-mo.gov/open-data/SLDC/REAL-ESTATE/LRA_INVENTORY_AVAILABLE.csv | 1.7 MB | 12204ded3997... |
+| https://static.stlouis-mo.gov/open-data/SLDC/REAL-ESTATE/LRA_INVENTORY.csv | 2.8 MB | 122021d55adb... |
+| https://static.stlouis-mo.gov/open-data/SLDC/REAL-ESTATE/LRA_INVENTORY_AVAILABLE.csv | 1.7 MB | 12205ef203a9... |
 
 ## Quick Start
 

@@ -75,7 +75,6 @@ Parcel-level vacancy indicators for St. Louis: vacant buildings, condemnations, 
 |------|------|----------|
 | ./vacancy-composite.parquet | 6.1 MB | 1220dd137697... |
 | ./vacancy-composite.pmtiles | 19.2 MB | 1220475f86ca... |
-| ./styles/city-renderer.json | 545 B | 12202c85b3ae... |
 | ./styles/default.json | 1.2 KB | 122007e90173... |
 | ./styles/style-source.json | 1.8 KB | 1220926cbf53... |
 | ./styles/style-year-built.json | 1.4 KB | 122017a8967b... |
