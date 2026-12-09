@@ -51,7 +51,7 @@ def fix_group_readme(readme: Path) -> int:
     text = readme.read_text()
 
     def repl(m: re.Match) -> str:
-        label, href = m.group(1), m.group(2)
+        href = m.group(2)
         parts = [p for p in href.strip("/").split("/") if p and p != "README.md"]
         while len(parts) > 1 and parts[0] == group:
             parts.pop(0)
