@@ -2,25 +2,45 @@
 
 Departments, Elected Officials, Voting, Services, Records
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [government/csb-311-requests](csb-311-requests/)
+### [CSB Service Requests (311)](csb-311-requests/README.md)
 
-### [government/election-precincts](election-precincts/)
+The Citizens' Service Bureau (CSB) is the customer service department for the City of St.
 
-### [government/election-results-nov-2024](election-results-nov-2024/)
+### [Election Wards & Precincts](election-precincts/README.md)
 
-### [government/overture-divisions](overture-divisions/)
+Wards & current election precincts for the City of St.
 
-### [government/polling-places](polling-places/)
+### [November 2024 Election Results by Precinct](election-results-nov-2024/README.md)
 
-### [government/property-taxes](property-taxes/)
+This is the detailed vote extract (dve) from the November 5, 2024, General Municipal Election for the City of St.
 
-### [government/wards](wards/)
+### [Overture Divisions](overture-divisions/README.md)
 
-### [government/wards-2010](wards-2010/)
+Point, line, and polygon representations of human settlements from the Overture divisions theme: recognized areas for governance, culture, or organization, from countries and regions down to counties, cities, and neighborhoods.
 
-### [government/zip-codes](zip-codes/)
+### [Polling Centers](polling-places/README.md)
+
+Polling Centers
+
+### [Property Taxes](property-taxes/README.md)
+
+Property tax records by parcel
+
+### [Ward Boundaries (2020)](wards/README.md)
+
+Boundaries of City of St.
+
+### [Ward Boundaries (2010)](wards-2010/README.md)
+
+Boundaries of City of St.
+
+### [ZIP Codes](zip-codes/README.md)
+
+ZIP code areas from the city's boundaries map service.
 
 ## Coverage
 

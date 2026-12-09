@@ -4,6 +4,8 @@ Animal bite reports made to the City of Saint Louis Department of Health and its
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![animal](https://img.shields.io/badge/animal-blue) ![bites](https://img.shields.io/badge/bites-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3126793, 38.5470245, -90.181882, 38.7263516]
@@ -51,8 +53,11 @@ Animal bite reports made to the City of Saint Louis Department of Health and its
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./animal-bites.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/animal-bites.parquet"
+urllib.request.urlretrieve(url, "animal-bites.parquet")
+gdf = gpd.read_parquet("animal-bites.parquet")
 print(gdf.head())
 ```
 

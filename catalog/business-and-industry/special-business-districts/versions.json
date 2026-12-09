@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.4",
+  "current_version": "1.0.5",
   "versions": [
     {
       "version": "1.0.0",
@@ -123,6 +123,44 @@
       },
       "changes": [],
       "message": "Generated PMTiles: special-business-districts.pmtiles"
+    },
+    {
+      "version": "1.0.5",
+      "created": "2026-12-09T05:39:22.964020Z",
+      "breaking": false,
+      "assets": {
+        "special-business-districts.parquet": {
+          "sha256": "7dd8f70e914722d6bb06439daffd311956be54deecf1673c244c43e7ea950f47",
+          "size_bytes": 28824,
+          "href": "business-and-industry/special-business-districts/special-business-districts.parquet",
+          "mtime": 1785941459.7240772
+        },
+        "special-business-districts.pmtiles": {
+          "sha256": "783186ae6749340a6e33032c3f4f8d61edbbee6d8b267ae27b696d24c02fde7c",
+          "size_bytes": 66737,
+          "href": "business-and-industry/special-business-districts/special-business-districts.pmtiles",
+          "mtime": 1785941843.0501552
+        },
+        "README.md": {
+          "sha256": "d4c82c8347d69e58316184b7d04c1721acb4da7b6428e59ed4e126e01db9ec01",
+          "size_bytes": 4433,
+          "href": "business-and-industry/special-business-districts/README.md",
+          "mtime": 1796767827.1167755
+        }
+      },
+      "changes": [
+        "README.md",
+        "special-business-districts.parquet",
+        "special-business-districts.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

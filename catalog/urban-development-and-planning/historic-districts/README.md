@@ -4,6 +4,8 @@ Data on St. Louis certified local historic districts Mirrored from [the city's o
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![historic](https://img.shields.io/badge/historic-blue) ![districts](https://img.shields.io/badge/districts-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31734723543825, 38.54425842478925, -90.18059955959318, 38.711047666873064]
@@ -50,8 +52,11 @@ Data on St. Louis certified local historic districts Mirrored from [the city's o
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./historic-districts.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/historic-districts.parquet"
+urllib.request.urlretrieve(url, "historic-districts.parquet")
+gdf = gpd.read_parquet("historic-districts.parquet")
 print(gdf.head())
 ```
 

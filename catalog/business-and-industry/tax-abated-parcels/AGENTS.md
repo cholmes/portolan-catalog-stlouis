@@ -2,7 +2,7 @@
 
 Parcels within the City of Saint Louis that have obtained and activated an abatement on real estate taxes.
 
-1,440 rows; geometry: Polygon (WGS84 lon/lat unless noted).
+1,440 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

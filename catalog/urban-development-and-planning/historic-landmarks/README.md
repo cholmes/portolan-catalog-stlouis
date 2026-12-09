@@ -4,6 +4,8 @@ Historic sites and landmarks from the city's Historic Landmarks map service. Mir
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![historic](https://img.shields.io/badge/historic-blue) ![landmarks](https://img.shields.io/badge/landmarks-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31299246632479, 38.54029843413226, -90.17579907436986, 38.76262604727227]
@@ -57,8 +59,11 @@ Historic sites and landmarks from the city's Historic Landmarks map service. Mir
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./historic-landmarks.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/historic-landmarks.parquet"
+urllib.request.urlretrieve(url, "historic-landmarks.parquet")
+gdf = gpd.read_parquet("historic-landmarks.parquet")
 print(gdf.head())
 ```
 

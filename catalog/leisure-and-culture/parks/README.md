@@ -4,6 +4,8 @@ A database containing information on city parks, park amenities, and amenity att
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![parks](https://img.shields.io/badge/parks-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31685159358771, 38.544538428476805, -90.18238985198289, 38.753368662590674]
@@ -51,8 +53,11 @@ A database containing information on city parks, park amenities, and amenity att
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./parks.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/leisure-and-culture/parks/parks.parquet"
+urllib.request.urlretrieve(url, "parks.parquet")
+gdf = gpd.read_parquet("parks.parquet")
 print(gdf.head())
 ```
 

@@ -26,7 +26,7 @@ AGENTS.md with fields, quirks, and joins.
 ## Read this first
 
 - All geometry is WGS84 lon/lat (EPSG:4326).
-- `csb-311-requests` has 18k rows with NULL geometry — table counts ≠ map counts.
+- `csb-311-requests` has 18,177 rows with NULL geometry — table counts ≠ map counts.
 - Access-style booleans appear as 0/-1 (e.g. `parcels.VacantLot`: -1 = vacant).
 - No explicit data license is published by the city; each collection's
   `rel: license` link points at its portal page.
@@ -44,3 +44,30 @@ AGENTS.md with fields, quirks, and joins.
   else. The demographics group AGENTS.md has worked cross-dataset queries.
 - The catalog is a mirror, not an official city service. `updated` on each
   object is the sync time.
+
+## Beyond the city line: the Portolan registry
+
+St. Louis data stops at the city boundary (FIPS `29510` — the city is its
+own county-equivalent). Three other catalogs on the
+[Portolan registry](https://github.com/portolan-sdi/portolan-registry) pick
+up where it stops, over the same join keys:
+
+- **[US Census demographics](https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json)**
+  (`portolan-mirrors/us-census-catalog`) — the same curated ACS indicators
+  as `demographics/` for every US block group, tract, county, state, ZCTA
+  and place. Shares `geoid` with the demographics collections: prefix
+  `29510` is this city, `29189` is St. Louis County, `17163` is St. Clair
+  County on the Illinois side.
+- **[US Census TIGER/Line](https://parquetry.geomermaids.com/census/catalog/catalog.json)**
+  (`us-census-tiger`) — the raw TIGER 2026 boundary layers this catalog
+  does not mirror (county subdivisions, school and legislative districts),
+  plus ACS 2024 and LODES 2024 releases.
+- **[US Federal Data](https://data.source.coop/portolan-mirrors/us-federal-data/catalog.json)**
+  (`portolan-mirrors/us-federal-data`) — county-keyed federal datasets
+  where `county_geoid = '29510'` selects the city: FEMA disaster
+  declarations, QCEW employment and wages by industry, BEA regional
+  accounts, IPEDS colleges, USACE port tonnage, CDC PLACES nationwide.
+
+The demographics group
+[AGENTS.md](https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/AGENTS.md) ends with validated queries
+joining this catalog to those three.

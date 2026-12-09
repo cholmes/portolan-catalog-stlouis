@@ -4,6 +4,8 @@ NWS/NOAA damage assessment data for the May 2025 St. Louis tornado, with Prop NS
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![tornado](https://img.shields.io/badge/tornado-blue) ![damage](https://img.shields.io/badge/damage-blue) ![2025](https://img.shields.io/badge/2025-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3344360917522, 38.6318933334107, -89.9732605546308, 38.7971232170628]
@@ -78,8 +80,11 @@ NWS/NOAA damage assessment data for the May 2025 St. Louis tornado, with Prop NS
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./tornado-damage-2025.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/tornado-damage-2025.parquet"
+urllib.request.urlretrieve(url, "tornado-damage-2025.parquet")
+gdf = gpd.read_parquet("tornado-damage-2025.parquet")
 print(gdf.head())
 ```
 

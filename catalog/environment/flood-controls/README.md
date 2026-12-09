@@ -4,6 +4,8 @@ Floods Controls Mirrored from [the city's open data portal](https://stlcity.maps
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![flood](https://img.shields.io/badge/flood-blue) ![controls](https://img.shields.io/badge/controls-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.2223726044086, 38.5844398324763, -90.1806104959672, 38.7300608602076]
@@ -48,8 +50,11 @@ Floods Controls Mirrored from [the city's open data portal](https://stlcity.maps
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./flood-controls.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/flood-controls.parquet"
+urllib.request.urlretrieve(url, "flood-controls.parquet")
+gdf = gpd.read_parquet("flood-controls.parquet")
 print(gdf.head())
 ```
 

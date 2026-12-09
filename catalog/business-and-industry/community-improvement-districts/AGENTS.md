@@ -2,7 +2,7 @@
 
 Community improvement districts (CIDs) within the City of Saint Louis. CIDs are established by the section of Missouri statute known as the "Community Improvement District Act". More info: http://revisor.mo.gov/main/OneSection.aspx?section=67.1401&bid=3019&hl=
 
-98 rows; geometry: Polygon (WGS84 lon/lat unless noted).
+98 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

@@ -4,6 +4,8 @@ Qualified Opportunity Zones (QOZs) within the City of Saint Louis. Qualified Opp
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![opportunity](https://img.shields.io/badge/opportunity-blue) ![zones](https://img.shields.io/badge/zones-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.2899212186781, 38.53185912114699, -90.166415192453, 38.77443816854672]
@@ -45,8 +47,11 @@ Qualified Opportunity Zones (QOZs) within the City of Saint Louis. Qualified Opp
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./opportunity-zones.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/opportunity-zones/opportunity-zones.parquet"
+urllib.request.urlretrieve(url, "opportunity-zones.parquet")
+gdf = gpd.read_parquet("opportunity-zones.parquet")
 print(gdf.head())
 ```
 

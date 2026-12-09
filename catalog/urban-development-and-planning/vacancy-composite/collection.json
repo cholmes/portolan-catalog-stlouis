@@ -61,7 +61,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "MultiPolygon",
   "geoparquet:feature_count": 20694,
   "table:row_count": 20694,
   "table:primary_geometry": "geometry",
@@ -378,8 +377,8 @@
       "href": "./vacancy-composite.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Parcel Vacancy Composite (PMTiles)",
-      "file:size": 20240163,
-      "file:checksum": "1220b92eac1d1eb13700f89f9dbb7566a1087af0bc7779c398e8e32c357b3d894b72",
+      "file:size": 20184006,
+      "file:checksum": "1220475f86caa4a2160ad14082efe4079906989434d553568bed3ea377b5e19220fd",
       "roles": [
         "visual"
       ],
@@ -434,12 +433,16 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "Parcel Vacancy Composite rendered with the default style",
-      "file:size": 385372,
-      "file:checksum": "1220c8252c3ad031357b4fd88a97098aff6c092e411f163816214bd48f4d308002a7",
+      "file:size": 737541,
+      "file:checksum": "122010049ea1e50162f17a5eee278c5e3077f9e43002fc8b309a0122f2f6e387e91f",
       "roles": [
         "thumbnail"
       ],
       "description": "The default style rendered over the collection's extent, for catalog browsing."
     }
-  }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ]
 }

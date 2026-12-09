@@ -5,6 +5,8 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 ![redlining](https://img.shields.io/badge/redlining-blue) ![holc](https://img.shields.io/badge/holc-blue) ![mapping-inequality](https://img.shields.io/badge/mapping--inequality-blue) ![history](https://img.shields.io/badge/history-blue) ![equity](https://img.shields.io/badge/equity-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.39063, 38.51965, -90.17965, 38.75724]
@@ -44,8 +46,11 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./holc-redlining.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/holc-redlining.parquet"
+urllib.request.urlretrieve(url, "holc-redlining.parquet")
+gdf = gpd.read_parquet("holc-redlining.parquet")
 print(gdf.head())
 ```
 

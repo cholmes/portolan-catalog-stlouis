@@ -4,6 +4,8 @@ Information about city blocks. A city block, residential block, urban block, or 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![city](https://img.shields.io/badge/city-blue) ![blocks](https://img.shields.io/badge/blocks-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32058220569718, 38.53358364730386, -90.1753971881761, 38.774362902635474]
@@ -79,8 +81,11 @@ Information about city blocks. A city block, residential block, urban block, or 
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./city-blocks.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/city-blocks.parquet"
+urllib.request.urlretrieve(url, "city-blocks.parquet")
+gdf = gpd.read_parquet("city-blocks.parquet")
 print(gdf.head())
 ```
 

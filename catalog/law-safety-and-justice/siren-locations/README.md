@@ -4,6 +4,8 @@ Public emergency siren locations. While these sirens are generally thought of as
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![siren](https://img.shields.io/badge/siren-blue) ![locations](https://img.shields.io/badge/locations-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31539648450195, 38.54270827851776, -90.18308809668325, 38.76487441426991]
@@ -75,8 +77,11 @@ Public emergency siren locations. While these sirens are generally thought of as
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./siren-locations.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/siren-locations.parquet"
+urllib.request.urlretrieve(url, "siren-locations.parquet")
+gdf = gpd.read_parquet("siren-locations.parquet")
 print(gdf.head())
 ```
 

@@ -2,21 +2,37 @@
 
 Waste, Recycling, Sustainability, Hazardous Materials
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [environment/city-trees](city-trees/)
+### [City Trees (Planting Sites)](city-trees/README.md)
 
-### [environment/flood-controls](flood-controls/)
+All mapped planting sites within the city for tree plantings managed by the Forestry Division.
 
-### [environment/floodplain](floodplain/)
+### [Flood Controls](flood-controls/README.md)
 
-### [environment/forest-park-trees](forest-park-trees/)
+Floods Controls
 
-### [environment/overture-land](overture-land/)
+### [Floodplain](floodplain/README.md)
 
-### [environment/overture-land-cover](overture-land-cover/)
+Floodplain areas for the City of St.
 
-### [environment/overture-water](overture-water/)
+### [Forest Park Trees](forest-park-trees/README.md)
+
+Forest Park Trees data
+
+### [Overture Land](overture-land/README.md)
+
+Land features from the Overture base theme: representations of physical land surfaces, sourced from OpenStreetMap — global land derived from the inverse of OSM coastlines, plus translations of OSM `natural` tags (forests, grass, sand, wetl…
+
+### [Overture Land Cover](overture-land-cover/README.md)
+
+Land cover features from the Overture base theme: the primary natural or artificial surface material covering a land area — vegetation like forests and crops, built environments, and natural surfaces like wetlands or barren ground.
+
+### [Overture Water](overture-water/README.md)
+
+Water features from the Overture base theme: ocean and inland water bodies, sourced from OpenStreetMap by translating its `natural` and `waterway` tags.
 
 ## Coverage
 

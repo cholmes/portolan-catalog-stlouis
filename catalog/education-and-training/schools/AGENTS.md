@@ -13,7 +13,16 @@ SELECT * FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/educa
 
 PMTiles for maps: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/schools.pmtiles` (layer `schools`), styled by `styles/*.json` — `styles/default.json` is the default.
 
+## Key fields
+
+- `USER_School_Name` — school name
+- `USER_School_System` — Public / Charter / Parochial / Independent, plus 'Public - *' program variants
+
 Full schema: `table:columns` in collection.json.
+
+## Joins
+
+Spatial to neighborhoods and wards. Higher ed is not in this layer: the us-federal-data registry catalog's education/ipeds_institutions collection carries the city's colleges and universities — filter county_geoid = '29510' (data.source.coop/portolan-mirrors/us-federal-data).
 
 ## Links
 

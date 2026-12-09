@@ -4,6 +4,8 @@ Land Reutilization Authority data and search. Mirrored from [the city's open dat
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![lra](https://img.shields.io/badge/lra-blue) ![property](https://img.shields.io/badge/property-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31412389098493, 38.539680481705595, -90.18167883554807, 38.765807022637496]
@@ -103,8 +105,11 @@ Land Reutilization Authority data and search. Mirrored from [the city's open dat
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./lra-property.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/lra-property.parquet"
+urllib.request.urlretrieve(url, "lra-property.parquet")
+gdf = gpd.read_parquet("lra-property.parquet")
 print(gdf.head())
 ```
 

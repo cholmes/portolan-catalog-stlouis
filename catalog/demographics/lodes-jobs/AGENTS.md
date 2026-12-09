@@ -24,11 +24,11 @@ Full schema: `table:columns` in collection.json.
 
 ## Quirks
 
-Federal or third-party data, not the city's — see the description. GEOID join keys: a block group id is 12 digits, its tract is the first 11 (`left(geoid, 11)`), and everything in the city starts `29510`. ACS estimates carry `*_moe` margins of error at the 90% confidence level — at block-group scale the margin often rivals the estimate, so treat any `*_cv` above 0.30 as unreliable and aggregate before concluding. Suppressed estimates are NULL (never zero): exclude them, don't count them. Medians cannot be summed or averaged into larger areas. Administrative counts, not survey estimates — no MOEs. Zero-filled: every block group is present. jobs_total ≫ workers_resident marks a job center whose daytime population dwarfs its census count.
+Federal or third-party data, not the city's — see the description. GEOID join keys: a block group id is 12 digits, its tract is the first 11 (`left(geoid, 11)`), and everything in the city starts `29510`. Administrative counts, not survey estimates — no MOEs. Zero-filled: every block group is present. jobs_total ≫ workers_resident marks a job center whose daytime population dwarfs its census count.
 
 ## Joins
 
-geoid = acs-block-groups.geoid — divide anything by residents + jobs for ambient-population rates.
+geoid = acs-block-groups.geoid — divide anything by residents + jobs for ambient-population rates. This is LODES 2023; the us-census-tiger registry catalog (parquetry.geomermaids.com/census/catalog/catalog.json) carries a LODES 2024 release and the raw TIGER/Line 2026 boundary layers the city catalog does not mirror.
 
 ## Links
 

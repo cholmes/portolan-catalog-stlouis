@@ -4,6 +4,8 @@ City of St. Louis public school information including school name, school addres
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![schools](https://img.shields.io/badge/schools-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.30500048581557, 38.554646252404936, -90.19139051644751, 38.72132174628509]
@@ -70,15 +72,18 @@ City of St. Louis public school information including school name, school addres
 | ./styles/city-renderer.json | 1.9 KB | 12204cb5a208... |
 | ./styles/default.json | 1.3 KB | 1220b1c57489... |
 | ./styles/style-plain.json | 799 B | 1220662e5b84... |
-| ./styles/style-system.json | 1.4 KB | 122070582846... |
+| ./styles/style-system.json | 1.5 KB | 1220171b1fa2... |
 | ./thumbnail.png | 195.4 KB | 12209b87b3ed... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./schools.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/schools.parquet"
+urllib.request.urlretrieve(url, "schools.parquet")
+gdf = gpd.read_parquet("schools.parquet")
 print(gdf.head())
 ```
 

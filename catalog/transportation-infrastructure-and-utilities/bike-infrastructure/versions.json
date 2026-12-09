@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -46,6 +46,39 @@
         "bike-infrastructure.pmtiles"
       ],
       "message": "Generated PMTiles: bike-infrastructure.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:33.648924Z",
+      "breaking": false,
+      "assets": {
+        "bike-infrastructure.parquet": {
+          "sha256": "1e093aea3c1a1fdbf97f9991dcc890b33e7fcaf2b0c23d73c32cb6da871a25f2",
+          "size_bytes": 436764,
+          "href": "bike-infrastructure/bike-infrastructure.parquet",
+          "source_mtime": 1785905347.1425493,
+          "mtime": 1785905347.1425493,
+          "feature_count": 2387,
+          "schema_fingerprint": "5c5900539f6250b9"
+        },
+        "bike-infrastructure.pmtiles": {
+          "sha256": "8472f2d6a30585b4c72cd4b32c13d0e06a3cd78814ca493759dc407bba38e99e",
+          "size_bytes": 1293714,
+          "href": "transportation-infrastructure-and-utilities/bike-infrastructure/bike-infrastructure.pmtiles",
+          "mtime": 1785942006.6334782
+        }
+      },
+      "changes": [
+        "bike-infrastructure.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

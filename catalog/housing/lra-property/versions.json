@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "lra-property.pmtiles"
       ],
       "message": "Generated PMTiles: lra-property.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:31.171148Z",
+      "breaking": false,
+      "assets": {
+        "lra-property.parquet": {
+          "sha256": "ca4cfc3e4c999d353876ee1c052174c058692661e7a78ae66cacf3158f0abdf8",
+          "size_bytes": 2036216,
+          "href": "housing/lra-property/lra-property.parquet",
+          "mtime": 1785905298.5085573
+        },
+        "lra-property.pmtiles": {
+          "sha256": "42d4e49cd88ebb6f294d27e4852bad326c5eb8f1c07defda3bc4d44cdd4ac306",
+          "size_bytes": 1932628,
+          "href": "housing/lra-property/lra-property.pmtiles",
+          "mtime": 1785944541.247448
+        }
+      },
+      "changes": [
+        "lra-property.parquet",
+        "lra-property.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

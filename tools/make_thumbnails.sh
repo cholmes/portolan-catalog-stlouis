@@ -40,8 +40,10 @@ if [ ! -d "$CHIITILER_DIR/node_modules" ]; then
 fi
 
 echo "Starting chiitiler on :$PORT ..."
-(cd "$CHIITILER_DIR" && CHIITILER_PROCESSES=0 npx tsx src/main.ts tile-server \
-    --port "$PORT" --cache memory > /tmp/chiitiler.log 2>&1) &
+# chiitiler dropped its subcommand CLI (late 2026): the server now starts
+# bare and is configured by CHIITILER_* environment variables.
+(cd "$CHIITILER_DIR" && CHIITILER_PROCESSES=0 CHIITILER_PORT="$PORT" \
+    npx tsx src/main.ts > /tmp/chiitiler.log 2>&1) &
 SERVER_PID=$!
 trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
 
@@ -92,6 +94,9 @@ DETAIL = {
     # Forest Park: the tree points and forest polygons only exist at z13+,
     # so the city-wide frame showed nothing but landmass.
     "overture-land": (-90.2845, 38.6370, 0.0120),
+    # Vacant parcels are individually tiny; the city-wide frame reduced
+    # 20k of them to specks. Frame the north-city vacancy crescent.
+    "vacancy-composite": (-90.2280, 38.6650, 0.0320),
 }
 FILL = {"historic-districts", "opportunity-zones",
         "lra-property", "tax-abated-parcels", "community-improvement-districts",

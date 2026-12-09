@@ -67,7 +67,6 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:geometry_type": "MultiPolygon",
   "geoparquet:feature_count": 921,
   "table:row_count": 921,
   "table:primary_geometry": "geometry",
@@ -161,9 +160,9 @@
         "style"
       ],
       "title": "Land cover",
-      "description": "ESA WorldCover surface classes in the Explorer site's own palette \u2014 forest, shrub, grass, crop, wetland, barren, and built-up. Drawn at full opacity here (the Explorer fades land cover out above z11; a data collection should not hide its data).",
-      "file:size": 1937,
-      "file:checksum": "12204a3e24e251f8a1fd4c146e9b6ac1c8b2a2c900b8f19c0930746746e5626ca16a"
+      "description": "ESA WorldCover surface classes in the Explorer site's own palette \u2014 forest, shrub, crop, wetland, barren, and built-up. Drawn at full opacity here (the Explorer fades land cover out above z11; a data collection should not hide its data).",
+      "file:size": 1830,
+      "file:checksum": "1220cf72dbd08cf4cb8be9812f2db7834eac50602bf949ee6fdd35e86bf2dfa7d1d4"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -172,8 +171,8 @@
         "thumbnail"
       ],
       "title": "Overture Land Cover rendered with the default style",
-      "file:size": 375384,
-      "file:checksum": "122054ac21ceb5af9aaa2ebf116efb36428aa1c114181d49abf781b3999d1aa3e7da",
+      "file:size": 442407,
+      "file:checksum": "12204dda751cdd53875eb76ed5b9b8f92db48e35ff2962971924480e7b005b0c7ae9",
       "description": "The default style rendered over the collection's extent, for catalog browsing."
     }
   },
@@ -220,5 +219,9 @@
       ],
       "url": "https://github.com/cholmes/portolan-catalog-stlouis"
     }
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
   ]
 }

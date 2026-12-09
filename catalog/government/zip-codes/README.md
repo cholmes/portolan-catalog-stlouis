@@ -4,6 +4,8 @@ ZIP code areas from the city's boundaries map service. Mirrored from [the city's
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![zip](https://img.shields.io/badge/zip-blue) ![codes](https://img.shields.io/badge/codes-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.38039722371613, 38.4878291195225, -90.123492169699, 38.84116017875543]
@@ -51,8 +53,11 @@ ZIP code areas from the city's boundaries map service. Mirrored from [the city's
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./zip-codes.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/zip-codes/zip-codes.parquet"
+urllib.request.urlretrieve(url, "zip-codes.parquet")
+gdf = gpd.read_parquet("zip-codes.parquet")
 print(gdf.head())
 ```
 

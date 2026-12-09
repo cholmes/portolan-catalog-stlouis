@@ -4,6 +4,8 @@ Strategic land use (SLUP),parcel, and zoning data Mirrored from [the city's open
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![zoning](https://img.shields.io/badge/zoning-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3205822022534, 38.53308187196831, -90.17536578157505, 38.77436290172529]
@@ -43,8 +45,11 @@ Strategic land use (SLUP),parcel, and zoning data Mirrored from [the city's open
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./zoning.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/zoning.parquet"
+urllib.request.urlretrieve(url, "zoning.parquet")
+gdf = gpd.read_parquet("zoning.parquet")
 print(gdf.head())
 ```
 

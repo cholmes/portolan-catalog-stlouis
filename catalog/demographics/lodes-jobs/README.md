@@ -5,6 +5,8 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 ![census](https://img.shields.io/badge/census-blue) ![lehd](https://img.shields.io/badge/lehd-blue) ![lodes](https://img.shields.io/badge/lodes-blue) ![jobs](https://img.shields.io/badge/jobs-blue) ![employment](https://img.shields.io/badge/employment-blue) ![block-groups](https://img.shields.io/badge/block--groups-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051589533225, 38.532001591520135, -90.16671561256314, 38.77428387126793]
@@ -49,8 +51,11 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./lodes-jobs.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-jobs/lodes-jobs.parquet"
+urllib.request.urlretrieve(url, "lodes-jobs.parquet")
+gdf = gpd.read_parquet("lodes-jobs.parquet")
 print(gdf.head())
 ```
 

@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "tax-abated-parcels.pmtiles"
       ],
       "message": "Generated PMTiles: tax-abated-parcels.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:23.581193Z",
+      "breaking": false,
+      "assets": {
+        "tax-abated-parcels.parquet": {
+          "sha256": "d389acc8651c64da5c690d83195047a64c26a5143fb429512cc2c75923786ff4",
+          "size_bytes": 468224,
+          "href": "business-and-industry/tax-abated-parcels/tax-abated-parcels.parquet",
+          "mtime": 1785905111.6810167
+        },
+        "tax-abated-parcels.pmtiles": {
+          "sha256": "ff680fc33a6d929964a261ba8983ca9358c8bcafe4d7cb9f43855f5fc56673c6",
+          "size_bytes": 323920,
+          "href": "business-and-industry/tax-abated-parcels/tax-abated-parcels.pmtiles",
+          "mtime": 1785944541.7980752
+        }
+      },
+      "changes": [
+        "tax-abated-parcels.parquet",
+        "tax-abated-parcels.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

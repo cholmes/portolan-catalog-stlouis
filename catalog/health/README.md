@@ -2,11 +2,17 @@
 
 Immunizations, Nutrition, Animal Control, Preventative Care
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [health/animal-bites](animal-bites/)
+### [Animal Bites](animal-bites/README.md)
 
-### [health/lead-service-lines](lead-service-lines/)
+Animal bite reports made to the City of Saint Louis Department of Health and its Animal Care and Control section.
+
+### [Lead Service Line Inventory](lead-service-lines/README.md)
+
+Lead Service Line Inventory Feature Layer Service
 
 ## Coverage
 

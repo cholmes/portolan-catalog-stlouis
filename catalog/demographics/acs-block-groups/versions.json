@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.2",
+  "current_version": "1.0.3",
   "versions": [
     {
       "version": "1.0.0",
@@ -85,6 +85,51 @@
         "thumbnail.png",
         "acs-block-groups.pmtiles"
       ]
+    },
+    {
+      "version": "1.0.3",
+      "created": "2026-12-09T05:39:24.824853Z",
+      "breaking": false,
+      "assets": {
+        "acs-block-groups.parquet": {
+          "sha256": "552647b0a6e8bb8b3ea271255542b0745a1d8b68564203d1f944a92afe5edf71",
+          "size_bytes": 159469,
+          "href": "demographics/acs-block-groups/acs-block-groups.parquet",
+          "source_mtime": 1786710719.9305785,
+          "mtime": 1786710719.9305785,
+          "feature_count": 314,
+          "schema_fingerprint": "2d7fbf6d4311d505"
+        },
+        "acs-block-groups.pmtiles": {
+          "sha256": "edc02983ea998f8671376e56415dd73eb441ca0e1a6ca0d3497d5ec8b4075afd",
+          "size_bytes": 1040256,
+          "href": "demographics/acs-block-groups/acs-block-groups.pmtiles",
+          "mtime": 1786710868.2412941
+        },
+        "README.md": {
+          "sha256": "87aaa3958a4ab572ab34652e76e87e35961d38ae2e868d613ffa101f197f09a9",
+          "size_bytes": 17168,
+          "href": "demographics/acs-block-groups/README.md",
+          "mtime": 1796767827.1176538
+        },
+        "thumbnail.png": {
+          "sha256": "5bb63df955ab08f5dc0f7e68eac995159f15831c7ee82b08179d44316412acf0",
+          "size_bytes": 341574,
+          "href": "demographics/acs-block-groups/thumbnail.png",
+          "mtime": 1786728435.2622538
+        }
+      },
+      "changes": [
+        "README.md"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

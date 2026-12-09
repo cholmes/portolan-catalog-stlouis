@@ -2,7 +2,7 @@
 
 Information about city blocks. A city block, residential block, urban block, or simply "block" is a central element of urban planning and urban design.
 
-5,857 rows; geometry: MultiPolygon (WGS84 lon/lat unless noted).
+5,857 rows; geometry: mixed — MultiPolygon, Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

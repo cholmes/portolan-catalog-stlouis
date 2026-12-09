@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Citywide voting sites",
   "metadata": {
-    "description": "Centers where any city voter can vote (blue) against precinct-bound sites (light)."
+    "description": "Centers where any city voter can vote (1, blue) against precinct-bound sites (0, light); the source records the flag as 0/1."
   },
   "sources": {
     "data": {
@@ -23,8 +23,10 @@
             "get",
             "cityWideVoting"
           ],
-          "Yes",
+          1,
           "#1e526b",
+          0,
+          "#dfe6ea",
           "#dfe6ea"
         ],
         "fill-opacity": 0
@@ -42,8 +44,10 @@
             "get",
             "cityWideVoting"
           ],
-          "Yes",
+          1,
           "#1e526b",
+          0,
+          "#dfe6ea",
           "#dfe6ea"
         ],
         "circle-radius": [

@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "police-districts.pmtiles"
       ],
       "message": "Generated PMTiles: police-districts.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:32.416462Z",
+      "breaking": false,
+      "assets": {
+        "police-districts.parquet": {
+          "sha256": "70bc4bc5f367532e573c74ba66ad2d9496e7cd83d50a9b8fbe4f6c82ff1fb049",
+          "size_bytes": 29741,
+          "href": "law-safety-and-justice/police-districts/police-districts.parquet",
+          "mtime": 1785905102.146538
+        },
+        "police-districts.pmtiles": {
+          "sha256": "031cf64fecebcfa08c5462d87499b51770398ce73e66e1efdee612fa8001c9b8",
+          "size_bytes": 44660,
+          "href": "law-safety-and-justice/police-districts/police-districts.pmtiles",
+          "mtime": 1785941802.4757838
+        }
+      },
+      "changes": [
+        "police-districts.parquet",
+        "police-districts.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

@@ -2,15 +2,25 @@
 
 Courts, Emergency Services, Police, Fire, Legal Assistance
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [law-safety-and-justice/crime](crime/)
+### [Crime (NIBRS)](crime/README.md)
 
-### [law-safety-and-justice/police-districts](police-districts/)
+Downloadable NIBRS crime data published by the St.
 
-### [law-safety-and-justice/siren-locations](siren-locations/)
+### [Police District Boundaries](police-districts/README.md)
 
-### [law-safety-and-justice/tornado-damage-2025](tornado-damage-2025/)
+GIS data for police district boundaries
+
+### [Siren Locations](siren-locations/README.md)
+
+Public emergency siren locations.
+
+### [May 2025 Tornado Damage](tornado-damage-2025/README.md)
+
+NWS/NOAA damage assessment data for the May 2025 St.
 
 ## Coverage
 

@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.0",
+  "current_version": "1.0.1",
   "versions": [
     {
       "version": "1.0.0",
@@ -20,6 +20,30 @@
       "changes": [
         "vacancy-composite.parquet"
       ]
+    },
+    {
+      "version": "1.0.1",
+      "created": "2026-12-09T05:39:38.898021Z",
+      "breaking": false,
+      "assets": {
+        "vacancy-composite.parquet": {
+          "sha256": "dd137697c18b6d7f0e88f65de8e34769e3a3521f5873904d8827a270ab951ad3",
+          "size_bytes": 6403327,
+          "href": "urban-development-and-planning/vacancy-composite/vacancy-composite.parquet",
+          "mtime": 1785949818.9013534
+        }
+      },
+      "changes": [
+        "vacancy-composite.parquet"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

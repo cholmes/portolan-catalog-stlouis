@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "wards.pmtiles"
       ],
       "message": "Generated PMTiles: wards.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:29.916720Z",
+      "breaking": false,
+      "assets": {
+        "wards.parquet": {
+          "sha256": "489c01b0c08e7e43a7e9d2009145dc058cfbac78c644ccf8690d9f05ce5fa066",
+          "size_bytes": 165834,
+          "href": "government/wards/wards.parquet",
+          "mtime": 1785941459.604566
+        },
+        "wards.pmtiles": {
+          "sha256": "c1ec8fb0b009876b160916f41eba0eeb187ea6e0c5437e07e7a50e6e3e27f05f",
+          "size_bytes": 494548,
+          "href": "government/wards/wards.pmtiles",
+          "mtime": 1785941781.9497747
+        }
+      },
+      "changes": [
+        "wards.parquet",
+        "wards.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

@@ -4,6 +4,8 @@ Floodplain areas for the City of St. Louis, from the city's Floodplain map servi
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![floodplain](https://img.shields.io/badge/floodplain-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3201259834653, 38.53185912114462, -90.16641519244041, 38.7743561708264]
@@ -55,8 +57,11 @@ Floodplain areas for the City of St. Louis, from the city's Floodplain map servi
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./floodplain.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/floodplain.parquet"
+urllib.request.urlretrieve(url, "floodplain.parquet")
+gdf = gpd.read_parquet("floodplain.parquet")
 print(gdf.head())
 ```
 

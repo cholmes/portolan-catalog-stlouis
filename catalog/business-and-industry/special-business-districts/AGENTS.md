@@ -2,7 +2,7 @@
 
 Special business districts (SBDs) within the City of Saint Louis. SBDs are established by Missouri statute. More Info: http://revisor.mo.gov/main/OneChapter.aspx?chapter=67
 
-22 rows; geometry: Polygon Z (WGS84 lon/lat unless noted).
+22 rows; geometry: Polygon (WGS84 lon/lat unless noted).
 
 ## Access
 

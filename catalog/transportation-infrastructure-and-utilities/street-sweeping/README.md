@@ -4,6 +4,8 @@ Street sweeping area schedules from the Streets Division. Mirrored from [the cit
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![street](https://img.shields.io/badge/street-blue) ![sweeping](https://img.shields.io/badge/sweeping-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32056825117571, 38.53273588531812, -90.17512646186385, 38.774346718795464]
@@ -41,17 +43,20 @@ Street sweeping area schedules from the Streets Division. Mirrored from [the cit
 | ./street-sweeping.parquet | 53.6 KB | 122012134753... |
 | ./street-sweeping.pmtiles | 197.3 KB | 12204ffc9a29... |
 | ./styles/city-renderer.json | 1.8 KB | 12208d749788... |
-| ./styles/default.json | 1.6 KB | 1220336ae297... |
+| ./styles/default.json | 3.7 KB | 12203a16aef9... |
 | ./styles/style-boundaries.json | 472 B | 1220b4d41bac... |
 | ./styles/style-labeled.json | 1.0 KB | 1220eeca29ca... |
-| ./thumbnail.png | 371.6 KB | 12207f7535d4... |
+| ./thumbnail.png | 366.2 KB | 12204db23260... |
 
 ## Quick Start
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./street-sweeping.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/street-sweeping.parquet"
+urllib.request.urlretrieve(url, "street-sweeping.parquet")
+gdf = gpd.read_parquet("street-sweeping.parquet")
 print(gdf.head())
 ```
 

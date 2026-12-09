@@ -209,8 +209,8 @@
     "crime": {
       "href": "./crime.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 10866606,
-      "file:checksum": "122030b8ecad7d300f0c016c2cf8dcbacc62fda0560299d0aa5455df4dc17dca6086",
+      "file:size": 11094604,
+      "file:checksum": "122063805059c01ffa5087971156f4b5736770f703254a8ac2169bf8c0968e143328",
       "roles": [
         "data"
       ],
@@ -224,8 +224,8 @@
         "visual"
       ],
       "title": "Crime (NIBRS) (PMTiles)",
-      "file:size": 5552980,
-      "file:checksum": "122085d2f7232105baed01b9a81ab5cd1e449505652bcf7e5d3f06d7089d5fe97684",
+      "file:size": 6111517,
+      "file:checksum": "12201feef727da49891feefb75844f6afcba2c7488f5e1443ac53fa35178247b9648",
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
     "styles/default": {
@@ -269,8 +269,8 @@
         "thumbnail"
       ],
       "title": "Crime (NIBRS) rendered with the default style",
-      "file:size": 440749,
-      "file:checksum": "122073d5e0b2247dc5912431ba13173642674bb3afddc77753b26f54170fdf5a550e",
+      "file:size": 447396,
+      "file:checksum": "1220f307ff68b85f849488fac19a0f29ced01fdd86bb07cd0a9df0a9e80d3acf8a9d",
       "description": "The default style rendered over the collection's extent, for catalog browsing."
     },
     "source-2021-2023": {

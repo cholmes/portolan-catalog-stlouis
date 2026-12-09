@@ -4,6 +4,8 @@ Data on commercial, industrial, and residential electrical permits in the City o
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![electrical](https://img.shields.io/badge/electrical-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32035122288609, 38.53410591506517, -90.18037932345507, 38.773972797941646]
@@ -83,10 +85,10 @@ Data on commercial, industrial, and residential electrical permits in the City o
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./electrical-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/electrical-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

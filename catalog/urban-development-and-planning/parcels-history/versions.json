@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.0",
+  "current_version": "1.0.1",
   "versions": [
     {
       "version": "1.0.0",
@@ -20,6 +20,30 @@
       "changes": [
         "parcels-history.parquet"
       ]
+    },
+    {
+      "version": "1.0.1",
+      "created": "2026-12-09T05:39:38.271202Z",
+      "breaking": false,
+      "assets": {
+        "parcels-history.parquet": {
+          "sha256": "0fff4bfbbab9d7065c9f3cfc36e257db194b7a06bbaf147737effc8d02ff1a62",
+          "size_bytes": 148864025,
+          "href": "urban-development-and-planning/parcels-history/parcels-history.parquet",
+          "mtime": 1785960771.4651713
+        }
+      },
+      "changes": [
+        "parcels-history.parquet"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

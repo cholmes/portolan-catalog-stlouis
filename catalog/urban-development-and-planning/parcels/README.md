@@ -4,6 +4,8 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![parcels](https://img.shields.io/badge/parcels-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32058220569718, 38.53308187377711, -90.17536578502329, 38.774362902635474]
@@ -55,7 +57,7 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 | RedevYearEnd | int16 | Year the parcel's current redevelopment phase ends. |
 | RedevPhase2 | int16 |  |
 | RedevYearEnd2 | int16 |  |
-| VacantLot | int16 | 0/1 flag marking the parcel as a vacant lot (counterpart of the Y/N 'Vacant Land' field the portal documents for the historical parcels extract). |
+| VacantLot | int16 | Access-style boolean marking the parcel as a vacant lot: -1 vacant, 0 not (counterpart of the Y/N 'Vacant Land' field the portal documents for the historical parcels extract). |
 | SpecBusDist | int16 | Special Business District / CID number the parcel falls in (city controlled vocabulary 'Special Business District CID'). |
 | SpecBusDist2 | int16 |  |
 | TIFDist | int16 | Tax Increment Financing district number the parcel falls in (city controlled vocabulary 'TIF District'). |
@@ -139,7 +141,7 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 | WARD | int16 | Current aldermanic ward number; Ward20/Ward10/Ward00/Ward90 columns carry the 2020/2010/2000/1990 ward definitions respectively. |
 | TaxBalance | double | Outstanding (unpaid) property-tax balance for the parcel in dollars (name-based; no formal portal definition found). |
 | PropertyClassCode | int16 | Statutory property classification: 10 Agricultural, 12 Commercial, 15 Residential, 17 Exempt, and combination codes 11/13/14/16 for mixed classifications (city controlled vocabulary 'Property Class Code'). |
-| IsAbatedProperty | int16 | 0/1 flag indicating the parcel currently has a tax abatement (see AbatementStartYear/AbatementEndYear). |
+| IsAbatedProperty | int16 | Access-style boolean indicating the parcel currently has a tax abatement: -1 abated, 0 not (see AbatementStartYear/AbatementEndYear). |
 | AbatementStartYear | int16 | First tax year of the parcel's tax-abatement period. |
 | AbatementEndYear | int16 | Last tax year of the parcel's tax-abatement period. |
 | SpecBusDist3 | int16 |  |
@@ -179,8 +181,11 @@ Current and historic parcel data Mirrored from [the city's open data portal](htt
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./parcels.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels/parcels.parquet"
+urllib.request.urlretrieve(url, "parcels.parquet")
+gdf = gpd.read_parquet("parcels.parquet")
 print(gdf.head())
 ```
 

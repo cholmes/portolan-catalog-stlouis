@@ -15,6 +15,10 @@ PMTiles for maps: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/u
 
 Full schema: `table:columns` in collection.json.
 
+## Joins
+
+The river trade the district exists for is quantified in the us-federal-data registry catalog: transport/usace_ports ranks St. Louis City Port 57th nationally at 8.2M short tons (CY 2022), with St. Louis County at 136th (data.source.coop/portolan-mirrors/us-federal-data).
+
 ## Links
 
 - [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/urban-development-and-planning/port-authority-district/collection.json) — map, styles, legends, downloads

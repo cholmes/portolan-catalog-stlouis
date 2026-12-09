@@ -4,6 +4,8 @@ Parcels within the City of Saint Louis that have obtained and activated an abate
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![tax](https://img.shields.io/badge/tax-blue) ![abated](https://img.shields.io/badge/abated-blue) ![parcels](https://img.shields.io/badge/parcels-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31351928596133, 38.53498170097803, -90.18332955134359, 38.748069216321845]
@@ -174,8 +176,11 @@ Parcels within the City of Saint Louis that have obtained and activated an abate
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./tax-abated-parcels.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/tax-abated-parcels.parquet"
+urllib.request.urlretrieve(url, "tax-abated-parcels.parquet")
+gdf = gpd.read_parquet("tax-abated-parcels.parquet")
 print(gdf.head())
 ```
 

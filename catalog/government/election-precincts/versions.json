@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.4",
+  "current_version": "1.0.5",
   "versions": [
     {
       "version": "1.0.0",
@@ -136,6 +136,51 @@
       },
       "changes": [],
       "message": "Generated PMTiles: election-precincts.pmtiles"
+    },
+    {
+      "version": "1.0.5",
+      "created": "2026-12-09T05:39:29.293027Z",
+      "breaking": false,
+      "assets": {
+        "election-precincts.parquet": {
+          "sha256": "998feacc412ffaded313d56cd453a95c3ee850d0209810ddf0aab0ebfd9d2e78",
+          "size_bytes": 275923,
+          "href": "government/election-precincts/election-precincts.parquet",
+          "mtime": 1785941459.6658185
+        },
+        "election-precincts.pmtiles": {
+          "sha256": "d635020f4e71bb6ed43e7bd1aafa9437e3870fe17ba4c66b60004fd414e91b54",
+          "size_bytes": 379181,
+          "href": "government/election-precincts/election-precincts.pmtiles",
+          "mtime": 1785941802.9370189
+        },
+        "README.md": {
+          "sha256": "f3ee045e97c88bda10336318d1396daacda135d444a9e161cbfc83a665f54912",
+          "size_bytes": 3528,
+          "href": "government/election-precincts/README.md",
+          "mtime": 1796767827.1204102
+        },
+        "thumbnail.png": {
+          "sha256": "3c318c7fd044d630a797ca0e7c6940b5e0032b6402d2dc752a993395921a0a3e",
+          "size_bytes": 336239,
+          "href": "government/election-precincts/thumbnail.png",
+          "mtime": 1785969093.868186
+        }
+      },
+      "changes": [
+        "README.md",
+        "election-precincts.parquet",
+        "election-precincts.pmtiles",
+        "thumbnail.png"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

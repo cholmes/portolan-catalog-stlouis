@@ -5,6 +5,8 @@ These are **modeled estimates, not direct survey measurements of St. Louis resid
 
 ![cdc](https://img.shields.io/badge/cdc-blue) ![places](https://img.shields.io/badge/places-blue) ![health](https://img.shields.io/badge/health-blue) ![small-area-estimates](https://img.shields.io/badge/small--area--estimates-blue) ![tracts](https://img.shields.io/badge/tracts-blue) ![st-louis](https://img.shields.io/badge/st--louis-blue) ![open-data](https://img.shields.io/badge/open--data-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.32051589533225, 38.532001591520135, -90.16671561256314, 38.77428387126793]
@@ -157,8 +159,11 @@ These are **modeled estimates, not direct survey measurements of St. Louis resid
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./cdc-places.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/cdc-places/cdc-places.parquet"
+urllib.request.urlretrieve(url, "cdc-places.parquet")
+gdf = gpd.read_parquet("cdc-places.parquet")
 print(gdf.head())
 ```
 

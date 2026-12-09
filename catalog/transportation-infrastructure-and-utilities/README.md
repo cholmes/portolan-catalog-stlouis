@@ -2,21 +2,37 @@
 
 Airports, Rail, Public Transit, Vehicles, Utilities, Streets
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [transportation-infrastructure-and-utilities/bike-infrastructure](bike-infrastructure/)
+### [Bike Infrastructure](bike-infrastructure/README.md)
 
-### [transportation-infrastructure-and-utilities/overture-infrastructure](overture-infrastructure/)
+Bicycle infrastructure from the city's Biking Infrastructure Map service: existing bike facilities by type, the Brickline Greenway and Hodiamont Trail, park paths, multi-use paths, and planned and funded major bike facility projects.
 
-### [transportation-infrastructure-and-utilities/overture-transportation](overture-transportation/)
+### [Overture Infrastructure](overture-infrastructure/README.md)
 
-### [transportation-infrastructure-and-utilities/parking-meters](parking-meters/)
+Infrastructure features from the Overture base theme: real-world infrastructure entities such as bridges, airports, runways, aerialways, communication towers, power lines, and transit features like bus stops, platforms, and stations.
 
-### [transportation-infrastructure-and-utilities/street-permits](street-permits/)
+### [Overture Transportation](overture-transportation/README.md)
 
-### [transportation-infrastructure-and-utilities/street-sweeping](street-sweeping/)
+The Overture transportation theme is a model of how the world's roads, rails, and waterways connect: traversable segments (roads, railways, ferries) and connectors (intersections) representing how people and objects travel, built from Open…
 
-### [transportation-infrastructure-and-utilities/streets](streets/)
+### [Parking Meters](parking-meters/README.md)
+
+Parking meters from the Streets Division parking services map.
+
+### [Street Permits](street-permits/README.md)
+
+Permits issued by the Street Department to allow for blocking of the right of way, excavation in the right of way, overdimensional vehicles, and food trucks
+
+### [Street Sweeping Schedule](street-sweeping/README.md)
+
+Street sweeping area schedules from the Streets Division.
+
+### [City Streets](streets/README.md)
+
+City street GIS data
 
 ## Coverage
 

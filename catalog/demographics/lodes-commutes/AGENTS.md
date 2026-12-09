@@ -22,7 +22,7 @@ Full schema: `table:columns` in collection.json.
 
 ## Quirks
 
-Federal or third-party data, not the city's — see the description. GEOID join keys: a block group id is 12 digits, its tract is the first 11 (`left(geoid, 11)`), and everything in the city starts `29510`. ACS estimates carry `*_moe` margins of error at the 90% confidence level — at block-group scale the margin often rivals the estimate, so treat any `*_cv` above 0.30 as unreliable and aggregate before concluding. Suppressed estimates are NULL (never zero): exclude them, don't count them. Medians cannot be summed or averaged into larger areas. Tabular — join a geoid to acs-block-groups for geometry. Includes out-of-state residents working in Missouri (Illinois commuters), but NOT St. Louis residents working out of state, per the LODES file structure.
+Federal or third-party data, not the city's — see the description. GEOID join keys: a block group id is 12 digits, its tract is the first 11 (`left(geoid, 11)`), and everything in the city starts `29510`. Tabular — join a geoid to acs-block-groups for geometry. Includes out-of-state residents working in Missouri (Illinois commuters), but NOT St. Louis residents working out of state, per the LODES file structure.
 
 ## Joins
 
@@ -33,7 +33,7 @@ home_geoid / work_geoid = acs-block-groups.geoid = lodes-jobs.geoid.
 ```sql
 -- Where do low-earnings workers employed downtown live?
 SELECT home_geoid, sum(jobs_earn_low) AS low_wage_workers
-FROM read_parquet('lodes-commutes.parquet')
+FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-commutes/lodes-commutes.parquet'
 WHERE work_geoid LIKE '295101256%'  -- downtown tracts
 GROUP BY 1 ORDER BY 2 DESC LIMIT 10;
 ```

@@ -2,40 +2,68 @@
 
 Land Acquisition, Planning, Preservation, Zoning
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
 <details>
 <summary>📁 14 collections (click to expand)</summary>
 
-### [urban-development-and-planning/city-blocks](city-blocks/)
+### [City Blocks](city-blocks/README.md)
 
-### [urban-development-and-planning/city-boundary](city-boundary/)
+Information about city blocks.
 
-### [urban-development-and-planning/historic-districts](historic-districts/)
+### [City Boundary](city-boundary/README.md)
 
-### [urban-development-and-planning/historic-landmarks](historic-landmarks/)
+St.
 
-### [urban-development-and-planning/land-use](land-use/)
+### [Historic Districts](historic-districts/README.md)
 
-### [urban-development-and-planning/neighborhoods](neighborhoods/)
+Data on St.
 
-### [urban-development-and-planning/overture-addresses](overture-addresses/)
+### [Historic Landmarks](historic-landmarks/README.md)
 
-### [urban-development-and-planning/overture-buildings](overture-buildings/)
+Historic sites and landmarks from the city's Historic Landmarks map service.
 
-### [urban-development-and-planning/overture-land-use](overture-land-use/)
+### [Strategic Land Use Plan](land-use/README.md)
 
-### [urban-development-and-planning/parcels](parcels/)
+Strategic land use (SLUP),parcel, and zoning data
 
-### [urban-development-and-planning/parcels-history](parcels-history/)
+### [Neighborhood Boundaries](neighborhoods/README.md)
 
-### [urban-development-and-planning/port-authority-district](port-authority-district/)
+ESRI shapefiles for city neighborhoods
 
-### [urban-development-and-planning/vacancy-composite](vacancy-composite/)
+### [Overture Addresses](overture-addresses/README.md)
 
-### [urban-development-and-planning/zoning](zoning/)
+Address points from the Overture addresses theme (currently in Alpha).
 
-</details>
+### [Overture Buildings](overture-buildings/README.md)
+
+Building footprints and building parts from the Overture Maps buildings theme, which describes human-made structures with roofs or interior spaces that are permanently or semi-permanently in one place.
+
+### [Overture Land Use](overture-land-use/README.md)
+
+Land use features from the Overture base theme: the predominant human use of an area of land — commercial activity, recreation, farming, housing, education, or military use.
+
+### [Parcels](parcels/README.md)
+
+Current and historic parcel data
+
+### [Parcels (Historical, 1997-2020)](parcels-history/README.md)
+
+Current and historic parcel data
+
+### [Port Authority District](port-authority-district/README.md)
+
+This feature represents the District boundary for the St.
+
+### [Parcel Vacancy Composite](vacancy-composite/README.md)
+
+Parcel-level vacancy indicators for St.
+
+### [Zoning](zoning/README.md)
+
+Strategic land use (SLUP),parcel, and zoning data
 
 ## Coverage
 

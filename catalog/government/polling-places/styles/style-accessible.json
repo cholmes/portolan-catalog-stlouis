@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Accessible entry",
   "metadata": {
-    "description": "Sites with a marked accessible entrance (green) vs. not (red); unrecorded gray."
+    "description": "Centers whose record names an accessible entrance (green); gray where the record reads 'None'."
   },
   "sources": {
     "data": {
@@ -23,11 +23,9 @@
             "get",
             "disabledentry"
           ],
-          "Yes",
-          "#538400",
-          "No",
-          "#c03221",
-          "#9aa3a8"
+          "None",
+          "#9aa3a8",
+          "#538400"
         ],
         "fill-opacity": 0
       }
@@ -44,11 +42,9 @@
             "get",
             "disabledentry"
           ],
-          "Yes",
-          "#538400",
-          "No",
-          "#c03221",
-          "#9aa3a8"
+          "None",
+          "#9aa3a8",
+          "#538400"
         ],
         "circle-radius": [
           "interpolate",

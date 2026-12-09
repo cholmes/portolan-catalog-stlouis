@@ -4,6 +4,8 @@ This feature represents the District boundary for the St. Louis Port Authority. 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![port](https://img.shields.io/badge/port-blue) ![authority](https://img.shields.io/badge/authority-blue) ![district](https://img.shields.io/badge/district-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.27243112892256, 38.531860034796416, -90.1664150768927, 38.77413188180055]
@@ -43,8 +45,11 @@ This feature represents the District boundary for the St. Louis Port Authority. 
 
 ```python
 import geopandas as gpd
+import urllib.request
 
-gdf = gpd.read_parquet("./port-authority-district.parquet")
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/port-authority-district/port-authority-district.parquet"
+urllib.request.urlretrieve(url, "port-authority-district.parquet")
+gdf = gpd.read_parquet("port-authority-district.parquet")
 print(gdf.head())
 ```
 

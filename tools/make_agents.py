@@ -67,6 +67,11 @@ NOTES = {
         },
         "quirks": "134,588 records = trees AND empty planting sites; filter "
                   "COMMON <> 'Vacant' for actual trees.",
+        "claim_checks": [
+            f"SELECT 'vacant planting sites no longer 30,935' AS drifted\n"
+            f"FROM (SELECT count(*) FILTER (COMMON = 'Vacant') AS v\n"
+            f"      FROM '{BASE}/environment/city-trees/city-trees.parquet')\n"
+            f"WHERE v <> 30935;"],
         "joins": "Address fields (STREET_NUM, STREET) join loosely to parcel "
                  "situs addresses.",
     },
@@ -119,6 +124,11 @@ NOTES = {
         },
         "quirks": "The source service layer contains every city parcel with an "
                   "LRA flag; this collection is the LRA='YES' subset (9,467).",
+        "claim_checks": [
+            f"SELECT 'LRA counts drifted from 9,467 rows / 8,762 Available' AS drifted\n"
+            f"FROM (SELECT count(*) AS n, count(*) FILTER (Status = 'Available') AS a\n"
+            f"      FROM '{BASE}/housing/lra-property/lra-property.parquet')\n"
+            f"WHERE n <> 9467 OR a <> 8762;"],
         "joins": "parcels via Handle = HANDLE.",
     },
     "neighborhoods": {
@@ -157,7 +167,55 @@ NOTES = {
                   "East to WGS84).",
     },
     "parks": {"fields": {"TEXT_": "park name", "ACRES": "official acreage",
-                         "NEW_CLASS": "park classification"}},
+                         "NEW_CLASS": "park classification"},
+              "joins": "Spatial: ST_Within against neighborhoods or wards; "
+                       "city-trees LOCATION_TYPE = 'Park' points fall "
+                       "inside these polygons."},
+    "crime": {
+        "fields": {
+            "IncidentNum": "SLMPD incident number — rows are offenses, "
+                           "several can share one incident",
+            "IncidentDate": "date reported; the merged files span "
+                            "2005-2026, dense from 2021 on",
+            "NIBRS": "FBI NIBRS offense code; NIBRSCategory is its name",
+            "CrimeAgainst": "Person / Property / Society",
+            "NbhdNum": "neighborhood number (joins neighborhoods.NHD_NUM)",
+            "District": "SLMPD police district (joins "
+                        "police-districts.DISTNO)",
+            "keep": "pipeline flag: true when coordinates were valid and "
+                    "inside the (buffered) city boundary",
+        },
+        "quirks": "One row per offense, not per incident — count DISTINCT "
+                  "IncidentNum for incident-level figures, or filter on "
+                  "IncidentTopSRS_UCR for the hierarchy-rule top offense. "
+                  "6,413 rows have NULL geometry (keep = false): table "
+                  "counts exceed map counts. SLMPD posts one CSV per "
+                  "month; a month's file can carry late-reported incidents "
+                  "from years earlier.",
+        "claim_checks": [
+            f"SELECT 'crime NULL-geometry count no longer 6,413' AS drifted\n"
+            f"FROM (SELECT count(*) FILTER (geometry IS NULL) AS g\n"
+            f"      FROM '{BASE}/law-safety-and-justice/crime/crime.parquet')\n"
+            f"WHERE g <> 6413;"],
+        "joins": "NbhdNum = neighborhoods.NHD_NUM; District = "
+                 "police-districts.DISTNO; spatial joins to block groups "
+                 "power the ambient-population rates in the demographics "
+                 "group AGENTS.md.",
+    },
+    "schools": {
+        "fields": {
+            "USER_School_Name": "school name",
+            "USER_School_System": "Public / Charter / Parochial / "
+                                  "Independent, plus 'Public - *' program "
+                                  "variants",
+        },
+        "joins": "Spatial to neighborhoods and wards. Higher ed is not in "
+                 "this layer: the us-federal-data registry catalog's "
+                 "education/ipeds_institutions collection carries the "
+                 "city's colleges and universities — filter county_geoid "
+                 "= '29510' "
+                 "(data.source.coop/portolan-mirrors/us-federal-data).",
+    },
     "city-blocks": {
         "fields": {"Name": "city block number (string); numbering grew "
                            "outward from the riverfront",
@@ -170,7 +228,25 @@ NOTES = {
     "opportunity-zones": {"fields": {"District_Name": "zone name"}},
     "police-districts": {"fields": {"DISTNO": "district number 1-6 (string)"}},
     "city-boundary": {"quirks": "One polygon. St. Louis is an independent "
-                                "city — inside no county since 1876."},
+                                "city — inside no county since 1876; its "
+                                "county-equivalent FIPS is 29510, the key "
+                                "into any national county-level dataset."},
+    "floodplain": {
+        "joins": "Spatial against parcels or block groups for exposure "
+                 "counts. For the disaster history behind the zones, the "
+                 "us-federal-data registry catalog's hazards/"
+                 "fema_disaster_declarations collection lists every "
+                 "federal declaration touching the city — filter "
+                 "county_geoid = '29510'; severe storms and floods lead "
+                 "(data.source.coop/portolan-mirrors/us-federal-data).",
+    },
+    "port-authority-district": {
+        "joins": "The river trade the district exists for is quantified in "
+                 "the us-federal-data registry catalog: transport/"
+                 "usace_ports ranks St. Louis City Port 57th nationally at "
+                 "8.2M short tons (CY 2022), with St. Louis County at 136th "
+                 "(data.source.coop/portolan-mirrors/us-federal-data).",
+    },
     "lead-service-lines": {
         "fields": {
             "address": "service address",
@@ -323,12 +399,16 @@ NOTES.update({
     },
 })
 
-# Census-family collections share the MOE/GEOID quirks; extras per dataset.
+# Census-family collections share the GEOID quirks; the MOE rules apply
+# only to the ACS survey collections (LODES is administrative counts and
+# carries no margins — saying otherwise there was just noise).
 _CENSUS_COMMON = (
     "Federal or third-party data, not the city's — see the description. "
     "GEOID join keys: a block group id is 12 digits, its tract is the "
     "first 11 (`left(geoid, 11)`), and everything in the city starts "
-    "`29510`. ACS estimates carry `*_moe` margins of error at the 90% "
+    "`29510`.")
+_ACS_COMMON = (
+    " ACS estimates carry `*_moe` margins of error at the 90% "
     "confidence level — at block-group scale the margin often rivals the "
     "estimate, so treat any `*_cv` above 0.30 as unreliable and aggregate "
     "before concluding. Suppressed estimates are NULL (never zero): "
@@ -346,21 +426,34 @@ NOTES.update({
             "pct_rent_burdened": "renters paying 30%+ of income (B25070)",
             "pct_no_internet": "households with no internet (B28002)",
         },
-        "quirks": _CENSUS_COMMON + " 53 of 314 block groups have NULL "
+        "quirks": _CENSUS_COMMON + _ACS_COMMON + " 53 of 314 block groups have NULL "
                   "median income (too few sample households). Block groups "
                   "with large group quarters (dorms, prisons) distort "
                   "household rates — check acs-tracts.group_quarters_pop.",
+        "claim_checks": [
+            f"SELECT 'null-income block groups is no longer 53 of 314' AS drifted\n"
+            f"FROM (SELECT count(*) FILTER (median_hh_income IS NULL) AS a, count(*) AS b\n"
+            f"      FROM '{BASE}/demographics/acs-block-groups/acs-block-groups.parquet')\n"
+            f"WHERE a <> 53 OR b <> 314;"],
         "joins": "Spatially join city points (crime, 311, permits via "
                  "parcels) with ST_Within(pt, geometry), then GROUP BY "
                  "geoid. `tract` joins acs-tracts and cdc-places without "
-                 "geometry. lodes-jobs and lodes-commutes share `geoid`.",
+                 "geometry. lodes-jobs and lodes-commutes share `geoid`. "
+                 "Beyond the city: the us-census-catalog registry mirror "
+                 "(data.source.coop/portolan-mirrors/us-census-catalog) "
+                 "publishes the same ACS indicators for every US block "
+                 "group — its block-groups collections share this `geoid`, "
+                 "so St. Louis values can be ranked against the metro "
+                 "(county prefix `29189`, Illinois side `17163`) or the "
+                 "nation. See the demographics group AGENTS.md for a "
+                 "validated query.",
         "example": (
             "-- Income quintile vs. car-free households: the equity gradient\n"
             "SELECT income_q, round(avg(pct_hh_no_vehicle), 1) AS pct_no_car\n"
             "FROM (\n"
             "  SELECT ntile(5) OVER (ORDER BY median_hh_income) AS income_q,\n"
             "         pct_hh_no_vehicle\n"
-            "  FROM read_parquet('acs-block-groups.parquet')\n"
+            f"  FROM '{BASE}/demographics/acs-block-groups/acs-block-groups.parquet'\n"
             "  WHERE median_hh_income IS NOT NULL)\n"
             "GROUP BY income_q ORDER BY income_q;"),
     },
@@ -373,10 +466,15 @@ NOTES.update({
             "median_hh_income_black": "race-iterated income (B19013B) — "
                                       "tract is the finest level it exists",
         },
-        "quirks": _CENSUS_COMMON + " This collection exists because these "
+        "quirks": _CENSUS_COMMON + _ACS_COMMON + " This collection exists because these "
                   "tables have no block-group release. Race-iterated "
                   "medians are noisy even at tract level — check the _cv.",
-        "joins": "acs-block-groups.tract = geoid; cdc-places.geoid = geoid.",
+        "joins": "acs-block-groups.tract = geoid; cdc-places.geoid = geoid. "
+                 "The us-census-catalog registry mirror's tracts/tract-* "
+                 "collections carry the same indicators for all ~85k US "
+                 "tracts under the same `geoid` — the national context for "
+                 "any city value (demographics group AGENTS.md has a "
+                 "validated percentile query).",
     },
     "lodes-jobs": {
         "fields": {
@@ -390,7 +488,11 @@ NOTES.update({
                   "present. jobs_total ≫ workers_resident marks a job "
                   "center whose daytime population dwarfs its census count.",
         "joins": "geoid = acs-block-groups.geoid — divide anything by "
-                 "residents + jobs for ambient-population rates.",
+                 "residents + jobs for ambient-population rates. This is "
+                 "LODES 2023; the us-census-tiger registry catalog "
+                 "(parquetry.geomermaids.com/census/catalog/catalog.json) "
+                 "carries a LODES 2024 release and the raw TIGER/Line 2026 "
+                 "boundary layers the city catalog does not mirror.",
     },
     "lodes-commutes": {
         "fields": {
@@ -410,7 +512,7 @@ NOTES.update({
         "example": (
             "-- Where do low-earnings workers employed downtown live?\n"
             "SELECT home_geoid, sum(jobs_earn_low) AS low_wage_workers\n"
-            "FROM read_parquet('lodes-commutes.parquet')\n"
+            f"FROM '{BASE}/demographics/lodes-commutes/lodes-commutes.parquet'\n"
             "WHERE work_geoid LIKE '295101256%'  -- downtown tracts\n"
             "GROUP BY 1 ORDER BY 2 DESC LIMIT 10;"),
     },
@@ -447,7 +549,11 @@ NOTES.update({
                   "values. Every measure has _lo/_hi 95% confidence "
                   "limits. Measure data years mix 2022 and 2023 (see "
                   "column descriptions).",
-        "joins": "geoid = acs-tracts.geoid = acs-block-groups.tract.",
+        "joins": "geoid = acs-tracts.geoid = acs-block-groups.tract. The "
+                 "national tract release this extract comes from is also "
+                 "on the registry: us-federal-data/health/places_tract "
+                 "(data.source.coop/portolan-mirrors/us-federal-data) — "
+                 "same measures, every US tract, for national comparison.",
     },
 })
 
@@ -503,6 +609,9 @@ def collection_agents(coll_id: str) -> str:
     desc = DESCRIPTIONS.get(coll_id, {}).get("description", "")
     n = coll.get("table:row_count", "?")
     geom = coll.get("geoparquet:geometry_type")
+    geom_list = coll.get("geoparquet:geometry_types")
+    if not geom and geom_list:
+        geom = "mixed — " + ", ".join(geom_list)
     url = f"{BASE}/{coll_rel(coll_id)}/{coll_id}.parquet"
 
     out = [f"# AGENTS.md — {src['title']}", ""]
@@ -537,6 +646,11 @@ def collection_agents(coll_id: str) -> str:
     out += ["Full schema: `table:columns` in collection.json.", ""]
     if notes.get("quirks"):
         out += ["## Quirks", "", notes["quirks"], ""]
+    # Contradiction queries for the hand-written numbers above: each
+    # returns rows only when the claim has drifted from the published
+    # data. tests/check_published_docs.py runs them in CI.
+    for chk in notes.get("claim_checks", []):
+        out += ["<!-- claim-check", chk, "-->", ""]
     if notes.get("joins"):
         out += ["## Joins", "", notes["joins"], ""]
     out += join_section(coll_id)
@@ -604,6 +718,25 @@ N_TILED = len(list(CATALOG.glob("*/*/*.pmtiles")))
 FORMATS = ("GeoParquet and PMTiles" if N_TILED == N_COLLECTIONS
            else f"GeoParquet, {N_TILED} of them also as PMTiles")
 
+# Counts the root AGENTS quotes, computed from the built catalog at
+# generation time so they cannot drift from the data.
+def _row_count(coll_id: str) -> int:
+    f = CATALOG / coll_rel(coll_id) / "collection.json"
+    return json.loads(f.read_text()).get("table:row_count")
+
+
+def _count(sql: str) -> int:
+    import subprocess
+    out = subprocess.run(["duckdb", "-noheader", "-list", "-c", sql],
+                         capture_output=True, text=True)
+    return int(out.stdout.strip())
+
+
+_PARCELS_N = _row_count("parcels")
+_311_NULL_GEOM = _count(
+    f"SELECT count(*) FROM '{CATALOG}/government/csb-311-requests/"
+    "csb-311-requests.parquet' WHERE geometry IS NULL")
+
 ROOT_AGENTS = f"""# AGENTS.md — City of St. Louis Open Data (Cloud-Native Mirror)
 
 {N_COLLECTIONS} collections mirrored from the [City of St. Louis open data
@@ -622,7 +755,7 @@ AGENTS.md with fields, quirks, and joins.
 
 ## The join graph
 
-`parcels` is the hub (134,362 rows):
+`parcels` is the hub ({_PARCELS_N:,} rows):
 
 - `property-sales.AsrParcelId` = `parcels.ParcelId`
 - `lra-property.Handle` / `tax-abated-parcels.HANDLE` = `parcels.HANDLE`
@@ -632,7 +765,7 @@ AGENTS.md with fields, quirks, and joins.
 ## Read this first
 
 - All geometry is WGS84 lon/lat (EPSG:4326).
-- `csb-311-requests` has 18k rows with NULL geometry — table counts ≠ map counts.
+- `csb-311-requests` has {_311_NULL_GEOM:,} rows with NULL geometry — table counts ≠ map counts.
 - Access-style booleans appear as 0/-1 (e.g. `parcels.VacantLot`: -1 = vacant).
 - No explicit data license is published by the city; each collection's
   `rel: license` link points at its portal page.
@@ -650,6 +783,33 @@ AGENTS.md with fields, quirks, and joins.
   else. The demographics group AGENTS.md has worked cross-dataset queries.
 - The catalog is a mirror, not an official city service. `updated` on each
   object is the sync time.
+
+## Beyond the city line: the Portolan registry
+
+St. Louis data stops at the city boundary (FIPS `29510` — the city is its
+own county-equivalent). Three other catalogs on the
+[Portolan registry](https://github.com/portolan-sdi/portolan-registry) pick
+up where it stops, over the same join keys:
+
+- **[US Census demographics](https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json)**
+  (`portolan-mirrors/us-census-catalog`) — the same curated ACS indicators
+  as `demographics/` for every US block group, tract, county, state, ZCTA
+  and place. Shares `geoid` with the demographics collections: prefix
+  `29510` is this city, `29189` is St. Louis County, `17163` is St. Clair
+  County on the Illinois side.
+- **[US Census TIGER/Line](https://parquetry.geomermaids.com/census/catalog/catalog.json)**
+  (`us-census-tiger`) — the raw TIGER 2026 boundary layers this catalog
+  does not mirror (county subdivisions, school and legislative districts),
+  plus ACS 2024 and LODES 2024 releases.
+- **[US Federal Data](https://data.source.coop/portolan-mirrors/us-federal-data/catalog.json)**
+  (`portolan-mirrors/us-federal-data`) — county-keyed federal datasets
+  where `county_geoid = '29510'` selects the city: FEMA disaster
+  declarations, QCEW employment and wages by industry, BEA regional
+  accounts, IPEDS colleges, USACE port tonnage, CDC PLACES nationwide.
+
+The demographics group
+[AGENTS.md]({BASE}/demographics/AGENTS.md) ends with validated queries
+joining this catalog to those three.
 """
 
 
@@ -839,6 +999,54 @@ ORDER BY per_1000_residents DESC NULLS LAST LIMIT 8;
 -- drops from 1,261 crimes per 1,000 residents to 139 per 1,000 ambient
 -- population — a 9x correction. Per-capita crime maps overstate job
 -- centers; LODES is the fix.
+```
+
+### 7. The city against the nation — other registry catalogs
+
+City data stops at the city line; three
+[Portolan registry](https://github.com/portolan-sdi/portolan-registry)
+catalogs continue past it on the same keys (see the root AGENTS.md).
+The same `geoid` columns index the national
+[us-census-catalog](https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json)
+mirror, so any city indicator can be placed in the national distribution:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+WITH nation AS (
+  SELECT geoid, median_hh_income,
+         percent_rank() OVER (ORDER BY median_hh_income) AS natl_pctl
+  FROM 'https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-income/tract-income.parquet'
+  WHERE median_hh_income IS NOT NULL)
+SELECT count(*) AS stl_tracts,
+       round(100 * avg(natl_pctl), 1) AS mean_natl_percentile,
+       round(100 * quantile_cont(natl_pctl, 0.5), 1) AS median_natl_percentile,
+       count(*) FILTER (natl_pctl < 0.10) AS tracts_in_bottom_decile
+FROM nation WHERE geoid LIKE '29510%';
+-- Against that mirror's ACS 2020-2024 release: the median St. Louis tract
+-- sits at the 17th national income percentile, 38 of 103 tracts are in the
+-- bottom decile — and the same file puts St. Louis County (prefix 29189)
+-- at a median income 60% above the city's. Swap in tract-wellbeing or
+-- tract-housing for the same comparison on health or rent.
+```
+
+County-keyed federal data joins on `county_geoid = '29510'` — the city's
+own FIPS, since it sits in no county. From
+[us-federal-data](https://data.source.coop/portolan-mirrors/us-federal-data/catalog.json),
+the employment base behind the LODES job counts:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT industry_title, employment, avg_annual_pay
+FROM 'https://data.source.coop/portolan-mirrors/us-federal-data/economy/qcew_county/year=2025/qcew_county.parquet'
+WHERE geoid = '29510' AND own_code = 5 AND agglvl_code = 74
+ORDER BY employment DESC NULLS LAST LIMIT 5;
+-- QCEW 2025 (private, county x NAICS sector): health care and social
+-- assistance is the city's dominant private industry at 55k jobs paying
+-- $83k on average; accommodation/food serves 18k jobs at $33k. Also
+-- county-keyed there: FEMA disaster declarations (the flood history
+-- behind the floodplain collection), BEA regional accounts, IPEDS
+-- colleges, USACE port tonnage, and the national CDC PLACES release this
+-- group's cdc-places was extracted from.
 ```
 
 Other angles these collections support: 311 reporting rate vs

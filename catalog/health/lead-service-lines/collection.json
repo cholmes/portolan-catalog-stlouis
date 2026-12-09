@@ -255,8 +255,8 @@
       "type": "application/vnd.mapbox.style+json",
       "title": "Pipe material",
       "description": "Utility-side pipe material, decoded from the service's own domain: Lead red, Galvanized orange, Copper green, iron teal/purple, plastics light, Unknown gray.",
-      "file:size": 2237,
-      "file:checksum": "1220b6416e1b46e834d2643663f793cd71339650f68ad4437c45dd97f6e87f0fd09e",
+      "file:size": 2043,
+      "file:checksum": "12208e90bda88e6dc44a0587444713161841685fe940d57b83c2765f63bce1212a05",
       "roles": [
         "style"
       ]

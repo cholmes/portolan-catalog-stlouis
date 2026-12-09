@@ -294,7 +294,16 @@ def assemble(coll_id: str) -> dict:
             CREATE TEMP TABLE city AS
               SELECT ST_Buffer(geometry, 0.005) g FROM '{boundary}';
             COPY (
-              SELECT * EXCLUDE (Latitude, Longitude, lon, lat),
+              -- The bulk 2021-2023 file writes ISO dates; the monthly files
+              -- write m/d/Y h:M:S AM/PM. Normalize both to ISO here, or
+              -- ogr2ogr's autodetect types the column off the ISO rows and
+              -- nulls every US-format one (that lost 48% of the dates).
+              SELECT * EXCLUDE (Latitude, Longitude, lon, lat, IncidentDate),
+                COALESCE(
+                  TRY_CAST(IncidentDate AS DATE),
+                  TRY_CAST(TRY_STRPTIME(IncidentDate,
+                                        '%m/%d/%Y %I:%M:%S %p') AS DATE)
+                ) AS IncidentDate,
                 CASE WHEN keep THEN round(lon, 7) END AS lon,
                 CASE WHEN keep THEN round(lat, 7) END AS lat
               FROM (

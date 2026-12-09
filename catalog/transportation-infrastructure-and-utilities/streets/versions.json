@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "current_version": "1.0.1",
+  "current_version": "1.0.2",
   "versions": [
     {
       "version": "1.0.0",
@@ -40,6 +40,37 @@
         "streets.pmtiles"
       ],
       "message": "Generated PMTiles: streets.pmtiles"
+    },
+    {
+      "version": "1.0.2",
+      "created": "2026-12-09T05:39:34.270681Z",
+      "breaking": false,
+      "assets": {
+        "streets.parquet": {
+          "sha256": "95f87ccb8e5ad5cf97be8de4155b09e50803e1903f41dfc3c69ddec045b73cdc",
+          "size_bytes": 2870909,
+          "href": "transportation-infrastructure-and-utilities/streets/streets.parquet",
+          "mtime": 1785905101.3795245
+        },
+        "streets.pmtiles": {
+          "sha256": "31261e801eae23c8ae73ea875bc0c4bbc8699e9ca1726df2700406ad79757b31",
+          "size_bytes": 1830273,
+          "href": "transportation-infrastructure-and-utilities/streets/streets.pmtiles",
+          "mtime": 1785944521.5396185
+        }
+      },
+      "changes": [
+        "streets.parquet",
+        "streets.pmtiles"
+      ],
+      "schema": {
+        "type": "unknown",
+        "fingerprint": {
+          "columns": [],
+          "types": {}
+        }
+      },
+      "message": "Catalog-grader improvement pass: refreshed data/tiles/docs (2026-12-09)"
     }
   ]
 }

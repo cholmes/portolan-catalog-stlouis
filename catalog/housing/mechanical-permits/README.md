@@ -4,6 +4,8 @@ Mechanical permit information by property type, year, neighborhood, ward, and pr
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![mechanical](https://img.shields.io/badge/mechanical-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.31881187616641, 38.53498170097803, -90.18037932345507, 38.773096408914235]
@@ -88,10 +90,10 @@ Mechanical permit information by property type, year, neighborhood, ward, and pr
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./mechanical-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mechanical-permits/mechanical-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata
