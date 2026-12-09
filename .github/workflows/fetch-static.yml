@@ -60,7 +60,9 @@ jobs:
           fail=0
           for host in $(cut -f3 urls.tsv | awk -F/ '{print $3}' | sort -u); do
             # getent is always present; dig is not guaranteed on the runner.
-            addrs=$(getent ahostsv4 "$host" | awk '{print $1}' | sort -u)
+            # getent exits non-zero on an unresolvable name; report that
+            # rather than letting `set -e` kill the step without saying why.
+            addrs=$(getent ahostsv4 "$host" | awk '{print $1}' | sort -u || true)
             echo "$host -> $(echo $addrs | tr '\n' ' ')"
             if [ -z "$addrs" ]; then
               echo "::error::$host did not resolve"; fail=1; continue
