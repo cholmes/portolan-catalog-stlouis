@@ -87,6 +87,9 @@ GTFS_FILES = ("agency.txt", "calendar.txt", "calendar_dates.txt",
               "routes.txt", "shapes.txt", "stop_times.txt", "stops.txt",
               "trips.txt")
 
+# Whether this process has already pulled the archive (see download()).
+_FETCHED = False
+
 
 def download(refresh: bool = False) -> dict:
     """Fetch and unpack the feed into CACHE; return the archive's identity.
@@ -94,20 +97,28 @@ def download(refresh: bool = False) -> dict:
     The whole feed is 3.7 MB, so it is downloaded in one request rather than
     the ranged chunks the city's own host needs.
     """
+    global _FETCHED
     CACHE.mkdir(parents=True, exist_ok=True)
     zip_path = CACHE / "google_transit.zip"
-    if refresh or not zip_path.exists():
+    # Both collections come from one archive, so fetch it once per process
+    # and reuse it for the second — but a *new* run must go back to the
+    # agency, or `tools/fetch.py transit-stops` would quietly re-derive from
+    # a stale cache and still stamp the run's time into dataset-info.json.
+    if refresh or not _FETCHED or not zip_path.exists():
         req = urllib.request.Request(GTFS_FEED_URL, headers=UA)
         with urllib.request.urlopen(req, timeout=180) as r:
             etag = (r.headers.get("ETag") or "").strip('"')
-            body = r.read()
+            encoded = r.headers.get("Content-Encoding")
             declared = r.headers.get("Content-Length")
-        if declared and not r.headers.get("Content-Encoding") \
-                and len(body) != int(declared):
+            body = r.read()
+        # A dropped connection reads as a clean EOF, so a short download
+        # would otherwise be hashed and published as if it were the feed.
+        if declared and not encoded and len(body) != int(declared):
             raise OSError(f"truncated: read {len(body):,} bytes, "
                           f"Content-Length said {int(declared):,}")
         zip_path.write_bytes(body)
         (CACHE / "etag.txt").write_text(etag + "\n")
+        _FETCHED = True
     etag = (CACHE / "etag.txt").read_text().strip() \
         if (CACHE / "etag.txt").exists() else ""
     sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
@@ -289,6 +300,11 @@ def stops_sql(out: Path, ref: str) -> str:
       LEFT JOIN stop_trips tr USING (stop_id)
       WHERE TRY_CAST(s.stop_lon AS DOUBLE) IS NOT NULL
         AND TRY_CAST(s.stop_lat AS DOUBLE) IS NOT NULL
+      -- Deterministic row order. assemble.py re-sorts to Hilbert anyway,
+      -- but this staged parquet is committed, and DuckDB's parallel
+      -- aggregation does not promise a stable order — without this, an
+      -- unchanged feed still produced a different file on every run.
+      ORDER BY s.stop_id
     ) TO '{out}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20000)
     """
 
@@ -349,10 +365,25 @@ def routes_sql(out: Path, ref: str) -> str:
                count(*)::INTEGER AS trips_total,
                count(*) FILTER (
                  service_id IN (SELECT service_id FROM active))::INTEGER
-                 AS weekday_trips,
-               mode(trip_headsign) AS direction_headsign
+                 AS weekday_trips
         FROM {csv('trips.txt')}
         GROUP BY 1, 2
+      ),
+      -- The direction's usual destination sign. Not `mode()`: that breaks a
+      -- tie arbitrarily, and route 13 direction 0 has two headsigns with
+      -- equal trip counts — so `mode()` flipped the published value between
+      -- runs on an unchanged feed. Most trips wins, ties alphabetically.
+      headsign AS (
+        SELECT route_id, direction_id,
+               trip_headsign AS direction_headsign
+        FROM (
+          SELECT route_id, direction_id, trip_headsign,
+                 row_number() OVER (
+                   PARTITION BY route_id, direction_id
+                   ORDER BY count(*) DESC, trip_headsign) AS rn
+          FROM {csv('trips.txt')}
+          GROUP BY 1, 2, 3
+        ) WHERE rn = 1
       ),
       pattern_stops AS (
         SELECT t.route_id, t.direction_id,
@@ -373,7 +404,7 @@ def routes_sql(out: Path, ref: str) -> str:
         r.route_text_color,
         '#' || r.route_color AS route_color_hex,
         TRY_CAST(p.direction_id AS INTEGER) AS direction_id,
-        pat.direction_headsign,
+        hs.direction_headsign,
         p.shape_id,
         pat.n_shapes,
         p.n_points,
@@ -387,11 +418,18 @@ def routes_sql(out: Path, ref: str) -> str:
       JOIN pattern pat
         ON pat.route_id = p.route_id
        AND pat.direction_id IS NOT DISTINCT FROM p.direction_id
+      LEFT JOIN headsign hs
+        ON hs.route_id = p.route_id
+       AND hs.direction_id IS NOT DISTINCT FROM p.direction_id
       LEFT JOIN pattern_stops ps
         ON ps.route_id = p.route_id
        AND ps.direction_id IS NOT DISTINCT FROM p.direction_id
+      -- Totally ordered, not just readably ordered: `route_short_name` has
+      -- duplicates (two route sets numbered from 1, and two route records
+      -- per MetroLink line), so `route_id` is what makes the staged file
+      -- byte-reproducible run to run. assemble.py re-sorts to Hilbert.
       ORDER BY TRY_CAST(r.route_short_name AS INTEGER) NULLS LAST,
-               r.route_short_name, p.direction_id
+               r.route_short_name, p.direction_id, p.route_id
     ) TO '{out}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20000)
     """
 

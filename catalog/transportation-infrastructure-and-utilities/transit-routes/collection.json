@@ -222,8 +222,8 @@
     "transit-routes": {
       "href": "./transit-routes.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 398481,
-      "file:checksum": "1220c0fdd7088fbfeed0d98e08f71cc83b219eff36404f0cfd4a98cdb09d3507b5fc",
+      "file:size": 398477,
+      "file:checksum": "1220d6aeda793d518f624599b800730646365e902e161c19f384d62049601ceb53ee",
       "roles": [
         "data"
       ],
@@ -237,8 +237,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 765348,
-      "file:checksum": "12204a705e848bf86c57e7fe425f0c4915441f4f4cd69c0c9a15cab1c1976ef6f9e0",
+      "file:size": 764966,
+      "file:checksum": "122052d723fb56319cebfd076e73f3c23093b72934703a73d27709914e118ddb237e",
       "description": "Vector tiles built from this collection's GeoParquet, for map display."
     },
     "styles/default": {

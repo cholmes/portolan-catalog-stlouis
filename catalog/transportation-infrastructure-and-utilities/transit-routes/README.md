@@ -46,8 +46,8 @@ Unlike the city's own datasets in this catalog, this is **not** City of St. Loui
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./transit-routes.parquet | 389.1 KB | 1220c0fdd708... |
-| ./transit-routes.pmtiles | 747.4 KB | 12204a705e84... |
+| ./transit-routes.parquet | 389.1 KB | 1220d6aeda79... |
+| ./transit-routes.pmtiles | 747.0 KB | 122052d723fb... |
 | ./styles/default.json | 2.4 KB | 12205f237156... |
 | ./styles/style-agency-colors.json | 1.1 KB | 12202f7043cc... |
 | ./styles/style-frequency.json | 1.4 KB | 12208c776f87... |
