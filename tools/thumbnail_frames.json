@@ -19,10 +19,10 @@
     "note": "Only 91 rows in the live rolling snapshot. Default frame.py full-extent framing: fill=0.4 (MAX_CONTEXT-capped), aspect=1.177 -- within the 2.2:1 limit, kept as-is rather than forcing --max-context (which drops fill to 0.314)."
   },
   "housing/demolition-permits": {
-    "strategy": "A",
-    "bbox": "-90.383204,38.563103,-90.104856,38.708054",
-    "zoom": 12.34,
-    "note": "Only 24 rows in the live rolling snapshot. Default frame.py full-extent framing reaches the true 3:2 aspect (fill=0.453)."
+    "strategy": "B",
+    "bbox": "-90.295973,38.665563,-90.252027,38.688435",
+    "zoom": 15.0,
+    "note": "Only 24 rows, scattered across 9 different neighborhoods city-wide with no real hot spot -- Gate 2 failed on the full-extent Strategy A framing (fill=0.453, aspect=1.5 by the numbers, but each demolition is a single tiny building footprint invisible at a 31km span: Gate 1's own probe was WARN-sparse, and visually it was indistinguishable from bare basemap). Re-framed on the largest loose cluster (5 of 24 permits, in Wells Goodfellow/Hamilton Heights/Walnut Park West, north city) at zoom 15 = the archive's max_zoom, so the footprints render at native tile resolution instead of a few sub-pixel specks. Trades completeness (5/24 permits) for an image that actually shows data; documented per the skill's 'say so rather than burn attempts' guidance for collections that cannot produce a good full-extent thumbnail."
   },
   "housing/building-inspections": {
     "strategy": "B",
