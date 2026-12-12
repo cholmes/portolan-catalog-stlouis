@@ -50,6 +50,69 @@ NOTES = {
                  "tax-abated-parcels and lra-property share HANDLE; "
                  "neighborhoods via NBRHD = NHD_NUM; wards via WARD.",
     },
+    "demolition-permits": {
+        "fields": {
+            "ProjectHandle": "parcel handle — joins to parcels.HANDLE",
+            "CurrentResult": "application status: Draft, Pending "
+                             "Application, Pending Approval, Issued, "
+                             "Canceled",
+            "CurrentResultDate": "date CurrentResult was last set",
+            "ProjectX": "ESRI:102696 (MO State Plane East, feet) — not "
+                       "reprojected; join ProjectHandle to map this data",
+            "ProjectY": "ESRI:102696 (MO State Plane East, feet) — not "
+                       "reprojected; join ProjectHandle to map this data",
+        },
+        "quirks": "Unlike the other permit families, the portal has no "
+                  "zip/CSV for this dataset — this collection mirrors the "
+                  "live stlcitypermits.com feed directly. Every query "
+                  "parameter tried (?all, ?days, ?StartDate...) was "
+                  "ignored; it is a live snapshot of currently pending/"
+                  "recent applications, not a historical archive. 23 of "
+                  "24 rows' ProjectHandle join to parcels.HANDLE.",
+        "joins": "ProjectHandle = parcels.HANDLE (parcel handle).",
+        "example": (
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "WITH path AS (\n"
+            "  SELECT ST_Transform(geometry, 'OGC:CRS84', 'EPSG:26915', always_xy := true) g\n"
+            f"  FROM '{BASE}/law-safety-and-justice/tornado-damage-2025/tornado-damage-2025.parquet'\n"
+            "  WHERE source_layer = 'Nws Dat Damage Paths'\n"
+            "),\n"
+            "demo AS (\n"
+            "  SELECT t.ProjectAddress, t.ProjectNeighborhood,\n"
+            "    ST_Transform(ST_Centroid(p.geometry), 'OGC:CRS84', 'EPSG:26915', always_xy := true) c\n"
+            f"  FROM '{BASE}/housing/demolition-permits/demolition-permits.parquet' t\n"
+            f"  JOIN '{BASE}/urban-development-and-planning/parcels/parcels.parquet' p\n"
+            "    ON t.ProjectHandle = p.HANDLE\n"
+            ")\n"
+            "-- distance from each joined permit to the May 16, 2025 EF3 tornado path\n"
+            "SELECT demo.ProjectAddress, round(ST_Distance(demo.c, path.g)) AS meters_from_path\n"
+            "FROM demo, path ORDER BY meters_from_path LIMIT 5;\n"
+            "-- 2026-12-12: 4 of 23 joined rows within 2 km; closest 1,129 m (622 N Skinker, West End)"),
+    },
+    "building-permits": {
+        "fields": {
+            "Neighborhood": "neighborhood name as published on the "
+                           "portal's by-neighborhood dashboard",
+            "TotalNumber": "total building permits, 2021-2026 (the "
+                          "dashboard's default range)",
+            "TotalValue": "total permit dollar value, same range",
+            "AvgDaysToIssue": "average days from application to "
+                              "issuance, same range",
+        },
+        "quirks": "The portal has no zip/CSV and no API for this "
+                  "dataset — every one of its 5 distributions is an HTML "
+                  "dashboard. This collection scrapes the richest one "
+                  "verbatim (one row per neighborhood, already "
+                  "aggregated by the city); there is no row-level "
+                  "permit data published anywhere for Building Permits. "
+                  "88 of 91 rows join to neighborhoods.NHD_NAME after "
+                  "normalizing a few spelling differences (see AGENTS.md "
+                  "in this collection); Outside of City/Unknown/Unknown "
+                  "City are the dashboard's own catch-alls and don't.",
+        "joins": "Neighborhood (normalized) = neighborhoods.NHD_NAME "
+                 "(normalized) — exact alias map in this collection's "
+                 "AGENTS.md.",
+    },
     "zoning": {
         "fields": {"LAYER": "district letter A-L; official names are in the "
                             "default style legend (from the city's renderer)"},

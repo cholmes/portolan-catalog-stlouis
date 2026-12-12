@@ -187,6 +187,14 @@
   "portal_id": "3",
   "description": "Property tax records by parcel"
  },
+ "demolition-permits": {
+  "portal_id": "24",
+  "description": "Demolition permits"
+ },
+ "building-permits": {
+  "portal_id": "1",
+  "description": "Data on commercial, industrial, and residential building permits in the City of St. Louis"
+ },
  "electrical-permits": {
   "portal_id": "51",
   "description": "Data on commercial, industrial, and residential electrical permits in the City of St. Louis"

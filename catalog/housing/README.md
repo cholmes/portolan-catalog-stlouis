@@ -2,37 +2,25 @@
 
 Owning, Renting, Homelessness, Repairs, Financing Programs
 
-*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
-
 ## Collections
 
-### [Electrical Permits](electrical-permits/README.md)
+### [housing/building-permits](housing/housing/building-permits/)
 
-Data on commercial, industrial, and residential electrical permits in the City of St.
+### [housing/demolition-permits](housing/housing/demolition-permits/)
 
-### [LRA Property](lra-property/README.md)
+### [housing/electrical-permits](housing/housing/electrical-permits/)
 
-Land Reutilization Authority data and search.
+### [housing/lra-property](housing/housing/lra-property/)
 
-### [2024 Market Value Analysis](market-value-analysis/README.md)
+### [housing/market-value-analysis](housing/housing/market-value-analysis/)
 
-The Market Value Analysis (MVA) is an in-depth study and mapping of a community's housing market.
+### [housing/mechanical-permits](housing/housing/mechanical-permits/)
 
-### [Mechanical Permits](mechanical-permits/README.md)
+### [housing/occupancy-permits](housing/housing/occupancy-permits/)
 
-Mechanical permit information by property type, year, neighborhood, ward, and project type.
+### [housing/plumbing-permits](housing/housing/plumbing-permits/)
 
-### [Occupancy Permits](occupancy-permits/README.md)
-
-Commercial, industrial, and occupancy building permits in the City of St.
-
-### [Plumbing Permits](plumbing-permits/README.md)
-
-Plumbing permit information by property type, year, neighborhood, ward, and project type.
-
-### [Property Sales](property-sales/README.md)
-
-Dataset describes real estate sale prices for recent property sales in the city.
+### [housing/property-sales](housing/housing/property-sales/)
 
 ## Coverage
 
@@ -42,7 +30,7 @@ Dataset describes real estate sale prices for recent property sales in the city.
 
 **Temporal Extent**
 
-- 1986-12-31 to 2026-01-01
+- 1986-12-31 to 2026-12-31
 
 ---
 

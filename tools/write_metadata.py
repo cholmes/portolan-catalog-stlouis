@@ -35,7 +35,7 @@ CONTACT = 'contact:\n  name: "Chris Holmes"\n  email: "cholmes@9eo.org"\n'
 ROOT_YAML = f"""\
 title: "City of St. Louis Open Data (Cloud-Native Mirror)"
 description: |
-  Cloud-native mirror of 51 datasets from the
+  Cloud-native mirror of 53 datasets from the
   [City of St. Louis open data portal](https://www.stlouis-mo.gov/data/),
   the city's public ArcGIS servers, and its
   [ArcGIS Online organization](https://stlcity.maps.arcgis.com/): about 6.6
@@ -123,6 +123,7 @@ EXAMPLE_COL = {
     "property-taxes": "BillYear", "electrical-permits": "APPTYPE",
     "mechanical-permits": "APPTYPE", "plumbing-permits": "APPTYPE",
     "occupancy-permits": "APPTYPE", "street-permits": "TYPE",
+    "demolition-permits": "CurrentResult", "building-permits": "Neighborhood",
     "election-results-nov-2024": "Contest_Title",
     "parcels-history": "era", "tornado-damage-2025": "efscale",
     "polling-places": "Early_Voting_Available",
@@ -203,6 +204,23 @@ PROCESSING_EXTRA = {
     "wards": "The city's Hosted ward FeatureServer carries only 10 of the 14 "
         "wards, so this collection is built from the portal's shapefile "
         "download, which has all 14.",
+    "demolition-permits": "Unlike the other permit families, this dataset "
+        "has no zip/CSV download on the portal — its dataset page lists "
+        "only an API/Web Service distribution and three dashboard pages. "
+        "The API (stlcitypermits.com) was fetched directly: a single JSON "
+        "array, converted straight to Parquet. It is a live snapshot of "
+        "currently pending and recently resolved applications (confirmed: "
+        "every query parameter tried was ignored and the response stayed "
+        "the same size), not a historical archive — there is no endpoint "
+        "for the city's full demolition-permit history.",
+    "building-permits": "This dataset has no zip/CSV download and no API "
+        "at all — every one of its five portal distributions is an "
+        "interactive HTML dashboard. The richest one, \"Building Permits "
+        "By Neighborhood,\" already aggregates to one row per neighborhood "
+        "with the city's own totals for 2021-2026 (its default range); that "
+        "table was scraped verbatim (same technique as the `crime` "
+        "collection's SLMPD index scrape) because there is no row-level "
+        "permit data published anywhere for this dataset.",
 }
 
 # Collections whose Parquet has no geometry of its own, and whose map layer is
@@ -215,6 +233,8 @@ JOIN_NOTE = {
     "mechanical-permits": ("parcels", "parcel handle"),
     "plumbing-permits": ("parcels", "parcel handle"),
     "occupancy-permits": ("parcels", "parcel handle"),
+    "demolition-permits": ("parcels", "parcel handle"),
+    "building-permits": ("neighborhoods", "neighborhood name"),
     "street-permits": ("neighborhoods", "neighborhood name"),
     "election-results-nov-2024": ("election-precincts", "ward and precinct"),
 }

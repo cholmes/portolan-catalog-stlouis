@@ -1422,6 +1422,64 @@ permit_styles("electrical-permits", "Electrical permits")
 permit_styles("mechanical-permits", "Mechanical permits")
 permit_styles("plumbing-permits", "Plumbing permits")
 permit_styles("occupancy-permits", "Occupancy permits")
+permit_styles("demolition-permits", "Demolition permits")
+
+# --------------------------------------------------------------------------
+# demolition-permits — live stlcitypermits.com snapshot, joined to parcels.
+# The permit_styles() call above reuses the year-stepped legend with
+# CurrentResultDate standing in for ISSUEDATE; this status-colored view adds
+# the thing the other permit families don't carry: where a demolition
+# currently sits in the pipeline.
+# --------------------------------------------------------------------------
+DEMO_STATUS = match("CurrentResult", {
+    "Draft": GRAY, "Pending Application": "#e2a76f",
+    "Pending Approval": ORANGE, "Issued": RED, "Canceled": "#9aa3a8"})
+emit("demolition-permits", "style-status", style(
+    "demolition-permits", "Current status",
+    "Parcels with a pending or recently resolved demolition application, "
+    "colored by status in the city's permit-tracking system — this feed is "
+    "a live snapshot, not a historical log.",
+    [fill("demolition-permits", DEMO_STATUS, 0.75, "#ffffff00")],
+    legend=DEMO_STATUS))
+
+# --------------------------------------------------------------------------
+# building-permits — the portal's own by-neighborhood dashboard totals,
+# scraped verbatim (no row-level data exists for this dataset) and joined
+# to the neighborhoods collection. Same shape as street-permits' choropleth.
+# --------------------------------------------------------------------------
+BUILDING_N = step("TotalNumber", "#eef3f6",
+                  [50, "#c6dbe8", 150, "#8fbdd6", 400, "#5591b5", 1000, DARK])
+BUILDING_VALUE = step("TotalValue", "#eef3f6",
+                      [5000000, "#c6dbe8", 20000000, "#8fbdd6",
+                       50000000, "#2d6a8e", 150000000, DARK], to_number=True)
+BUILDING_DAYS = step("AvgDaysToIssue", "#eef3f6",
+                     [14, "#fee8c8", 21, "#fdbb84", 37, "#e34a33", 60, "#990000"],
+                     to_number=True)
+emit("building-permits", "default", style(
+    "building-permits", "Building permits by neighborhood",
+    "Building permits aggregated to neighborhoods — the portal's only "
+    "distribution for this dataset is this pre-aggregated dashboard table, "
+    "scraped verbatim: total permit count per neighborhood, 2021-2026.",
+    [fill("building-permits", BUILDING_N, 0.75, "#FFFFFF"),
+     line("building-permits", "#FFFFFF", 0.8)], legend=BUILDING_N),
+    default=True)
+emit("building-permits", "style-value", style(
+    "building-permits", "Total permit value",
+    "Total dollar value of building permits per neighborhood, 2021-2026 — "
+    "the tornado corridor's share of the city's rebuilding spend reads "
+    "clearly here even in this aggregate view.",
+    [fill("building-permits", BUILDING_VALUE, 0.75, "#FFFFFF"),
+     line("building-permits", "#FFFFFF", 0.8)], legend=BUILDING_VALUE))
+emit("building-permits", "style-days-to-issue", style(
+    "building-permits", "Average days to issue",
+    "Average days from application to issuance per neighborhood — yellow "
+    "(fast) to dark red (slow), light to heavy review/inspection load.",
+    [fill("building-permits", BUILDING_DAYS, 0.75, "#FFFFFF"),
+     line("building-permits", "#FFFFFF", 0.8)], legend=BUILDING_DAYS))
+emit("building-permits", "style-solid", style(
+    "building-permits", "Covered neighborhoods",
+    "Every neighborhood with a building-permit total in the dashboard.",
+    [fill("building-permits", LIGHTBLUE, 0.4, BLUE)]))
 
 TAX_ASD = step("AsdTotal", "#eef3f6",
                [1600, "#c6dbe8", 7700, "#8fbdd6", 25600, "#5591b5",

@@ -1,7 +1,7 @@
 # City of St. Louis Open Data — Cloud-Native Mirror
 
 **[🗺️ Open the St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/)** — map
-preview, legends, schema, and direct downloads for all 70 collections ·
+preview, legends, schema, and direct downloads for all 72 collections ·
 [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror)
 
 A cloud-native mirror of the most-used datasets from the
@@ -12,7 +12,7 @@ following the [Portolan spec](https://github.com/portolan-sdi/portolan-spec).
 Not an official city service.
 
 - Catalog root: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/catalog.json`
-- 70 collections in 12 topic catalogs: 51 city datasets (geospatial +
+- 72 collections in 12 topic catalogs: 53 city datasets (geospatial +
   parcel-joinable tabular, including 1.48M geocoded 311 requests), 10
   `overture-*` collections, 6 `demographics/` collections, 2 `transit-*`
   collections, and `government/stlouis-gazetteer`

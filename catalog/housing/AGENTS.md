@@ -1,6 +1,6 @@
 # AGENTS.md — Housing
 
-Department sub-catalog with 7 collections. Access pattern for each:
+Department sub-catalog with 9 collections. Access pattern for each:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;  -- DuckDB
@@ -18,6 +18,10 @@ SELECT * FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housi
 SELECT * FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/plumbing-permits/plumbing-permits.parquet' LIMIT 5;
 -- Occupancy Permits
 SELECT * FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/occupancy-permits/occupancy-permits.parquet' LIMIT 5;
+-- Demolition Permits
+SELECT * FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/demolition-permits.parquet' LIMIT 5;
+-- Building Permits
+SELECT * FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.parquet' LIMIT 5;
 ```
 
 Each collection has its own AGENTS.md with fields, quirks, and joins. Root catalog: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/catalog.json`.
