@@ -29,7 +29,7 @@ Overture Maps Foundation data, not the city's — see the description. `id` is a
 
 ## Links
 
-- [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/environment/overture-water/collection.json) — map, styles, legends, downloads
+- [View on the data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/environment/overture-water/collection.json) — map, styles, legends, downloads
 - [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/) — rendered README and file listing
 - [Overture base theme guide](https://docs.overturemaps.org/guides/base/) — what the theme models, how Overture builds it, how to query it
 - [Overture schema reference: water](https://docs.overturemaps.org/schema/reference/base/water/) — every field of the `water` feature type

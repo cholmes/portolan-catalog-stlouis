@@ -35,7 +35,7 @@ PROBADDRESS matches parcel situs addresses (fuzzy); NEIGHBORHOOD = neighborhoods
 
 ## Links
 
-- [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/government/csb-311-requests/collection.json) — map, styles, legends, downloads
+- [View on the data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/government/csb-311-requests/collection.json) — map, styles, legends, downloads
 - [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/) — rendered README and file listing
 - [Source dataset](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5) on the City of St. Louis open data portal
 

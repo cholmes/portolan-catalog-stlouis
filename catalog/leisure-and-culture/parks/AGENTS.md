@@ -27,7 +27,7 @@ Spatial: ST_Within against neighborhoods or wards; city-trees LOCATION_TYPE = 'P
 
 ## Links
 
-- [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/leisure-and-culture/parks/collection.json) — map, styles, legends, downloads
+- [View on the data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/leisure-and-culture/parks/collection.json) — map, styles, legends, downloads
 - [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror/leisure-and-culture/parks/) — rendered README and file listing
 - [Source dataset](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=46) on the City of St. Louis open data portal
 

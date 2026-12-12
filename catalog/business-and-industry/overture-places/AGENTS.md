@@ -29,7 +29,7 @@ Overture Maps Foundation data, not the city's — see the description. `id` is a
 
 ## Links
 
-- [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/business-and-industry/overture-places/collection.json) — map, styles, legends, downloads
+- [View on the data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/business-and-industry/overture-places/collection.json) — map, styles, legends, downloads
 - [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/) — rendered README and file listing
 - [Overture places theme guide](https://docs.overturemaps.org/guides/places/) — what the theme models, how Overture builds it, how to query it
 - [Overture schema reference: place](https://docs.overturemaps.org/schema/reference/places/place/) — every field of the `place` feature type

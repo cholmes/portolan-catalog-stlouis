@@ -34,7 +34,7 @@ Spatial join to parcels or overture-buildings; fuzzy-match street+number against
 
 ## Links
 
-- [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/urban-development-and-planning/overture-addresses/collection.json) — map, styles, legends, downloads
+- [View on the data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/urban-development-and-planning/overture-addresses/collection.json) — map, styles, legends, downloads
 - [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/) — rendered README and file listing
 - [Overture addresses theme guide](https://docs.overturemaps.org/guides/addresses/) — what the theme models, how Overture builds it, how to query it
 - [Overture schema reference: address](https://docs.overturemaps.org/schema/reference/addresses/address/) — every field of the `address` feature type
