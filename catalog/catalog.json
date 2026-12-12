@@ -2,7 +2,7 @@
   "type": "Catalog",
   "id": "st-louis-open-data-mirror",
   "stac_version": "1.1.0",
-  "description": "Cloud-native mirror of 51 datasets from the\n[City of St. Louis open data portal](https://www.stlouis-mo.gov/data/),\nthe city's public ArcGIS servers, and its\n[ArcGIS Online organization](https://stlcity.maps.arcgis.com/): about 6.6\nmillion features as GeoParquet and PMTiles with STAC metadata, organized\ninto 12 topic catalogs. Alongside the city's own data, 10 collections\ntagged `overture` carry St. Louis extracts of the\n[Overture Maps Foundation](https://overturemaps.org/) global datasets \u2014\nbuildings, transportation, places, addresses, and more \u2014 and a\n`demographics` catalog carries six federal and third-party collections\n(American Community Survey 2020\u20132024 with margins of error, LODES jobs\nand commute flows, 1930s HOLC redlining grades, CDC PLACES health\nestimates), demonstrating how a city catalog can blend in other locally\nrelevant open data. Explore it in the\n[St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/),\n[browse the files on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror),\nor query any file directly with DuckDB \u2014 no download needed. Not an\nofficial city service.",
+  "description": "Cloud-native mirror of 53 datasets from the\n[City of St. Louis open data portal](https://www.stlouis-mo.gov/data/),\nthe city's public ArcGIS servers, and its\n[ArcGIS Online organization](https://stlcity.maps.arcgis.com/): about 6.6\nmillion features as GeoParquet and PMTiles with STAC metadata, organized\ninto 12 topic catalogs. Alongside the city's own data, 10 collections\ntagged `overture` carry St. Louis extracts of the\n[Overture Maps Foundation](https://overturemaps.org/) global datasets \u2014\nbuildings, transportation, places, addresses, and more \u2014 and a\n`demographics` catalog carries six federal and third-party collections\n(American Community Survey 2020\u20132024 with margins of error, LODES jobs\nand commute flows, 1930s HOLC redlining grades, CDC PLACES health\nestimates). Two more, `transit-stops` and `transit-routes`, are derived\nfrom the static GTFS feed that Bi-State Development Agency dba Metro\npublishes for Metro Transit \u2014 bus and MetroLink service across the\nbi-state region, so they reach well past the city line. Together they\ndemonstrate how a city catalog can blend in other locally relevant open\ndata. Explore it in the\n[St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/),\n[browse the files on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror),\nor query any file directly with DuckDB \u2014 no download needed. Not an\nofficial city service.",
   "links": [
     {
       "rel": "root",
@@ -127,10 +127,10 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "portolan:total_size_bytes": 939120724,
-  "portolan:asset_count": 437,
-  "portolan:collection_count": 72,
-  "updated": "2026-12-12T12:42:06+00:00",
+  "portolan:total_size_bytes": 943559005,
+  "portolan:asset_count": 459,
+  "portolan:collection_count": 76,
+  "updated": "2026-12-12T13:47:30+00:00",
   "providers": [
     {
       "name": "City of St. Louis",

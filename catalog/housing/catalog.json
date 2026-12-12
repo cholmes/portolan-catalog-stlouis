@@ -90,7 +90,19 @@
       "href": "./building-permits/collection.json",
       "type": "application/json",
       "title": "Building Permits"
+    },
+    {
+      "rel": "child",
+      "href": "./building-inspections/collection.json",
+      "type": "application/json",
+      "title": "Building Inspections - Existing Structures"
+    },
+    {
+      "rel": "child",
+      "href": "./housing-conservation-inspections/collection.json",
+      "type": "application/json",
+      "title": "Housing Conservation Inspections"
     }
   ],
-  "updated": "2026-12-12T12:41:33+00:00"
+  "updated": "2026-12-12T13:47:30+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T12:46:46+00:00",
+  "generated": "2026-12-12T13:48:33+00:00",
   "note": "Size and sha2-256 multihash of the source files each collection mirrors \u2014 the City of St. Louis' own downloads, plus Metro Transit's GTFS archive \u2014 as served at the time above. Written by tools/fetch_source_meta.py; consumed by tools/finalize_stac.py to emit `source`-role assets.",
   "collections": {
     "wards": [
@@ -764,6 +764,39 @@
         "type": "application/json",
         "size": 20969,
         "checksum": "1220eec4125fb341eab0cac7c444014e0558c013561851993dacea4c8a9612c2bd86"
+      }
+    ],
+    "building-inspections": [
+      {
+        "key": "source",
+        "primary": true,
+        "url": "https://www.stlcitypermits.com/API/HCES/GetExistingStructureInspections",
+        "title": "Building inspections \u2014 existing structures, rolling ~30-day window (JSON, live feed; the portal lists no historical bulk download for this dataset)",
+        "type": "application/json",
+        "size": 3835612,
+        "checksum": "12203514812e272e6705ff2d01551c0156ca3e1b936fcfcd2ce5a6f19bee2412a40d"
+      }
+    ],
+    "housing-conservation-inspections": [
+      {
+        "key": "source",
+        "primary": true,
+        "url": "https://www.stlcitypermits.com/API/HCES/GetHousingConservationInspections",
+        "title": "Housing conservation inspections, rolling ~30-day window (JSON, live feed; the portal lists no historical bulk download for this dataset)",
+        "type": "application/json",
+        "size": 1868966,
+        "checksum": "12207466b51369d831ee1a081bff728447ab000a23c953fa9996e5b3504de9583638"
+      }
+    ],
+    "vacant-buildings": [
+      {
+        "key": "source",
+        "primary": true,
+        "url": "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview",
+        "title": "Vacant buildings \u2014 per-parcel overview counts (JSON, live feed; GetAllVacantBuildings, the portal's other listed distribution, timed out on every attempt)",
+        "type": "application/json",
+        "size": 561195,
+        "checksum": "1220b25c971aa68768aa566e00e2ea9f9fdaa494b5cd4353475ed94c7dffff90b043"
       }
     ]
   }

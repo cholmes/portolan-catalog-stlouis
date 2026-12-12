@@ -6,6 +6,13 @@ Owning, Renting, Homelessness, Repairs, Financing Programs
 
 ## Collections
 
+<details>
+<summary>📁 11 collections (click to expand)</summary>
+
+### [Building Inspections - Existing Structures](building-inspections/README.md)
+
+Includes building inspections that have had complaints lodged against them.
+
 ### [Building Permits](building-permits/README.md)
 
 Data on commercial, industrial, and residential building permits in the City of St.
@@ -17,6 +24,10 @@ Demolition permits
 ### [Electrical Permits](electrical-permits/README.md)
 
 Data on commercial, industrial, and residential electrical permits in the City of St.
+
+### [Housing Conservation Inspections](housing-conservation-inspections/README.md)
+
+List of housing conservation inspections performed by Building Division inspectors
 
 ### [LRA Property](lra-property/README.md)
 

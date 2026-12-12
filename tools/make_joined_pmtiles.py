@@ -86,6 +86,22 @@ JOINS = {
                               on="t.HANDLE = p.HANDLE", select=PERMIT_SELECT),
     "demolition-permits": dict(mode="rows", right="parcels", dedupe_key="HANDLE",
                                on="t.ProjectHandle = p.HANDLE", select=DEMOLITION_SELECT),
+    "building-inspections": dict(
+        mode="rows", right="parcels", dedupe_key="HANDLE",
+        on="t.ProjectHandle = p.HANDLE",
+        select="t.ProjectHandle AS HANDLE, t.InspectionID, t.InspectionType, "
+               "t.ProjectAddress, t.ProjectNeighborhood, t.OwnerName, "
+               "t.CurrentResult, t.CurrentResultDate"),
+    "housing-conservation-inspections": dict(
+        mode="rows", right="parcels", dedupe_key="HANDLE",
+        on="t.ProjectHandle = p.HANDLE",
+        select="t.ProjectHandle AS HANDLE, t.InspectionID, t.InspectionType, "
+               "t.ProjectAddress, t.ProjectNeighborhood, t.OwnerName, "
+               "t.CurrentResult, t.CurrentResultDate"),
+    "vacant-buildings": dict(
+        mode="rows", right="parcels", dedupe_key="HANDLE",
+        on="t.ParcelHandle = p.HANDLE",
+        select="t.ParcelHandle AS HANDLE, t.mo, t.vmin, t.vmaj, t.csb, t.unpd"),
     "building-permits": dict(
         mode="rows", right="neighborhoods", dedupe_key="NHD_NAME",
         on=f"lower(regexp_replace({BUILDING_NEIGHBORHOOD_ALIAS}, '[^a-zA-Z0-9]', '', 'g')) = "

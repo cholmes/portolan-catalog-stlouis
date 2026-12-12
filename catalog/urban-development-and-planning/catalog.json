@@ -99,6 +99,12 @@
     },
     {
       "rel": "child",
+      "href": "./vacant-buildings/collection.json",
+      "type": "application/json",
+      "title": "Vacant Buildings"
+    },
+    {
+      "rel": "child",
       "href": "./city-boundary/collection.json",
       "type": "application/json",
       "title": "City Boundary"
@@ -122,5 +128,5 @@
       "title": "Overture Land Use"
     }
   ],
-  "updated": "2026-12-09T09:57:53+00:00"
+  "updated": "2026-12-12T13:47:30+00:00"
 }

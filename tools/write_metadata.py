@@ -124,6 +124,10 @@ EXAMPLE_COL = {
     "mechanical-permits": "APPTYPE", "plumbing-permits": "APPTYPE",
     "occupancy-permits": "APPTYPE", "street-permits": "TYPE",
     "demolition-permits": "CurrentResult", "building-permits": "Neighborhood",
+    "building-inspections": "CurrentResult",
+    "housing-conservation-inspections": "CurrentResult",
+    "vacant-buildings": None,
+    "msd-cso-areas": None,
     "election-results-nov-2024": "Contest_Title",
     "parcels-history": "era", "tornado-damage-2025": "efscale",
     "polling-places": "Early_Voting_Available",
@@ -221,7 +225,71 @@ PROCESSING_EXTRA = {
         "table was scraped verbatim (same technique as the `crime` "
         "collection's SLMPD index scrape) because there is no row-level "
         "permit data published anywhere for this dataset.",
+    "building-inspections": "Unlike demolition-permits/building-permits, "
+        "this dataset does have a working row-level API: "
+        "GetExistingStructureInspections, fetched directly as a single "
+        "JSON array. A sibling endpoint on the same dataset page documents "
+        "itself as good for only a 90-day search, and every query "
+        "parameter tried against this endpoint was ignored — it is a "
+        "rolling recent-activity window (observed: the last ~30 days), "
+        "not a historical archive of every complaint-based inspection.",
+    "housing-conservation-inspections": "Same API family and the same "
+        "live-snapshot caveat as building-inspections: "
+        "GetHousingConservationInspections ignores every query parameter "
+        "tried and returns a rolling ~30-day window, not a historical "
+        "archive. This is genuinely row-level inspection data (address, "
+        "parcel handle, violations, current result) — more than the "
+        "district-level `HouseConsDist` code already on the parcels "
+        "collection, which only says whether a parcel sits in a housing "
+        "conservation district at all, not whether or when it was "
+        "inspected.",
+    "vacant-buildings": "The portal lists two distributions for this "
+        "dataset; GetAllVacantBuildings timed out on every attempt (60s, "
+        "300s, 500s) and was unusable. GetVacantBuildingOverview instead "
+        "answers a JSON object keyed by parcel handle rather than an array "
+        "of rows — each key was promoted to a `ParcelHandle` column before "
+        "conversion. Unlike the inspection feeds above this is not a "
+        "rolling date window: it is the Building Division's current "
+        "per-parcel registry (9,162 parcels as of this sync), with no "
+        "historical versioning. Several of its columns (`mo`, `vmin`, "
+        "`vmaj`, `csb`, `unpd`) are undocumented abbreviations the source "
+        "API gives no description for; their meanings here are inferred "
+        "from observed value ranges and flagged as such in the column "
+        "notes, not asserted as fact.",
 }
+
+# msd-cso-areas is not a city-portal dataset (see sources.py); its
+# processing notes are built by a dedicated function rather than squeezed
+# into the generic PROCESSING_EXTRA/processing_notes() path below, the same
+# reasoning as the Overture/census/GTFS families getting their own
+# *_processing_notes functions.
+def msd_cso_processing_notes() -> str:
+    from sources import MSD_CSO_SOURCE
+    return (
+        "Mirrored from Missouri Department of Natural Resources' own "
+        f"statewide ArcGIS service ({MSD_CSO_SOURCE}), not from the City of "
+        "St. Louis open data portal — this layer has no portal dataset "
+        "page. The service carries one polygon per Missouri authority that "
+        "operates a combined sewer system (five as of this sync: "
+        "Metropolitan St. Louis Sewer District, Macon, Kansas City, "
+        "St. Joseph); this collection keeps only the MSD feature "
+        "(`CA_NAME = 'Metropolitan St. Louis Sewer District'`), filtered "
+        "after extraction the same way lra-property keeps only its "
+        "`LRA = 'YES'` subset.\n\n"
+        "Extracted with the Portolan CLI like any city ArcGIS service:\n\n"
+        "    portolan extract arcgis \\\n"
+        f"      {MSD_CSO_SOURCE} --raw\n\n"
+        "The service answers in NAD83 UTM Zone 15N (EPSG:26915); reprojected "
+        "to WGS84 the same way as every other ArcGIS extract here "
+        "(`to_4326` in tools/assemble.py). Nothing is clipped to the city "
+        "line: MSD's combined-sewer area is larger than St. Louis city "
+        "(it reaches into inner St. Louis County), the same reasoning the "
+        "transit-stops/transit-routes collections use for not clipping "
+        "Metro's bi-state network.\n\n"
+        "Converted to GeoParquet with gpio — zstd compression, Hilbert row "
+        "order, and a covering bbox column with row-group statistics — and "
+        "tiled to PMTiles with tippecanoe. The source publishes no field "
+        "descriptions beyond its own alias/domain metadata.")
 
 # Collections whose Parquet has no geometry of its own, and whose map layer is
 # therefore built by running the documented join against a geometry
@@ -237,6 +305,9 @@ JOIN_NOTE = {
     "building-permits": ("neighborhoods", "neighborhood name"),
     "street-permits": ("neighborhoods", "neighborhood name"),
     "election-results-nov-2024": ("election-precincts", "ward and precinct"),
+    "building-inspections": ("parcels", "parcel handle"),
+    "housing-conservation-inspections": ("parcels", "parcel handle"),
+    "vacant-buildings": ("parcels", "parcel handle"),
 }
 
 
@@ -467,6 +538,8 @@ def processing_notes(coll_id: str) -> str:
         return census_processing_notes(coll_id)
     if src["type"] == "gtfs":
         return gtfs_processing_notes(coll_id)
+    if src.get("external"):
+        return msd_cso_processing_notes()
     origin = src.get("service") or src.get("url")
     paras = [
         f"Mirrored from the City of St. Louis open data portal "
@@ -653,16 +726,26 @@ def collection_yaml(coll_id: str) -> str:
     dept = src["department"]
     kw = ["st-louis", "missouri", "open-data"] + coll_id.split("-")
     from sources import coll_rel
-    linked = (f"{linkify(desc)} Mirrored from [the city's open data portal]"
-              f"({src['portal_page']}); explore it in the "
-              f"[St. Louis data browser]({BROWSER}/#/{coll_rel(coll_id)}/collection.json).")
+    if src.get("external"):
+        # Not a city-portal dataset (msd-cso-areas) — don't claim it was
+        # mirrored from the city's portal or attribute it to a city dept.
+        linked = (f"{linkify(desc)} Explore it in the "
+                  f"[St. Louis data browser]({BROWSER}/#/{coll_rel(coll_id)}/collection.json).")
+        attribution = src["attribution"]
+        license_url = src["license_url"]
+    else:
+        linked = (f"{linkify(desc)} Mirrored from [the city's open data portal]"
+                  f"({src['portal_page']}); explore it in the "
+                  f"[St. Louis data browser]({BROWSER}/#/{coll_rel(coll_id)}/collection.json).")
+        attribution = "City of St. Louis — " + dept
+        license_url = src["portal_page"]
     lines = [
         f"title: {yq(src['title'])}",
         f"description: {yq(linked if desc else src['title'])}",
         CONTACT.rstrip(),
         'license: "other"',
-        f"license_url: {yq(src['portal_page'])}",
-        f"attribution: {yq('City of St. Louis — ' + dept)}",
+        f"license_url: {yq(license_url)}",
+        f"attribution: {yq(attribution)}",
         f"source_url: {yq(src.get('service') or src.get('url'))}",
         f"keywords: [{', '.join(dict.fromkeys(kw))}]",
         indent_block("processing_notes", processing_notes(coll_id)),

@@ -1,7 +1,7 @@
 # City of St. Louis Open Data — Cloud-Native Mirror
 
 **[🗺️ Open the St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/)** — map
-preview, legends, schema, and direct downloads for all 72 collections ·
+preview, legends, schema, and direct downloads for all 76 collections ·
 [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror)
 
 A cloud-native mirror of the most-used datasets from the
@@ -12,10 +12,15 @@ following the [Portolan spec](https://github.com/portolan-sdi/portolan-spec).
 Not an official city service.
 
 - Catalog root: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/catalog.json`
-- 72 collections in 12 topic catalogs: 53 city datasets (geospatial +
-  parcel-joinable tabular, including 1.48M geocoded 311 requests), 10
-  `overture-*` collections, 6 `demographics/` collections, 2 `transit-*`
-  collections, and `government/stlouis-gazetteer`
+- 76 collections in 12 topic catalogs: 57 city (and one regional-agency)
+  datasets (geospatial + parcel-joinable tabular, including 1.48M geocoded
+  311 requests), 10 `overture-*` collections, 6 `demographics/`
+  collections, 2 `transit-*` collections, and `government/stlouis-gazetteer`
+- `environment/msd-cso-areas` is likewise not city data: it is Missouri
+  Department of Natural Resources' own statewide ArcGIS service, filtered
+  to the one feature for the Metropolitan St. Louis Sewer District's
+  combined-sewer extent — which is larger than the city itself (226 km² vs.
+  172 km²), so nothing here is clipped to the city line either.
 - `transit-stops` and `transit-routes` are the only **bi-state**
   collections here: 5,215 stops and 122 route-directions derived from the
   static [GTFS](https://gtfs.org/documentation/schedule/reference/) feed
