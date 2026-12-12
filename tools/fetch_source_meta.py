@@ -139,9 +139,10 @@ def save(collections: dict) -> None:
     SIDECAR.parent.mkdir(exist_ok=True)
     SIDECAR.write_text(json.dumps({
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "note": "Size and sha2-256 multihash of the City of St. Louis source "
-                "files each collection mirrors, as served at the time above. "
-                "Written by tools/fetch_source_meta.py; consumed by "
+        "note": "Size and sha2-256 multihash of the source files each "
+                "collection mirrors — the City of St. Louis' own downloads, "
+                "plus Metro Transit's GTFS archive — as served at the time "
+                "above. Written by tools/fetch_source_meta.py; consumed by "
                 "tools/finalize_stac.py to emit `source`-role assets.",
         "collections": collections,
     }, indent=2) + "\n")

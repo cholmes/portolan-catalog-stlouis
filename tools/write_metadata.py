@@ -25,6 +25,10 @@ DESCRIPTIONS.update(json.loads(
 # CDC and Mapping Inequality's own documentation, same never-invent rule.
 DESCRIPTIONS.update(json.loads(
     (ROOT / "docs" / "census-descriptions.json").read_text()))
+# Metro Transit (GTFS) descriptions — wording drawn from Metro's own
+# developer-resources page and the GTFS specification, same never-invent rule.
+DESCRIPTIONS.update(json.loads(
+    (ROOT / "docs" / "transit-descriptions.json").read_text()))
 
 CONTACT = 'contact:\n  name: "Chris Holmes"\n  email: "cholmes@9eo.org"\n'
 
@@ -43,8 +47,12 @@ description: |
   `demographics` catalog carries six federal and third-party collections
   (American Community Survey 2020–2024 with margins of error, LODES jobs
   and commute flows, 1930s HOLC redlining grades, CDC PLACES health
-  estimates), demonstrating how a city catalog can blend in other locally
-  relevant open data. Explore it in the
+  estimates). Two more, `transit-stops` and `transit-routes`, are derived
+  from the static GTFS feed that Bi-State Development Agency dba Metro
+  publishes for Metro Transit — bus and MetroLink service across the
+  bi-state region, so they reach well past the city line. Together they
+  demonstrate how a city catalog can blend in other locally relevant open
+  data. Explore it in the
   [St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/),
   [browse the files on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror),
   or query any file directly with DuckDB — no download needed. Not an
@@ -127,6 +135,7 @@ EXAMPLE_COL = {
     "acs-block-groups": None, "acs-tracts": None, "lodes-jobs": None,
     "lodes-commutes": "work_in_city", "holc-redlining": "grade",
     "cdc-places": None,
+    "transit-stops": "modes", "transit-routes": "route_type_name",
 }
 
 
@@ -336,12 +345,108 @@ def census_processing_notes(coll_id: str) -> str:
         f"GeoParquet with gpio and tiled to PMTiles with tippecanoe.")
 
 
+def gtfs_feed_info() -> dict:
+    """The snapshot facts tools/fetch_gtfs.py recorded for the current feed.
+
+    Absent on a clone that has not run the fetch yet, in which case the notes
+    simply leave the feed identity out rather than guessing at it.
+    """
+    f = ROOT / "staging" / "gtfs-cache" / "feed-info.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def gtfs_processing_notes(coll_id: str) -> str:
+    from sources import GTFS_DEV_PAGE, GTFS_FEED_URL, GTFS_SPEC
+    src = SOURCES[coll_id]
+    feed = gtfs_feed_info()
+    paras = [
+        f"Derived from Metro Transit's static "
+        f"[General Transit Feed Specification]({GTFS_SPEC}) archive, "
+        f"downloaded from the agency's "
+        f"[developer-resources page]({GTFS_DEV_PAGE}) at {GTFS_FEED_URL} "
+        f"(that URL redirects to gtfs.metrostlouis.org, which serves the "
+        f"same bytes). GTFS is the one source format in this catalog that is "
+        f"not already geospatial — a zip of CSVs with latitude and longitude "
+        f"in two of its eight files — so the geometry here is built rather "
+        f"than converted."]
+    if feed:
+        paras.append(
+            f"The feed carries no `feed_info.txt`, so it publishes no "
+            f"`feed_version`. This snapshot is identified instead by the "
+            f"archive's ETag `{feed.get('etag', '')}` and sha2-256 "
+            f"`{feed.get('sha256', '')}` ({feed.get('bytes', 0):,} bytes), "
+            f"whose tables were last written {feed.get('built', '')}. Its "
+            f"`calendar.txt` service window runs "
+            f"{feed.get('service_start', '')} to "
+            f"{feed.get('service_end', '')}. `Last-Modified` on this host is "
+            f"not usable as a version: it reports the time of the request, so "
+            f"it changes on every fetch while the bytes do not.")
+    if src["dataset"] == "stops":
+        paras.append(
+            "Every row of `stops.txt` with usable coordinates becomes one "
+            "Point from its `stop_lon`/`stop_lat`. The service columns are "
+            "counted by joining `stop_times.txt` to `trips.txt` to "
+            "`routes.txt`: `n_routes`, `n_bus_routes`, `n_rail_routes` and "
+            "`routes_served` describe the distinct routes calling at the "
+            "stop, and `modes` summarises the bus/rail mix. No stop was "
+            "dropped and no attribute altered; the feed's own "
+            "`stop_id`, `stop_code`, `stop_name`, `stop_desc` and "
+            "`wheelchair_boarding` are carried through as published.")
+    else:
+        paras.append(
+            "One LineString per (`route_id`, `direction_id`) pair. A GTFS "
+            "feed has no route geometry: `shapes.txt` holds ordered points "
+            "per `shape_id`, and `trips.txt` is what ties a shape to a route "
+            "and direction. A direction commonly has several shapes "
+            "(short-turns, deviations, construction reroutes), so one is "
+            "picked as representative: the **longest** of the shapes the "
+            "direction's trips use, measured after transforming to UTM zone "
+            "15N (EPSG:26915), with ties broken by trip count and then by "
+            "`shape_id` so the choice is reproducible. The longest rather "
+            "than the most-used shape, so the published line covers the "
+            "whole route instead of a short-turn variant; `n_shapes` records "
+            "how many variants were set aside. Nothing is dissolved or "
+            "merged, and the route's `routes.txt` attributes are carried "
+            "through as published.")
+    if feed:
+        paras.append(
+            f"`weekday_trips` counts trips scheduled on one reference "
+            f"service date, {feed.get('reference_weekday', '')} — the first "
+            f"Wednesday at least seven days after the feed's earliest "
+            f"`calendar.txt` start date that no `calendar_dates.txt` "
+            f"exception touches. The seven-day offset is deliberate: this "
+            f"feed habitually carries the outgoing schedule's last week "
+            f"beside the incoming one, and a reference day inside the first "
+            f"week would count the schedule that is about to end. Service on "
+            f"that date is resolved the way the specification says — the "
+            f"`calendar.txt` weekly pattern and date range, then "
+            f"`calendar_dates.txt` exceptions applied (type 2 removes a "
+            f"service, type 1 adds one), which is what keeps Christmas and "
+            f"New Year's Day out of the count. `trips_total` counts trips on "
+            f"every service day in the feed instead, so a route record "
+            f"belonging to the other schedule period is still visible there.")
+    paras.append(
+        "Converted to GeoParquet with gpio — zstd compression, Hilbert row "
+        "order, and a covering bbox column with row-group statistics — and "
+        "tiled to PMTiles with tippecanoe. Coordinates are checked against "
+        "a St. Louis *metro* bounding box after derivation rather than the "
+        "city's: Metro is a bi-state agency and its network crosses into "
+        "Illinois, so nothing here is clipped to the city line.")
+    paras.append(
+        "The agency's own feed archive is published as a `source` asset on "
+        "this collection, linked directly to metrostlouis.org — this mirror "
+        "never becomes the only way to reach the original.")
+    return "\n\n".join(paras)
+
+
 def processing_notes(coll_id: str) -> str:
     src = SOURCES[coll_id]
     if src["type"] == "overture":
         return overture_processing_notes(coll_id)
     if src["type"] == "census":
         return census_processing_notes(coll_id)
+    if src["type"] == "gtfs":
+        return gtfs_processing_notes(coll_id)
     origin = src.get("service") or src.get("url")
     paras = [
         f"Mirrored from the City of St. Louis open data portal "
@@ -486,12 +591,44 @@ def census_yaml(coll_id: str) -> str:
     return "\n".join(l for l in lines if l) + "\n"
 
 
+GTFS_KEYWORDS = {
+    "transit-stops": ["transit", "gtfs", "metro-transit", "bi-state",
+                      "bus-stops", "metrolink", "public-transportation"],
+    "transit-routes": ["transit", "gtfs", "metro-transit", "bi-state",
+                       "bus-routes", "metrolink", "public-transportation"],
+}
+
+
+def gtfs_yaml(coll_id: str) -> str:
+    from sources import coll_rel
+    src = SOURCES[coll_id]
+    desc = DESCRIPTIONS[coll_id]["description"]
+    linked = (f"{desc} Explore it in the [St. Louis data browser]"
+              f"({BROWSER}/#/{coll_rel(coll_id)}/collection.json).")
+    kw = GTFS_KEYWORDS[coll_id] + ["st-louis", "open-data"]
+    lines = [
+        f"title: {yq(src['title'])}",
+        f"description: {yq(linked)}",
+        CONTACT.rstrip(),
+        f"license: {yq(src['license'])}",
+        f"license_url: {yq(src['license_url'])}",
+        f"attribution: {yq(src['attribution'])}",
+        f"source_url: {yq(src['url'])}",
+        f"keywords: [{', '.join(dict.fromkeys(kw))}]",
+        indent_block("processing_notes", processing_notes(coll_id)),
+        example_block(coll_id),
+    ]
+    return "\n".join(l for l in lines if l) + "\n"
+
+
 def collection_yaml(coll_id: str) -> str:
     src = SOURCES[coll_id]
     if src["type"] == "overture":
         return overture_yaml(coll_id)
     if src["type"] == "census":
         return census_yaml(coll_id)
+    if src["type"] == "gtfs":
+        return gtfs_yaml(coll_id)
     desc = DESCRIPTIONS.get(coll_id, {}).get("description", "")
     dept = src["department"]
     kw = ["st-louis", "missouri", "open-data"] + coll_id.split("-")
@@ -515,11 +652,19 @@ def collection_yaml(coll_id: str) -> str:
 
 
 def main() -> None:
+    # Collection ids on the command line restrict the run to them (and skip
+    # the catalog root), the way fetch.py and assemble.py already do — adding
+    # one collection should not have to rewrite sixty-nine metadata.yaml
+    # files whose parquet may not even be on this clone.
+    only = set(sys.argv[1:])
     d = CATALOG / ".portolan"
     d.mkdir(exist_ok=True)
-    (d / "metadata.yaml").write_text(ROOT_YAML)
-    print("✓ catalog root metadata.yaml")
+    if not only:
+        (d / "metadata.yaml").write_text(ROOT_YAML)
+        print("✓ catalog root metadata.yaml")
     for coll_id in SOURCES:
+        if only and coll_id not in only:
+            continue
         cd = CATALOG / coll_rel(coll_id) / ".portolan"
         if not (CATALOG / coll_rel(coll_id)).exists():
             print(f"✗ missing collection dir: {coll_id}")

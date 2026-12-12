@@ -1,7 +1,7 @@
 # City of St. Louis Open Data — Cloud-Native Mirror
 
 **[🗺️ Open the St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/)** — map
-preview, legends, schema, and direct downloads for all 68 collections ·
+preview, legends, schema, and direct downloads for all 70 collections ·
 [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror)
 
 A cloud-native mirror of the most-used datasets from the
@@ -12,10 +12,22 @@ following the [Portolan spec](https://github.com/portolan-sdi/portolan-spec).
 Not an official city service.
 
 - Catalog root: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/catalog.json`
-- 68 collections in 12 topic catalogs: 51 city datasets (geospatial +
+- 70 collections in 12 topic catalogs: 51 city datasets (geospatial +
   parcel-joinable tabular, including 1.48M geocoded 311 requests), 10
-  `overture-*` collections, 6 `demographics/` collections, and
-  `government/stlouis-gazetteer`
+  `overture-*` collections, 6 `demographics/` collections, 2 `transit-*`
+  collections, and `government/stlouis-gazetteer`
+- `transit-stops` and `transit-routes` are the only **bi-state**
+  collections here: 5,215 stops and 122 route-directions derived from the
+  static [GTFS](https://gtfs.org/documentation/schedule/reference/) feed
+  that Bi-State Development Agency dba Metro publishes for
+  [Metro Transit](https://www.metrostlouis.org/developer-resources/) —
+  MetroBus and MetroLink across St. Louis city, St. Louis County and the
+  Illinois Metro East, so they reach from Chesterfield Valley to
+  Shiloh-Scott and nothing in them is clipped to the city line. GTFS is a
+  zip of CSVs, so this is the one conversion here that *builds* geometry
+  rather than reprojecting it: points from `stops.txt`, one LineString per
+  route and direction from `shapes.txt` joined through `trips.txt`, plus
+  documented service counts (`tools/fetch_gtfs.py`)
 - `government/stlouis-gazetteer` is the odd one out: not a mirror of
   anything, but a **search index derived from the collections above**. A
   [STAC Gazetteer v1.0.0](https://cholmes.github.io/stac-gazetteer/gazetteer/v1.0.0/)
@@ -82,11 +94,14 @@ GROUP BY 1 ORDER BY 2 DESC LIMIT 10;
 
 ## Pipeline
 
-Run from the repo root, in order:
+Run from the repo root, in order. Steps 1, 2, 4, 5, 6 and the AGENTS.md pass
+take collection ids as arguments (`python3 tools/assemble.py transit-stops`)
+— adding or refreshing one collection does not have to rewrite the other
+sixty-nine, whose parquet may not be on this clone:
 
 | Step | Command | What it does |
 |---|---|---|
-| 1 | `python3 tools/fetch.py` | ArcGIS extracts (`portolan extract arcgis --raw`, incl. city renderer styles + field metadata), static downloads, Overture DuckDB bbox extracts (`tools/fetch_overture.py`), and census-family fetches (`tools/fetch_census.py` — no API key) into `staging/` |
+| 1 | `python3 tools/fetch.py` | ArcGIS extracts (`portolan extract arcgis --raw`, incl. city renderer styles + field metadata), static downloads, Overture DuckDB bbox extracts (`tools/fetch_overture.py`), census-family fetches (`tools/fetch_census.py` — no API key), and the Metro Transit GTFS derivation (`tools/fetch_gtfs.py`) into `staging/` |
 | 1b | `python3 tools/fetch_source_meta.py` | Size + sha2-256 of the city's own source files → `sources/source_checksums.json` (bytes streamed and discarded) |
 | 2 | `python3 tools/assemble.py` | Normalize everything to spec GeoParquet (zstd, covering bbox, Hilbert order) at `catalog/<id>/<id>.parquet` |
 | 3 | `portolan add . --pmtiles --datetime <sync>` (in `catalog/`) | STAC collections + PMTiles |
@@ -105,6 +120,13 @@ Run from the repo root, in order:
 Each collection links its portal dataset page (`rel: license` / `rel: via`);
 consult those pages and the departments for terms. This mirror declares
 `license: "other"` throughout.
+
+The non-city collections carry their producers' own terms instead: Overture
+per-theme (mostly ODbL-1.0), the census family public-domain except
+`holc-redlining` (CC BY-NC-SA 4.0), and the two `transit-*` collections
+under Metro's Terms of Use — a "non-exclusive, limited and revocable" right
+to use, reproduce and redistribute, with the data provided "as is". Each
+collection's `rel: license` link points at the page that states them.
 
 ## Related
 

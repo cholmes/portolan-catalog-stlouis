@@ -14,8 +14,12 @@ buildings, transportation, places, addresses, and more — and a
 `demographics` catalog carries six federal and third-party collections
 (American Community Survey 2020–2024 with margins of error, LODES jobs
 and commute flows, 1930s HOLC redlining grades, CDC PLACES health
-estimates), demonstrating how a city catalog can blend in other locally
-relevant open data. Explore it in the
+estimates). Two more, `transit-stops` and `transit-routes`, are derived
+from the static GTFS feed that Bi-State Development Agency dba Metro
+publishes for Metro Transit — bus and MetroLink service across the
+bi-state region, so they reach well past the city line. Together they
+demonstrate how a city catalog can blend in other locally relevant open
+data. Explore it in the
 [St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/),
 [browse the files on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror),
 or query any file directly with DuckDB — no download needed. Not an
@@ -26,10 +30,10 @@ official city service.
 ## Collections
 
 - [Urban Development and Planning](urban-development-and-planning/README.md) — 14 collections
-- [Government](government/README.md) — 9 collections
+- [Government](government/README.md) — 10 collections
 - [Housing](housing/README.md) — 7 collections
 - [Business and Industry](business-and-industry/README.md) — 8 collections
-- [Transportation, Infrastructure, and Utilities](transportation-infrastructure-and-utilities/README.md) — 7 collections
+- [Transportation, Infrastructure, and Utilities](transportation-infrastructure-and-utilities/README.md) — 9 collections
 - [Law, Safety, and Justice](law-safety-and-justice/README.md) — 4 collections
 - [Environment](environment/README.md) — 7 collections
 - [Leisure and Culture](leisure-and-culture/README.md) — 1 collection

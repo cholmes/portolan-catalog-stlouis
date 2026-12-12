@@ -24,6 +24,8 @@ BROWSER = "https://research.taylorgeospatial.org/stlouis-data-browser"
 DESCRIPTIONS = json.loads((ROOT / "docs" / "portal-descriptions.json").read_text())
 DESCRIPTIONS.update(json.loads(
     (ROOT / "docs" / "overture-descriptions.json").read_text()))
+DESCRIPTIONS.update(json.loads(
+    (ROOT / "docs" / "transit-descriptions.json").read_text()))
 
 # fields: worth-knowing columns; quirks: caveats found in profiling;
 # joins: cross-collection recipes; example: an extra worked query.
@@ -557,6 +559,164 @@ NOTES.update({
     },
 })
 
+# Metro Transit (GTFS). Shared quirks first: these two are the catalog's
+# only bi-state collections, and everything in them is a published
+# schedule rather than an observation.
+_GTFS_COMMON = (
+    "Bi-State Development Agency dba Metro's data, not the city's — see "
+    "the description. It is derived from Metro's static GTFS feed, so every "
+    "count here describes the **published schedule**, not service actually "
+    "operated. The feed carries no `feed_info.txt` and therefore no "
+    "`feed_version`; the snapshot is identified by the archive's ETag and "
+    "sha2-256 and by the `calendar.txt` window, which is this collection's "
+    "temporal extent. Nothing is clipped to the city line: Metro is a "
+    "bi-state agency and the network runs from Chesterfield Valley, "
+    "Missouri to Shiloh-Scott, Illinois, so joins against city layers need "
+    "a spatial filter, not an assumption. `weekday_trips` counts one "
+    "reference service date (stated in README.md's processing notes) with "
+    "`calendar_dates.txt` holiday exceptions applied; `trips_total` counts "
+    "every service day in the feed.")
+
+NOTES.update({
+    "transit-stops": {
+        "fields": {
+            "stop_id": "GTFS stop id — the key stop_times.txt references; "
+                       "`stop_code` (what riders see) is identical here",
+            "stop_name": "`STREET @ CROSS STREET` plus NB/SB/EB/WB, or a "
+                         "transit centre / MetroLink station name",
+            "wheelchair_boarding": "1 = boardable by a rider in a "
+                                   "wheelchair, 2 = not possible, NULL = "
+                                   "unknown (one stop)",
+            "n_routes": "distinct routes calling here; 4,672 of 5,215 "
+                        "stops have exactly one",
+            "routes_served": "their route_short_names, numeric first",
+            "modes": "bus or rail — never both, see quirks",
+            "weekday_trips": "trips on the reference weekday (max 361, "
+                             "North Hanley Transit Center)",
+            "trips_total": "trips on every service day in the feed",
+        },
+        "quirks": _GTFS_COMMON + " `modes` is only ever `bus` or `rail`: "
+                  "Metro gives MetroLink platforms their own stop ids and "
+                  "publishes no `parent_station`, so a station and the bus "
+                  "stops outside it are separate rows — counting rail and "
+                  "bus stops as distinct places is correct here, but "
+                  "treating them as distinct *locations* is not.",
+        "joins": "Spatial, always — there is no shared key with the city's "
+                 "layers. Transform to EPSG:26915 before any distance "
+                 "work: ST_Transform(geometry, 'EPSG:4326', 'EPSG:26915', "
+                 "always_xy := true), then ST_DWithin in metres. "
+                 "`transit-routes` joins by route_short_name, but that name "
+                 "is not unique (Metro numbers its Missouri and Illinois "
+                 "route sets from 1 independently).",
+        "example": (
+            "-- Transit access to the land bank: how many LRA vacant lots\n"
+            "-- sit within 400 m of a Metro stop, and of a frequent one.\n"
+            "-- Aggregate per lot, not per lot/stop pair: most lots have\n"
+            "-- several stops in range, so a bare join counts pairs.\n"
+            "-- Verified 2026-12-12: 7,993 vacant lots, 7,626 within 400 m,\n"
+            "-- 2,846 within 400 m of a stop with 50+ weekday trips.\n"
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "WITH s AS (\n"
+            "  SELECT ST_Transform(geometry, 'EPSG:4326', 'EPSG:26915',\n"
+            "                      always_xy := true) AS g, weekday_trips\n"
+            f"  FROM '{BASE}/transportation-infrastructure-and-utilities/"
+            "transit-stops/transit-stops.parquet'),\n"
+            "lra AS (\n"
+            "  SELECT row_number() OVER () AS lot_id,\n"
+            "         ST_Transform(ST_Centroid(geometry), 'EPSG:4326',\n"
+            "                      'EPSG:26915', always_xy := true) AS g\n"
+            f"  FROM '{BASE}/housing/lra-property/lra-property.parquet'\n"
+            "  WHERE Usage ILIKE 'vacant lot'),\n"
+            "near AS (\n"
+            "  SELECT l.lot_id, max(s.weekday_trips) AS best_weekday_trips\n"
+            "  FROM lra l JOIN s ON ST_DWithin(l.g, s.g, 400)\n"
+            "  GROUP BY 1)\n"
+            "SELECT (SELECT count(*) FROM lra)          AS vacant_lots,\n"
+            "       count(*)                            AS within_400m,\n"
+            "       count(*) FILTER (best_weekday_trips >= 50)\n"
+            "                                           AS near_frequent\n"
+            "FROM near;"),
+        "claim_checks": [
+            # Returns rows only if the stop counts quoted above have drifted
+            # from the published file — i.e. after a feed change.
+            f"SELECT count(*) AS stops,\n"
+            f"       count(*) FILTER (n_routes = 1) AS single_route\n"
+            f"FROM '{BASE}/transportation-infrastructure-and-utilities/"
+            "transit-stops/transit-stops.parquet'\n"
+            "HAVING count(*) <> 5215\n"
+            "    OR count(*) FILTER (n_routes = 1) <> 4672;",
+        ],
+    },
+    "transit-routes": {
+        "fields": {
+            "route_id": "GTFS route id — the unique key; "
+                        "`route_short_name` is not unique",
+            "route_type": "GTFS mode code: 3 = Bus, 2 = Rail (MetroLink)",
+            "mode": "derived coarse split, bus or rail",
+            "direction_id": "0 or 1; the spec gives them no fixed meaning, "
+                            "read `direction_headsign`",
+            "shape_id": "the alignment published here — the longest of the "
+                        "direction's shapes",
+            "n_shapes": "shape variants set aside; > 1 means short-turns "
+                        "or deviations are not shown",
+            "length_km": "length of the published line, measured in "
+                         "EPSG:26915",
+            "route_color": "Metro publishes FFFFFF for all 59 bus routes; "
+                           "only MetroLink has real colors",
+            "weekday_trips": "trips on the reference weekday; 0 for the "
+                             "four route records of the other schedule "
+                             "period",
+        },
+        "quirks": _GTFS_COMMON + " One row per (route_id, direction_id) — "
+                  "122 rows over 63 route records. Metro publishes the "
+                  "MetroLink Blue and Red lines as two route records each, "
+                  "one per schedule period in the feed, so each line "
+                  "appears up to four times and four route-directions have "
+                  "`weekday_trips = 0`. Filter `weekday_trips > 0` for the "
+                  "network in service on the reference date. A GTFS shape "
+                  "approximates the path a vehicle follows; it is not a "
+                  "survey of the right-of-way, so it will not line up "
+                  "exactly with the city's `streets` centerlines.",
+        "joins": "`transit-stops` by route_short_name (not unique — prefer "
+                 "a spatial join, or rebuild the exact membership from the "
+                 "feed's trips.txt/stop_times.txt). Spatially: against "
+                 "`streets` for the corridors a route follows, and against "
+                 "`acs-block-groups.pct_commute_transit` to compare "
+                 "supplied service with reported transit commuting.",
+        "example": (
+            "-- Where the scheduled network is densest: route-kilometres\n"
+            "-- inside each city neighborhood, counting only the route\n"
+            "-- records in service on the reference weekday.\n"
+            "-- Verified 2026-12-12: Central West End 48.4 km, Downtown\n"
+            "-- West 47.1, Baden 28.3, Midtown 22.7.\n"
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "SELECT n.NHD_NAME,\n"
+            "       round(sum(ST_Length(ST_Transform(\n"
+            "         ST_Intersection(r.geometry, n.geometry),\n"
+            "         'EPSG:4326', 'EPSG:26915', always_xy := true)) / 1000),\n"
+            "         1) AS route_km\n"
+            f"FROM '{BASE}/transportation-infrastructure-and-utilities/"
+            "transit-routes/transit-routes.parquet' r\n"
+            f"JOIN '{BASE}/urban-development-and-planning/neighborhoods/"
+            "neighborhoods.parquet' n\n"
+            "  ON ST_Intersects(r.geometry, n.geometry)\n"
+            "WHERE r.weekday_trips > 0\n"
+            "GROUP BY 1 ORDER BY 2 DESC LIMIT 10;"),
+        "claim_checks": [
+            # Returns rows only if the route-record counts quoted above have
+            # drifted from the published file — i.e. after a feed change.
+            f"SELECT count(*) AS route_directions,\n"
+            f"       count(DISTINCT route_id) AS route_records,\n"
+            f"       count(*) FILTER (weekday_trips = 0) AS off_period\n"
+            f"FROM '{BASE}/transportation-infrastructure-and-utilities/"
+            "transit-routes/transit-routes.parquet'\n"
+            "HAVING count(*) <> 122\n"
+            "    OR count(DISTINCT route_id) <> 63\n"
+            "    OR count(*) FILTER (weekday_trips = 0) <> 4;",
+        ],
+    },
+})
+
 
 # Documented joins for the tabular collections whose PMTiles are
 # join-materialized (kept in sync with tools/make_joined_pmtiles.py JOINS).
@@ -682,6 +842,38 @@ def collection_agents(coll_id: str) -> str:
                 "[Overture attribution](https://docs.overturemaps.org/attribution/)). "
                 f"Synced {coll.get('updated', '')}.", ""]
         return "\n".join(out)
+    if src["type"] == "gtfs":
+        from sources import GTFS_DEV_PAGE, GTFS_FEED_URL, GTFS_SPEC
+        from write_metadata import gtfs_feed_info
+        feed = gtfs_feed_info()
+        snapshot = ""
+        if feed:
+            snapshot = (
+                f" Feed snapshot: ETag `{feed.get('etag', '')}`, sha2-256 "
+                f"`{feed.get('sha256', '')}`, tables last written "
+                f"{feed.get('built', '')}, `calendar.txt` service window "
+                f"{feed.get('service_start', '')} to "
+                f"{feed.get('service_end', '')}, reference weekday "
+                f"{feed.get('reference_weekday', '')}.")
+        out += ["## Links", "",
+                f"- [View on the data browser]({BROWSER}/#/{rel}/collection.json) "
+                "— map, styles, legends, downloads",
+                f"- [Browse on Source Cooperative]({BROWSE}/{rel}/) — rendered "
+                "README and file listing",
+                f"- [Metro Transit developer resources]({GTFS_DEV_PAGE}) — "
+                "where the feed is published, and its Terms of Use",
+                f"- [GTFS Schedule reference]({GTFS_SPEC}) — the "
+                "specification every source field here comes from",
+                "", "## Provenance", "",
+                f"Derived by this mirror from the static GTFS feed published "
+                f"by {src['attribution']} — **not** City of St. Louis data. "
+                f"Source: {GTFS_FEED_URL}. License: {src['license']} — Metro "
+                f"grants \"non-exclusive, limited and revocable rights to "
+                f"use, reproduce, and redistribute\" the data under the "
+                f"Terms of Use at {src['license_url']}, and provides it \"on "
+                f"an 'as is' and 'as available' basis\".{snapshot} "
+                f"Synced {coll.get('updated', '')}.", ""]
+        return "\n".join(out)
     if src["type"] == "census":
         from write_metadata import census_source_url
         out += ["## Links", "",
@@ -712,12 +904,6 @@ def collection_agents(coll_id: str) -> str:
     return "\n".join(out)
 
 
-# Counted rather than stated: the catalog has grown from the original 20.
-N_COLLECTIONS = len(list(CATALOG.glob("*/*/collection.json")))
-N_TILED = len(list(CATALOG.glob("*/*/*.pmtiles")))
-FORMATS = ("GeoParquet and PMTiles" if N_TILED == N_COLLECTIONS
-           else f"GeoParquet, {N_TILED} of them also as PMTiles")
-
 # Counts the root AGENTS quotes, computed from the built catalog at
 # generation time so they cannot drift from the data.
 def _row_count(coll_id: str) -> int:
@@ -732,15 +918,29 @@ def _count(sql: str) -> int:
     return int(out.stdout.strip())
 
 
-_PARCELS_N = _row_count("parcels")
-_311_NULL_GEOM = _count(
-    f"SELECT count(*) FROM '{CATALOG}/government/csb-311-requests/"
-    "csb-311-requests.parquet' WHERE geometry IS NULL")
+def root_agents() -> str:
+    """The catalog-root AGENTS.md.
 
-ROOT_AGENTS = f"""# AGENTS.md — City of St. Louis Open Data (Cloud-Native Mirror)
+    Built here rather than at import time: every number in it is counted
+    from the built catalog, including one DuckDB query against a parquet
+    file, and `catalog/**/*.parquet` is a gitignored artifact. Computing
+    them at import made the whole module unimportable on a clone that had
+    not run the pipeline — which is every CI run and every scoped rebuild
+    of a single collection.
+    """
+    # Counted rather than stated: the catalog has grown from the original 20.
+    n_collections = len(list(CATALOG.glob("*/*/collection.json")))
+    n_tiled = len(list(CATALOG.glob("*/*/*.pmtiles")))
+    formats = ("GeoParquet and PMTiles" if n_tiled == n_collections
+               else f"GeoParquet, {n_tiled} of them also as PMTiles")
+    parcels_n = _row_count("parcels")
+    null_geom_311 = _count(
+        f"SELECT count(*) FROM '{CATALOG}/government/csb-311-requests/"
+        "csb-311-requests.parquet' WHERE geometry IS NULL")
+    return f"""# AGENTS.md — City of St. Louis Open Data (Cloud-Native Mirror)
 
-{N_COLLECTIONS} collections mirrored from the [City of St. Louis open data
-portal](https://www.stlouis-mo.gov/data/) as {FORMATS}. Everything is
+{n_collections} collections mirrored from the [City of St. Louis open data
+portal](https://www.stlouis-mo.gov/data/) as {formats}. Everything is
 range-readable over HTTPS — no download needed.
 
 ## Access pattern
@@ -755,7 +955,7 @@ AGENTS.md with fields, quirks, and joins.
 
 ## The join graph
 
-`parcels` is the hub ({_PARCELS_N:,} rows):
+`parcels` is the hub ({parcels_n:,} rows):
 
 - `property-sales.AsrParcelId` = `parcels.ParcelId`
 - `lra-property.Handle` / `tax-abated-parcels.HANDLE` = `parcels.HANDLE`
@@ -765,7 +965,7 @@ AGENTS.md with fields, quirks, and joins.
 ## Read this first
 
 - All geometry is WGS84 lon/lat (EPSG:4326).
-- `csb-311-requests` has {_311_NULL_GEOM:,} rows with NULL geometry — table counts ≠ map counts.
+- `csb-311-requests` has {null_geom_311:,} rows with NULL geometry — table counts ≠ map counts.
 - Access-style booleans appear as 0/-1 (e.g. `parcels.VacantLot`: -1 = vacant).
 - No explicit data license is published by the city; each collection's
   `rel: license` link points at its portal page.
@@ -781,6 +981,13 @@ AGENTS.md with fields, quirks, and joins.
   non-commercial license here), and CDC PLACES modeled health estimates.
   GEOIDs join them to each other; spatial joins tie them to everything
   else. The demographics group AGENTS.md has worked cross-dataset queries.
+- `transit-stops` and `transit-routes` are NOT city data either, and they
+  are the only collections here that are **bi-state**: both are derived
+  from the static GTFS feed of Bi-State Development Agency dba Metro, whose
+  network runs from Chesterfield Valley, Missouri to Shiloh-Scott,
+  Illinois. Nothing in them is clipped to the city line, so a join against
+  a city layer needs a spatial filter rather than an assumption. Every
+  count in them describes the published schedule, not service operated.
 - The catalog is a mirror, not an official city service. `updated` on each
   object is the sync time.
 
@@ -1078,13 +1285,22 @@ def group_agents(group: str) -> str:
 
 def main() -> None:
     from sources import GROUPS
-    (CATALOG / "AGENTS.md").write_text(ROOT_AGENTS)
-    print("✓ catalog AGENTS.md")
+    # Collection ids on the command line restrict the collection pass to
+    # them and skip the catalog root, whose numbers are counted from parquet
+    # that a scoped rebuild (or CI) does not have. Group AGENTS.md files are
+    # always rewritten: they are templated from sources.py, so a newly added
+    # collection has nowhere else to appear.
+    only = set(sys.argv[1:])
+    if not only:
+        (CATALOG / "AGENTS.md").write_text(root_agents())
+        print("✓ catalog AGENTS.md")
     for group in GROUPS:
         if (CATALOG / group / "catalog.json").exists():
             (CATALOG / group / "AGENTS.md").write_text(group_agents(group))
-    print("✓ group AGENTS.md x13")
+    print(f"✓ group AGENTS.md x{len(GROUPS)}")
     for coll_id in SOURCES:
+        if only and coll_id not in only:
+            continue
         d = CATALOG / coll_rel(coll_id)
         if not (d / "collection.json").exists():
             continue

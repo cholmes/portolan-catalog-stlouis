@@ -640,6 +640,71 @@ SOURCES.update(CENSUS_SOURCES)
 
 
 # ---------------------------------------------------------------------------
+# Metro Transit (GTFS) — not city data either.
+#
+# Two collections in the transportation group, both derived from one file:
+# the static General Transit Feed Specification archive that Bi-State
+# Development Agency dba Metro publishes on its developer-resources page.
+# Bi-State is a bi-state compact agency, not a city department, and its
+# service area covers St. Louis city, St. Louis County and the Illinois
+# Metro East — so these collections are deliberately WIDER than every city
+# layer here, and nothing about them is clipped to the city line.
+#
+# GTFS is the one source in this catalog that arrives as neither a
+# geospatial format nor a live service: it is a zip of CSVs. `tools/
+# fetch_gtfs.py` downloads it and derives points from stops.txt and
+# LineStrings from shapes.txt, joining trips/stop_times/routes/calendar for
+# the service counts; `dataset` selects which of the two it builds.
+#
+# The feed carries no feed_info.txt, so there is no feed_version to pin. The
+# archive's ETag and sha2-256 identify the snapshot instead (both stable
+# across requests, unlike Last-Modified, which this host sets to the time of
+# the request). A new feed means re-running
+# fetch_gtfs → assemble → make_pmtiles → finalize in lockstep, plus
+# tools/fetch_source_meta.py --refresh transit-stops transit-routes so the
+# source asset's digest matches the bytes the agency is serving now.
+#
+# License: Metro grants a "non-exclusive, limited and revocable" right to
+# use, reproduce and redistribute the data under the Terms of Use quoted on
+# the developer page — not a standard open licence, so SPDX "other", with
+# that page as the license link.
+# ---------------------------------------------------------------------------
+
+# The URL the developer page publishes. It 301s to
+# https://gtfs.metrostlouis.org/google_transit.zip, which serves the same
+# bytes; the documented entry point is the one recorded here.
+GTFS_FEED_URL = "https://www.metrostlouis.org/Transit/google_transit.zip"
+GTFS_DEV_PAGE = "https://www.metrostlouis.org/developer-resources/"
+GTFS_SPEC = "https://gtfs.org/documentation/schedule/reference/"
+GTFS_AGENCY = "Bi-State Development Agency dba Metro (Metro Transit)"
+
+GTFS_SOURCES = {
+    "transit-stops": {
+        "title": "Metro Transit Stops",
+        "type": "gtfs",
+        "dataset": "stops",
+        "url": GTFS_FEED_URL,
+        "docs": GTFS_DEV_PAGE,
+        "attribution": GTFS_AGENCY,
+        "license": "other",
+        "license_url": GTFS_DEV_PAGE,
+    },
+    "transit-routes": {
+        "title": "Metro Transit Routes",
+        "type": "gtfs",
+        "dataset": "routes",
+        "url": GTFS_FEED_URL,
+        "docs": GTFS_DEV_PAGE,
+        "attribution": GTFS_AGENCY,
+        "license": "other",
+        "license_url": GTFS_DEV_PAGE,
+    },
+}
+
+SOURCES.update(GTFS_SOURCES)
+
+
+# ---------------------------------------------------------------------------
 # The city's own files, published as `source`-role assets on each collection.
 #
 # formats.md: "A mirror SHOULD also include the original data as an asset when
@@ -832,6 +897,25 @@ SOURCE_FILES = {
          "url": f"{SF_STATIC}/HEALTH/ANIMAL-CONTROL/ANIMAL_BITES.csv",
          "title": "Animal bites (CSV)"},
     ],
+    # Not a city file, but the same rule applies: the agency's own GTFS
+    # archive is directly downloadable, so it is published as a `source`
+    # asset pointing at metrostlouis.org and this mirror never becomes the
+    # only route to it. Both transit collections are derived from this one
+    # file, so both list it.
+    "transit-stops": [
+        {"key": "source", "primary": True, "url": GTFS_FEED_URL,
+         "title": "Metro Transit static GTFS feed (zip of CSVs)",
+         "description": "The whole feed, not just this collection's slice — "
+                        "stops.txt is one of its eight files, and the stop "
+                        "geometry here is derived from it."},
+    ],
+    "transit-routes": [
+        {"key": "source", "primary": True, "url": GTFS_FEED_URL,
+         "title": "Metro Transit static GTFS feed (zip of CSVs)",
+         "description": "The whole feed, not just this collection's slice — "
+                        "the route lines here are derived from shapes.txt "
+                        "joined through trips.txt."},
+    ],
     # Crime is the one collection whose source file list is not fixed: SLMPD
     # posts a new monthly CSV on crime_stats.shtml and the mirror picks up
     # whatever is there at sync time. tools/fetch_source_meta.py scrapes the
@@ -896,8 +980,8 @@ GROUPS = {
         "community-improvement-districts", "overture-places"],
     "transportation-infrastructure-and-utilities": [
         "streets", "street-permits", "parking-meters", "street-sweeping",
-        "bike-infrastructure", "overture-transportation",
-        "overture-infrastructure"],
+        "bike-infrastructure", "transit-stops", "transit-routes",
+        "overture-transportation", "overture-infrastructure"],
     "law-safety-and-justice": [
         "police-districts", "crime", "siren-locations",
         "tornado-damage-2025"],

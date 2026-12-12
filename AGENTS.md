@@ -92,7 +92,51 @@ lives in `catalog/` and is synced 1:1 to
    (wording from the agencies' own docs — same never-invent rule); column
    glosses carry their ACS table id in `docs/column-notes.json`.
 
-8. **The gazetteer is derived, and owns its own metadata.**
+8. **Metro Transit's two collections are GTFS-derived, and bi-state.**
+   `transit-stops` and `transit-routes` (`GTFS_SOURCES` in
+   `tools/sources.py`, derived by `tools/fetch_gtfs.py`) come from the
+   static GTFS feed that **Bi-State Development Agency dba Metro** publishes
+   on its developer-resources page — not city data, and not a city
+   department. Two things make them unlike everything else here:
+   - **GTFS is not a geospatial format.** It is a zip of CSVs, so the
+     geometry is *built*: Points from `stops.txt`, LineStrings from
+     `shapes.txt` joined to routes and directions through `trips.txt`. One
+     row per (`route_id`, `direction_id`), carrying the **longest** shape
+     that direction's trips use (ties: trip count, then `shape_id`) — the
+     longest, not the most-used, so a short-turn variant does not truncate
+     the published line, with `n_shapes` recording how many were set aside.
+     Everything derived is documented column-by-column in
+     `docs/column-notes.json`; nothing is dissolved, dropped or invented.
+   - **Nothing is clipped to the city line.** Metro's network runs from
+     Chesterfield Valley, Missouri to Shiloh-Scott, Illinois, so these are
+     the only collections here that cross a state line. `fetch_gtfs`
+     range-checks the derived coordinates against `METRO_BBOX`
+     (-90.8, 38.3, -89.7, 39.0) rather than the city bbox — the
+     `assert_lonlat` idea tightened from "somewhere on Earth" to "somewhere
+     in the metro", which is what catches a swapped lat/lon pair that a
+     global check waves through. Do not add a city clip.
+
+   The feed has **no `feed_info.txt`**, so there is no `feed_version` to
+   pin. The snapshot is identified by the archive's ETag and sha2-256 (both
+   stable across requests) and by the `calendar.txt` window, which is the
+   collections' temporal extent. **`Last-Modified` on metrostlouis.org is a
+   lie** — it reports the time of the request, so it changes on every fetch
+   while the bytes do not; never use it to decide whether the feed moved.
+   `weekday_trips` counts one deterministic reference service date (the
+   first Wednesday ≥ 7 days after the feed's earliest `calendar.txt` start
+   that no `calendar_dates.txt` exception touches) with the spec's exception
+   rules applied; the 7-day offset exists because the feed carries the
+   outgoing schedule's last week beside the incoming one. `trips_total`
+   counts every service day instead. A new feed means re-running
+   fetch_gtfs → assemble → make_pmtiles → make_styles → finalize in
+   lockstep, plus `tools/fetch_source_meta.py --refresh transit-stops
+   transit-routes`. Licence is SPDX `other`: Metro grants a
+   "non-exclusive, limited and revocable" right to redistribute under the
+   Terms of Use on the developer page, which is the `rel: license` target.
+   Descriptions live in `docs/transit-descriptions.json` (wording from
+   Metro's own page and the GTFS reference — same never-invent rule).
+
+9. **The gazetteer is derived, and owns its own metadata.**
    `government/stlouis-gazetteer` is not a mirror: it is the names index
    314maps' search box binary-searches, built by `tools/build_gazetteer.py`
    from the collections this catalog already publishes (read over HTTPS from
@@ -213,3 +257,18 @@ lives in `catalog/` and is synced 1:1 to
 gpio-pmtiles), GDAL ≥ 3.9 with Parquet driver (conda-forge; Ubuntu's
 gdal-bin lacks it), tippecanoe, duckdb, mdbtools, Node 20/22/24 (not 23)
 for chiitiler thumbnails.
+
+`tools/make_thumbnails.sh` needs more than the right Node: chiitiler's
+renderer is a native addon (`@ml2drender/node-linux-x64-gnu`) built against
+**glibc ≥ 2.29**, so it cannot load on a RHEL 8 / glibc 2.28 host — the
+NCSA `rails` login node is one, and it fails with
+`/lib64/libm.so.6: version GLIBC_2.29 not found` (`ERR_DLOPEN_FAILED`) the
+moment the server starts. Nothing in the style or the PMTiles is at fault.
+Render thumbnails on a newer host (or in a container) and commit the PNGs;
+rashid's PTL-VIZ-001 is the gate that notices when a geospatial collection
+has none.
+
+Also note: `portolan add --pmtiles` (CLI 0.10) writes its own
+`<id>.thumb.jpg` beside the tiles and an asset for it. That jpg is a build
+by-product — gitignored, and `finalize_stac.py` drops the asset entry so the
+published record does not advertise a file this catalog does not keep.

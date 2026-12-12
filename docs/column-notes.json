@@ -696,5 +696,40 @@
   "vision": "Vision disability among adults — model-based crude prevalence, percent of adults (CDC PLACES, BRFSS 2023).",
   "vision_lo": "Lower 95% confidence limit for vision.",
   "vision_hi": "Upper 95% confidence limit for vision."
+ },
+ "transit-stops": {
+  "stop_id": "GTFS `stop_id`: the feed's own identifier for the stop, and the key `stop_times.txt` references.",
+  "stop_code": "GTFS `stop_code`: the short code displayed to riders on the stop flag and accepted by Metro's trip planner. Metro sets it equal to `stop_id` for all 5,215 stops.",
+  "stop_name": "GTFS `stop_name`, as the agency writes it — usually `STREET @ CROSS STREET` with a direction abbreviation (NB/SB/EB/WB), or a transit centre or MetroLink station name.",
+  "stop_desc": "GTFS `stop_desc`: Metro's longer description of where the stop sits, e.g. `NEAR SIDE THEKLA @ EMERSON SB`.",
+  "wheelchair_boarding": "GTFS `wheelchair_boarding`: 1 = some vehicles at this stop can be boarded by a rider in a wheelchair, 2 = wheelchair boarding is not possible, null = no accessibility information. Metro flags 2,174 stops as 1 and 3,040 as 2.",
+  "n_routes": "Derived: distinct `route_id`s with a scheduled trip calling at this stop, over the whole feed.",
+  "n_bus_routes": "Derived: how many of `n_routes` are bus routes (GTFS `route_type` 3).",
+  "n_rail_routes": "Derived: how many of `n_routes` are rail routes (GTFS `route_type` 0, 1, 2 or 12 — MetroLink is 2).",
+  "routes_served": "Derived: the distinct `route_short_name` values serving this stop, numeric names first. Metro reuses some short names across its Missouri and Illinois route sets, so `n_routes` can exceed the number of names listed here.",
+  "modes": "Derived from `n_bus_routes`/`n_rail_routes`: `bus`, `rail`, `bus+rail` or `none`. Only `bus` and `rail` occur in this feed — Metro gives MetroLink platforms their own stop ids rather than grouping them with the bus stops outside, and publishes no `parent_station` to tie the two together.",
+  "weekday_trips": "Derived: scheduled trips calling at this stop on the reference weekday stated in the collection's processing notes. A schedule count, not observed service.",
+  "trips_total": "Derived: scheduled trips calling at this stop on any service day in the feed — weekday, Saturday and Sunday patterns added together, across both schedule periods the feed carries."
+ },
+ "transit-routes": {
+  "route_id": "GTFS `route_id`: the feed's own identifier for the route record. Metro publishes the MetroLink Blue and Red lines as two route records each, one per schedule period, so `route_id` and not `route_short_name` is the unique key.",
+  "agency_id": "GTFS `agency_id` from `agency.txt` — 70006, Metro St. Louis, for every route in this feed.",
+  "route_short_name": "GTFS `route_short_name`: the number or code riders use (`70`, `12X`, `MLB`). Not unique — Metro's Missouri and Illinois route sets both number from 1.",
+  "route_long_name": "GTFS `route_long_name`: the route's full name, usually the main street or corridor it follows (`Grand`, `Natural Bridge`, `MetroLink Blue Line`).",
+  "route_type": "GTFS `route_type`, the specification's transit-mode code. This feed uses 3 (Bus) and 2 (Rail, for MetroLink).",
+  "route_type_name": "Derived: the GTFS specification's own name for `route_type` — `Bus` or `Rail` here.",
+  "mode": "Derived: `rail` for GTFS `route_type` 0, 1, 2 or 12, `bus` otherwise. The coarse split the default styles colour by.",
+  "route_color": "GTFS `route_color`: the agency's colour for the route as a six-digit hex string without `#`. Metro publishes `FFFFFF` for every bus route, so this only distinguishes the two MetroLink lines (`333399` blue, `CC0033` red).",
+  "route_text_color": "GTFS `route_text_color`: the colour Metro uses for text drawn against `route_color`.",
+  "route_color_hex": "Derived: `route_color` prefixed with `#`, so a MapLibre style can read it straight as a paint value.",
+  "direction_id": "GTFS `direction_id` from `trips.txt`: 0 and 1 are the feed's two directions of travel. The specification gives them no fixed meaning — read `direction_headsign`.",
+  "direction_headsign": "Derived: the most common `trip_headsign` among this route and direction's trips, i.e. what the destination sign usually reads.",
+  "shape_id": "GTFS `shape_id` of the alignment published here — the longest of the shapes this route and direction's trips use (see the processing notes).",
+  "n_shapes": "Derived: how many distinct `shape_id`s this route and direction's trips use in the feed. Above 1 means there are short-turn or deviation variants this single line does not show.",
+  "n_points": "Derived: vertices in the published shape, from `shapes.txt`.",
+  "length_km": "Derived: the published line's length in kilometres, measured after transforming to UTM zone 15N (EPSG:26915).",
+  "n_stops": "Derived: distinct stops called at by this route and direction's trips, over the whole feed.",
+  "weekday_trips": "Derived: trips scheduled for this route and direction on the reference weekday stated in the collection's processing notes. Zero where the route record belongs to a schedule period that does not cover that date — which is how the two MetroLink route records per line tell themselves apart.",
+  "trips_total": "Derived: trips scheduled for this route and direction on any service day in the feed — weekday, Saturday and Sunday patterns added together."
  }
 }
