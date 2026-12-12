@@ -1,7 +1,7 @@
 # City of St. Louis Open Data — Cloud-Native Mirror
 
 **[🗺️ Open the St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/)** — map
-preview, legends, schema, and direct downloads for all 67 collections ·
+preview, legends, schema, and direct downloads for all 68 collections ·
 [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror)
 
 A cloud-native mirror of the most-used datasets from the
@@ -12,9 +12,21 @@ following the [Portolan spec](https://github.com/portolan-sdi/portolan-spec).
 Not an official city service.
 
 - Catalog root: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/catalog.json`
-- 67 collections in 12 topic catalogs: 51 city datasets (geospatial +
+- 68 collections in 12 topic catalogs: 51 city datasets (geospatial +
   parcel-joinable tabular, including 1.48M geocoded 311 requests), 10
-  `overture-*` collections, and 6 `demographics/` collections
+  `overture-*` collections, 6 `demographics/` collections, and
+  `government/stlouis-gazetteer`
+- `government/stlouis-gazetteer` is the odd one out: not a mirror of
+  anything, but a **search index derived from the collections above**. A
+  [STAC Gazetteer v1.0.0](https://cholmes.github.io/stac-gazetteer/gazetteer/v1.0.0/)
+  names index — every municipality, neighborhood, ward, ZIP, precinct,
+  district, landmark, park, school, place, street name and street address
+  with a bounding box — sorted by the UTF-8 bytes of `name_norm` in
+  4,096-row row groups, so a browser prefix-searches it with HTTP Range
+  requests and never downloads the file. Built by
+  `tools/build_gazetteer.py`, which also pulls the St. Louis County
+  mirror's municipal boundaries and the USDOT National Address Database
+  for the region outside the city line
 - The `overture-*` collections are St. Louis-bbox extracts of the
   [Overture Maps Foundation](https://overturemaps.org/) global datasets
   (buildings, transportation, places, addresses, divisions, and the base
@@ -83,8 +95,9 @@ Run from the repo root, in order:
 | 6 | `python3 tools/finalize_stac.py` | Providers, license/via links, default-style roles, checksums, `source` assets pointing upstream, tabular collection |
 | 7 | `portolan readme` (in `catalog/`), then `python3 tools/fix_readme_links.py` | Generated READMEs + AGENTS.md; the fix pass repairs the CLI's doubled group prefix in group README child links |
 | 8 | `bash tools/make_thumbnails.sh` | chiitiler renders of each default style |
-| 9 | `python3 tests/run_all.py` | Gates |
-| 10 | `portolan push` (in `catalog/`) | Publish to Source Cooperative |
+| 9 | `python3 tools/build_gazetteer.py` | The `government/stlouis-gazetteer` search index, its STAC/README/AGENTS, and its child link — reads the **published** collections over HTTPS, so it runs after a sync, not from `staging/` |
+| 10 | `python3 tests/run_all.py` | Gates |
+| 11 | `portolan push` (in `catalog/`) | Publish to Source Cooperative |
 
 ## Licensing
 
