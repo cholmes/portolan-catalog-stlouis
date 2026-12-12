@@ -1042,14 +1042,19 @@ def collection_agents(coll_id: str) -> str:
     if geom and src["type"] == "overture" and not local_pm.exists():
         from sources import OVERTURE_RELEASE, OVERTURE_TILES, \
             OVERTURE_TILES_RELEASE
+        if OVERTURE_TILES_RELEASE == OVERTURE_RELEASE:
+            tiles_rel_note = f"The tiles are the same release, {OVERTURE_TILES_RELEASE}."
+        else:
+            tiles_rel_note = (
+                f"The tiles are release {OVERTURE_TILES_RELEASE}, "
+                f"newer than the {OVERTURE_RELEASE} extract — Overture "
+                "removes older tile builds from its bucket.")
         out += [f"PMTiles for maps: Overture's own global theme tiles at "
                 f"`{OVERTURE_TILES}/{src['theme']}.pmtiles` "
                 f"(layers {', '.join('`' + t + '`' for t in src['types'])}), "
                 f"styled by `styles/*.json` — `styles/default.json` is the "
                 "default. Not clipped to St. Louis: only the Parquet is the "
-                f"extract. The tiles are release {OVERTURE_TILES_RELEASE}, "
-                f"newer than the {OVERTURE_RELEASE} extract — Overture "
-                "removes older tile builds from its bucket.", ""]
+                f"extract. {tiles_rel_note}", ""]
     elif geom:
         out += [f"PMTiles for maps: `{BASE}/{coll_rel(coll_id)}/{coll_id}.pmtiles` "
                 f"(layer `{coll_id}`), styled by `styles/*.json` — "
