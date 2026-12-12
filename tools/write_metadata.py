@@ -45,7 +45,7 @@ description: |
   and commute flows, 1930s HOLC redlining grades, CDC PLACES health
   estimates), demonstrating how a city catalog can blend in other locally
   relevant open data. Explore it in the
-  [St. Louis data browser](https://cholmes.github.io/stlouis-data-browser/),
+  [St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/),
   [browse the files on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror),
   or query any file directly with DuckDB — no download needed. Not an
   official city service.
@@ -95,7 +95,7 @@ def yq(s: str) -> str:
 
 BASE = "https://data.source.coop/tge-labs/st-louis-open-data-mirror"
 BROWSE = "https://source.coop/tge-labs/st-louis-open-data-mirror"
-BROWSER = "https://cholmes.github.io/stlouis-data-browser"
+BROWSER = "https://research.taylorgeospatial.org/stlouis-data-browser"
 
 # The column that best summarizes each collection, for the generated
 # quick-start example (fallback: plain preview).

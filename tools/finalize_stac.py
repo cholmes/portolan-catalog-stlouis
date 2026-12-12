@@ -77,7 +77,7 @@ PARQUET_TYPE = "application/vnd.apache.parquet"
 HOST = {
     "name": "TGE Labs",
     "roles": ["host"],
-    "url": "https://github.com/cholmes/portolan-catalog-stlouis",
+    "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis",
 }
 
 THEMES_EXT = "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
@@ -1094,7 +1094,12 @@ def finalize_root() -> None:
         HOST,
     ]
     cat["license"] = "other"
-    links = [l for l in cat.get("links", []) if l["rel"] != "self"]
+    # vcs/issues are rebuilt from scratch rather than topped up: ensure_link
+    # matches on (rel, href), so a repo move (href changes) would otherwise
+    # leave the old link in place alongside the new one instead of replacing
+    # it — the same reasoning as the `via` rebuild in finalize_collection.
+    links = [l for l in cat.get("links", [])
+             if l["rel"] not in ("self", "vcs", "issues")]
     ensure_link(links, "license", "https://www.stlouis-mo.gov/data/", "text/html",
                 "City of St. Louis open data portal")
     ensure_link(links, "via", "https://www.stlouis-mo.gov/data/", "text/html",
@@ -1105,10 +1110,10 @@ def finalize_root() -> None:
                 "City of St. Louis")
     # The repository that builds this catalog, and where to report problems.
     ensure_link(links, "vcs",
-                "https://github.com/cholmes/portolan-catalog-stlouis",
+                "https://github.com/taylor-geospatial/portolan-catalog-stlouis",
                 "text/html", "Source repository (pipeline and metadata)")
     ensure_link(links, "issues",
-                "https://github.com/cholmes/portolan-catalog-stlouis/issues",
+                "https://github.com/taylor-geospatial/portolan-catalog-stlouis/issues",
                 "text/html", "Report a problem with this catalog")
     # children are the department catalogs
     links = [l for l in links if l["rel"] != "child"]

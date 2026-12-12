@@ -1,6 +1,6 @@
 # City of St. Louis Open Data — Cloud-Native Mirror
 
-**[🗺️ Open the St. Louis data browser](https://cholmes.github.io/stlouis-data-browser/)** — map
+**[🗺️ Open the St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/)** — map
 preview, legends, schema, and direct downloads for all 67 collections ·
 [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror)
 
@@ -95,6 +95,6 @@ consult those pages and the departments for terms. This mirror declares
 
 ## Related
 
-- Browser: [cholmes/stlouis-data-browser](https://github.com/cholmes/stlouis-data-browser)
+- Browser: [taylor-geospatial/stlouis-data-browser](https://github.com/taylor-geospatial/stlouis-data-browser)
 - Pattern siblings: [portolan-catalog-trimet](https://github.com/cholmes/portolan-catalog-trimet),
   [portolan-nl-catalog](https://github.com/cholmes/portolan-nl-catalog)

@@ -34,7 +34,7 @@ segment.connectors[] = connector.id rebuilds the graph.
 
 ## Links
 
-- [View on the data browser](https://cholmes.github.io/stlouis-data-browser/#/transportation-infrastructure-and-utilities/overture-transportation/collection.json) — map, styles, legends, downloads
+- [View on the data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/transportation-infrastructure-and-utilities/overture-transportation/collection.json) — map, styles, legends, downloads
 - [Browse on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/) — rendered README and file listing
 - [Overture transportation theme guide](https://docs.overturemaps.org/guides/transportation/) — what the theme models, how Overture builds it, how to query it
 - [Overture schema reference: segment](https://docs.overturemaps.org/schema/reference/transportation/segment/) — every field of the `segment` feature type

@@ -20,7 +20,7 @@ CATALOG = ROOT / "catalog"
 BASE = "https://data.source.coop/tge-labs/st-louis-open-data-mirror"
 # Human-facing markdown links use source.coop so pages render in the browser
 BROWSE = "https://source.coop/tge-labs/st-louis-open-data-mirror"
-BROWSER = "https://cholmes.github.io/stlouis-data-browser"
+BROWSER = "https://research.taylorgeospatial.org/stlouis-data-browser"
 DESCRIPTIONS = json.loads((ROOT / "docs" / "portal-descriptions.json").read_text())
 DESCRIPTIONS.update(json.loads(
     (ROOT / "docs" / "overture-descriptions.json").read_text()))

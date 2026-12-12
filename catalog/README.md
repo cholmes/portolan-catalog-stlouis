@@ -16,7 +16,7 @@ buildings, transportation, places, addresses, and more — and a
 and commute flows, 1930s HOLC redlining grades, CDC PLACES health
 estimates), demonstrating how a city catalog can blend in other locally
 relevant open data. Explore it in the
-[St. Louis data browser](https://cholmes.github.io/stlouis-data-browser/),
+[St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/),
 [browse the files on Source Cooperative](https://source.coop/tge-labs/st-louis-open-data-mirror),
 or query any file directly with DuckDB — no download needed. Not an
 official city service.
