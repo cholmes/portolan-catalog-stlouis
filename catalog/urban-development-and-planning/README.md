@@ -77,7 +77,7 @@ Strategic land use (SLUP),parcel, and zoning data
 
 **Temporal Extent**
 
-- 2026-07-22 to 2026-07-22
+- 2026-11-18 to 2026-11-18
 
 ---
 

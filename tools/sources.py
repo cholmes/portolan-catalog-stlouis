@@ -606,13 +606,19 @@ SOURCES["msd-cso-areas"] = {
 # https://docs.overturemaps.org/attribution/.
 # ---------------------------------------------------------------------------
 
-OVERTURE_RELEASE = "2026-07-22.0"
+OVERTURE_RELEASE = "2026-11-18.0"
 OVERTURE_S3 = f"s3://overturemaps-us-west-2/release/{OVERTURE_RELEASE}"
 # Overture removes old tile builds from its bucket (it keeps about four
-# releases), so the global tiles cannot stay pinned to OVERTURE_RELEASE
-# once it ages out. The tiles track a release that still exists; the
-# GeoParquet extracts stay on OVERTURE_RELEASE until a full re-extract.
-# Every place that states the release names this mismatch.
+# releases), so the global tiles cannot stay pinned to a release once it
+# ages out. 2026-07-22.0 — the release this catalog was extracted from
+# before this bump — was deleted upstream entirely (data AND tiles both
+# 404), which is what forced this re-extract. Bumping both constants to the
+# same, currently-live release (checked against the S3 release and
+# overturemaps-extras tiles listings) means the extract and the tiles it
+# links to are no longer out of step; a future bump that can only move the
+# tiles forward (because the matching data release aged out of the bucket
+# first) would reintroduce the gap, and every place that states the release
+# names that mismatch when it happens.
 OVERTURE_TILES_RELEASE = "2026-11-18.0"
 OVERTURE_TILES = ("https://overturemaps-extras-us-west-2.s3.us-west-2"
                   f".amazonaws.com/tiles/{OVERTURE_TILES_RELEASE}")

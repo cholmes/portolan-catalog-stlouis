@@ -50,7 +50,7 @@ Every stop in Metro Transit's static General Transit Feed Specification (GTFS) f
 
 **Temporal Extent**
 
-- 2026-07-22 to 2027-03-14
+- 2026-11-18 to 2027-03-14
 
 ---
 

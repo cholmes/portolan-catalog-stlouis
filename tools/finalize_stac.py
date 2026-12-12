@@ -793,20 +793,27 @@ def finalize_overture(coll_id: str, coll_dir, f, coll: dict, src: dict) -> None:
         }
         stamp_asset(coll_dir, tiles_url, tiles)
     else:
+        if OVERTURE_TILES_RELEASE == OVERTURE_RELEASE:
+            tiles_note = (
+                f"Overture's global vector tiles for the {src['theme']} "
+                f"theme, release {OVERTURE_TILES_RELEASE} — the same "
+                "release the GeoParquet extract above comes from.")
+        else:
+            tiles_note = (
+                f"Overture's global vector tiles for the {src['theme']} "
+                f"theme, release {OVERTURE_TILES_RELEASE} — newer than the "
+                f"{OVERTURE_RELEASE} GeoParquet extract, because Overture "
+                "removes older tile builds from its bucket.")
         tiles = {
             "href": tiles_url,
             "type": "application/vnd.pmtiles",
             "roles": ["visual"],
             "title": f"Overture {src['theme']} theme (PMTiles, global)",
             "description": (
-                f"Overture's global vector tiles for the {src['theme']} "
-                f"theme, release {OVERTURE_TILES_RELEASE} — newer than the "
-                f"{OVERTURE_RELEASE} GeoParquet extract, because Overture "
-                "removes older tile builds from its bucket. Served from the "
-                "Overture Maps Foundation's public bucket, not from this "
-                "mirror, and not clipped to St. Louis. The styles select "
-                f"this collection's layers ({', '.join(src['types'])}) "
-                "from them."),
+                f"{tiles_note} Served from the Overture Maps Foundation's "
+                "public bucket, not from this mirror, and not clipped to "
+                "St. Louis. The styles select this collection's layers "
+                f"({', '.join(src['types'])}) from them."),
         }
         # No file:size here, deliberately. These are a convenience link to
         # Overture's own whole-planet tileset, not bytes this catalog

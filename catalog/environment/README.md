@@ -46,7 +46,7 @@ Water features from the Overture base theme: ocean and inland water bodies, sour
 
 **Temporal Extent**
 
-- 2026-07-22 to 2026-07-22
+- 2026-11-18 to 2026-11-18
 
 ---
 

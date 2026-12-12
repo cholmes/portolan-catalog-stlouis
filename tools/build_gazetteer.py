@@ -561,7 +561,7 @@ def collect_rows(con: duckdb.DuckDBPyConnection, *, places_path: Path | None,
     col = bb(url)
     x0b, y0b, x1b, y1b = CITY_BBOX
     for oid, name, cat, x0, y0, x1, y1 in con.execute(f"""
-        SELECT id, names.primary, categories.primary,
+        SELECT id, names.primary, basic_category,
                {col}.xmin, {col}.ymin, {col}.xmax, {col}.ymax
         FROM read_parquet('{url}')
         WHERE names.primary IS NOT NULL AND trim(names.primary) <> ''
