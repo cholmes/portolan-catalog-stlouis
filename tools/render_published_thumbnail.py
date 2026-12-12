@@ -168,6 +168,14 @@ def build_styles(style, pmtiles_url, minzoom, maxzoom, use_basemap):
 
     white = {"id": "background", "type": "background", "paint": {"background-color": "#ffffff"}}
 
+    # Drop a top-level "glyphs" entry along with the symbol layers it was for.
+    # chiitiler/MapLibre Native rejected transit-stops and transit-routes
+    # (both carry "glyphs") with a bare 400 "invalid stylejson" when it was
+    # left dangling with no symbol layer referencing it; every style without
+    # "glyphs" rendered fine. Rather than chase MapLibre Native's exact
+    # validation rule, just not ship an orphaned glyphs URL.
+    style = {k: v for k, v in style.items() if k != "glyphs"}
+
     render = dict(style)
     render["sources"] = dict(sources)
     if use_basemap:
@@ -256,11 +264,15 @@ def main():
 
         status = render_clip(render_doc, bbox, SIZE, "jpg", QUALITY, out_jpg)
         if status != 200:
-            msg = open(out_jpg, "rb").read(200)
+            msg = open(out_jpg, "rb").read(2000)
             os.remove(out_jpg)
+            # Keep the style that failed, so a bad render is debuggable from
+            # the uploaded artifact instead of only from the run's own log.
+            with open(os.path.join(coll_dir, "failed-style.json"), "w") as f:
+                json.dump(render_doc, f, indent=2)
             print("  FAIL http=%s %r" % (status, msg))
             manifest.append({"collection": group_id, "bbox": bbox, "strategy": strategy,
-                              "gate1": "FAIL-http-%s" % status})
+                              "gate1": "FAIL-http-%s" % status, "error": msg.decode("utf-8", "replace")})
             continue
 
         render_clip(probe_doc, bbox, 256, "png", 100, probe_png)
