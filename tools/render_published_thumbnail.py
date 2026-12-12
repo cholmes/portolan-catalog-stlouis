@@ -65,6 +65,7 @@ FRAMES_PATH = os.path.join(os.path.dirname(__file__), "thumbnail_frames.json")
 # thumbnail_frames.json. Kept intentionally small: this is a fallback, not a
 # replacement for the skill's own frame.py when a human is picking strategy.
 R = 6378137.0
+EARTH_CIRC = 40075016.686
 TARGET_ASPECT, MARGIN, MAX_CONTEXT = 1.5, 0.05, 2.5
 
 
@@ -85,7 +86,8 @@ def inv_my(y):
     return math.degrees(2 * math.atan(math.exp(y / R)) - math.pi / 2)
 
 
-def full_extent_frame(bbox):
+def full_extent_frame(bbox, size_px=1024):
+    """Returns (bbox_str, effective_zoom), mirroring frame.py's report()."""
     w, s, e, n = bbox
     x0, x1, y0, y1 = mx(w), mx(e), my(s), my(n)
     dx, dy = (x1 - x0) * MARGIN, (y1 - y0) * MARGIN
@@ -99,7 +101,10 @@ def full_extent_frame(bbox):
         pad = (min(dataW / TARGET_ASPECT, dataH * MAX_CONTEXT) - dataH) / 2
         if pad > 0:
             y0, y1 = y0 - pad, y1 + pad
-    return "%.6f,%.6f,%.6f,%.6f" % (inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1))
+    span = max(x1 - x0, y1 - y0)
+    zoom = math.log2(EARTH_CIRC * size_px / (256 * span))
+    bbox_str = "%.6f,%.6f,%.6f,%.6f" % (inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1))
+    return bbox_str, zoom
 
 
 def fetch_json(url):
@@ -151,9 +156,67 @@ def resolve_collection(base_url, group_id):
     }
 
 
-def build_styles(style, pmtiles_url, minzoom, maxzoom, use_basemap):
+def _interpolate_at(stops, x, base=1.0):
+    """Evaluate a flattened [x1, y1, x2, y2, ...] interpolate stop list at x."""
+    if x <= stops[0]:
+        return stops[1]
+    n = len(stops) // 2
+    for i in range(n - 1):
+        x0, y0, x1, y1 = stops[2 * i], stops[2 * i + 1], stops[2 * i + 2], stops[2 * i + 3]
+        if x <= x1:
+            if x1 == x0:
+                t = 0.0
+            elif base == 1.0:
+                t = (x - x0) / (x1 - x0)
+            else:
+                t = (base ** (x - x0) - 1) / (base ** (x1 - x0) - 1)
+            return y0 + (y1 - y0) * t
+    return stops[-1]
+
+
+def bake_zoom(expr, zoom):
+    """Collapse every zoom-based interpolate/step in ``expr`` to a literal.
+
+    The Portolan-cli-generated transit-stops/transit-routes default styles
+    multiply a zoom-interpolated scale by a property-interpolated one
+    (``["*", ["interpolate", ..., ["zoom"], ...], [...]]``) for
+    circle-radius/line-width. MapLibre GL JS tolerates it (it's what the
+    live browser catalog renders), but the style spec only allows a "zoom"
+    expression as the direct input of a *top-level* step/interpolate --
+    nested like this it fails `validateStyleMin` and chiitiler/MapLibre
+    Native rejects the whole style with a bare 400 "invalid stylejson",
+    with every other collection's style (none of which nest "zoom" this
+    way) rendering fine. A thumbnail is one static frame at a known zoom
+    (thumbnail_frames.json), so the zoom half of the expression can be
+    evaluated once, up front, instead of shipped as an expression at all.
+    """
+    if not isinstance(expr, list):
+        return expr
+    if (
+        len(expr) >= 4
+        and expr[0] == "interpolate"
+        and isinstance(expr[1], list)
+        and expr[2] == ["zoom"]
+    ):
+        base = expr[1][1] if expr[1][0] == "exponential" and len(expr[1]) > 1 else 1.0
+        stops = [bake_zoom(s, zoom) for s in expr[3:]]
+        return _interpolate_at(stops, zoom, base)
+    if len(expr) >= 3 and expr[0] == "step" and expr[1] == ["zoom"]:
+        value = bake_zoom(expr[2], zoom)
+        for i in range(3, len(expr) - 1, 2):
+            if zoom >= expr[i]:
+                value = bake_zoom(expr[i + 1], zoom)
+        return value
+    return [bake_zoom(e, zoom) for e in expr]
+
+
+def build_styles(style, pmtiles_url, minzoom, maxzoom, use_basemap, zoom):
     """Mirror the skill's buildstyle.py, but against a remote PMTiles URL."""
     layers = [l for l in style.get("layers", []) if l.get("type") != "symbol"]
+    for layer in layers:
+        for block in ("paint", "layout"):
+            if block in layer:
+                layer[block] = {k: bake_zoom(v, zoom) for k, v in layer[block].items()}
 
     def pmtiles_source(src=None):
         return {
@@ -168,12 +231,9 @@ def build_styles(style, pmtiles_url, minzoom, maxzoom, use_basemap):
 
     white = {"id": "background", "type": "background", "paint": {"background-color": "#ffffff"}}
 
-    # Drop a top-level "glyphs" entry along with the symbol layers it was for.
-    # chiitiler/MapLibre Native rejected transit-stops and transit-routes
-    # (both carry "glyphs") with a bare 400 "invalid stylejson" when it was
-    # left dangling with no symbol layer referencing it; every style without
-    # "glyphs" rendered fine. Rather than chase MapLibre Native's exact
-    # validation rule, just not ship an orphaned glyphs URL.
+    # Drop the top-level "glyphs" entry along with the symbol layers it was
+    # for: with the layers gone it would otherwise point at a font server
+    # the render never uses.
     style = {k: v for k, v in style.items() if k != "glyphs"}
 
     render = dict(style)
@@ -244,8 +304,9 @@ def main():
         if frame:
             bbox = frame["bbox"]
             strategy = frame["strategy"]
+            zoom = frame["zoom"]
         else:
-            bbox = full_extent_frame(info["bbox"])
+            bbox, zoom = full_extent_frame(info["bbox"], SIZE)
             strategy = "A-fallback"
             print("  no entry in thumbnail_frames.json; using full-extent fallback")
 
@@ -253,7 +314,7 @@ def main():
         style = fetch_json(info["style_url"])
         use_basemap = not NO_BASEMAP
         render_doc, probe_doc, blank_doc = build_styles(
-            style, info["pmtiles_url"], hdr["min_zoom"], hdr["max_zoom"], use_basemap
+            style, info["pmtiles_url"], hdr["min_zoom"], hdr["max_zoom"], use_basemap, zoom
         )
 
         coll_dir = os.path.join(OUT_DIR, group_id)
