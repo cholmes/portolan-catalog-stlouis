@@ -92,6 +92,26 @@ lives in `catalog/` and is synced 1:1 to
    (wording from the agencies' own docs — same never-invent rule); column
    glosses carry their ACS table id in `docs/column-notes.json`.
 
+8. **The gazetteer is derived, and owns its own metadata.**
+   `government/stlouis-gazetteer` is not a mirror: it is the names index
+   314maps' search box binary-searches, built by `tools/build_gazetteer.py`
+   from the collections this catalog already publishes (read over HTTPS from
+   Source Cooperative, never from `catalog/`, whose parquet is a gitignored
+   artifact), plus the St. Louis County mirror's `municipal-boundaries` and
+   the USDOT National Address Database r24 for the region outside the city
+   line. It is deliberately **not** in `tools/sources.py`, so
+   `fetch`/`assemble`/`make_styles`/`finalize_stac`/`make_agents` all skip it;
+   its `collection.json`, `README.md`, `AGENTS.md` and its child link in
+   `government/catalog.json` are written by `build_gazetteer.py` alone. Re-run
+   that script after a sync, and never hand-edit its outputs.
+   Two invariants are load-bearing and no validator checks either: rows ascend
+   by the **UTF-8 bytes** of `name_norm` (not locale collation), and
+   `name_norm` is produced by exactly `nfd-strip-marks-lower/1`. The script
+   asserts both, plus per-row-group min/max statistics, before it reports
+   success — the browser's range-read binary search is wrong, silently, if
+   either slips. Row groups stay at 4,096 rows: bigger groups mean bigger
+   range reads for one lookup.
+
 ## Data quirks discovered during the build
 
 - BOE precinct FeatureServers 400 on paged queries — precincts use the

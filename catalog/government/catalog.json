@@ -87,6 +87,12 @@
     },
     {
       "rel": "child",
+      "href": "./stlouis-gazetteer/collection.json",
+      "type": "application/json",
+      "title": "St. Louis Gazetteer & Address Index"
+    },
+    {
+      "rel": "child",
       "href": "./overture-divisions/collection.json",
       "type": "application/json",
       "title": "Overture Divisions"
