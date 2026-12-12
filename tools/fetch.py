@@ -243,6 +243,9 @@ def main() -> int:
             elif src["type"] == "census":
                 from fetch_census import fetch_census
                 result = fetch_census(coll_id, src)
+            elif src["type"] == "gtfs":
+                from fetch_gtfs import fetch_gtfs
+                result = fetch_gtfs(coll_id, src)
             else:
                 result = fetch_static(coll_id, src)
         except Exception as e:  # noqa: BLE001

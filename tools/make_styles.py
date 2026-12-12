@@ -914,7 +914,7 @@ def renderer_colors(style: dict) -> set:
     return out
 
 
-def normalize_city_renderers() -> None:
+def normalize_city_renderers(only: set | None = None) -> None:
     """Finish the styles extracted from the city's ArcGIS renderers.
 
     The extractor writes the renderer's layers but no tile source URL, and
@@ -930,6 +930,8 @@ def normalize_city_renderers() -> None:
     """
     for f in sorted(CATALOG.glob("*/*/styles/city-renderer.json")):
         coll_id = f.parent.parent.name
+        if only and coll_id not in only:
+            continue
         s = json.loads(f.read_text())
         s.setdefault("sources", {}).setdefault("data", {})
         s["sources"]["data"] = {"type": "vector",
@@ -986,8 +988,16 @@ def normalize_city_renderers() -> None:
 
 
 def main() -> None:
+    # Collection ids on the command line restrict the run to them, the way
+    # fetch.py / assemble.py / make_pmtiles.py already do. Without that,
+    # adding one collection also re-walks every city renderer in the
+    # catalog, and the renderer pass is the one step here that deletes
+    # files.
+    only = set(sys.argv[1:])
     total = 0
     for coll_id, styles in STYLES.items():
+        if only and coll_id not in only:
+            continue
         d = CATALOG / coll_rel(coll_id) / "styles"
         if not (CATALOG / coll_rel(coll_id)).exists():
             print(f"✗ no collection dir: {coll_id}")
@@ -1000,7 +1010,7 @@ def main() -> None:
             total += 1
         print(f"✓ {coll_id}: {len(styles)} styles (default: {defaults[0]})")
     print(f"{total} styles written")
-    normalize_city_renderers()
+    normalize_city_renderers(only)
 
 
 # --------------------------------------------------------------------------
@@ -2347,6 +2357,110 @@ emit("cdc-places", "asthma", cstyle(
     "The citywide band is narrow, so the breaks are tight — pair with "
     "vacancy and demolition layers for the housing-condition story.",
     "casthma", ASTHMA))
+
+
+# --------------------------------------------------------------------------
+# Metro Transit (GTFS) — 5,215 stop points, 122 route-direction lines
+#
+# These are the only collections here that are bi-state, so every style is
+# built to read at regional zoom as well as at street level. Metro publishes
+# `FFFFFF` as the route color for all 59 bus routes, which is why the
+# agency's own colors are offered as a secondary style rather than the
+# default: a style that honours route_color paints the whole bus network
+# white and says nothing. The default colors by mode instead and carries
+# frequency in the line width, where the data actually varies.
+# --------------------------------------------------------------------------
+
+# Breaks from the published files: stop weekday_trips p25 21, median 29,
+# p75 48, p99 142, max 361 (North Hanley Transit Center).
+STOP_SERVICE = step("weekday_trips", "#cfd8dc",
+                    [20, "#90caf9", 30, "#42a5f5", 50, "#1565c0",
+                     100, "#0d2f6b"])
+# Radius carries the same number as the color: zoom factor × value factor,
+# so a busy transit center stays distinguishable from a one-route flag stop
+# at every zoom.
+STOP_RADIUS = ["*",
+               ["interpolate", ["linear"], ["zoom"], 9, 0.45, 13, 1.0, 16, 2.2],
+               ["interpolate", ["linear"], ["get", "weekday_trips"],
+                0, 2.0, 30, 3.5, 60, 5.0, 150, 7.0, 361, 10.0]]
+STOP_MODE = match("modes", {"bus": BLUE, "rail": RED, "bus+rail": "#7c5295"},
+                  GRAY)
+# 4,672 of 5,215 stops are served by a single route; the interchanges are
+# the tail worth seeing.
+STOP_ROUTES = step("n_routes", "#e3eef5",
+                   [2, "#9ecae1", 3, "#4a98c9", 5, "#1e526b"])
+
+emit("transit-stops", "default", style(
+    "transit-stops", "Stops by weekday service",
+    "Every Metro Transit stop, sized and colored by the number of trips "
+    "scheduled to call there on a reference weekday. The transit centers "
+    "(North Hanley, Central West End, 5th & Missouri, Fairview Heights) "
+    "carry 300+ trips a day; the pale single-route flag stops are 4,672 of "
+    "the 5,215.",
+    [circle("transit-stops", STOP_SERVICE, STOP_RADIUS, opacity=0.9,
+            stroke="#FFFFFF"),
+     label("transit-stops", "stop_name", size=10, minzoom=15)],
+    legend=STOP_SERVICE), default=True)
+
+emit("transit-stops", "style-modes", style(
+    "transit-stops", "Bus and rail stops",
+    "Bus stops (blue) against the 39 MetroLink platforms (red). Metro gives "
+    "rail platforms their own stop ids and publishes no `parent_station`, so "
+    "a station and the bus stops outside it are separate points here — no "
+    "stop is both.",
+    [circle("transit-stops", STOP_MODE, zoom_radius(3.0), opacity=0.85,
+            stroke="#FFFFFF")],
+    legend=STOP_MODE))
+
+emit("transit-stops", "style-interchanges", style(
+    "transit-stops", "Routes per stop",
+    "How many routes call at each stop — the transfer points, which is "
+    "where a rider's trip either works or does not. Pale is one route, dark "
+    "is five or more.",
+    [circle("transit-stops", STOP_ROUTES, zoom_radius(3.0), opacity=0.9,
+            stroke="#FFFFFF")],
+    legend=STOP_ROUTES))
+
+# Routes: weekday_trips p25 19, median 27, p75 39, max 77. Four
+# route-directions sit at 0 — the MetroLink route records for the schedule
+# period the reference weekday falls outside.
+ROUTE_MODE = match("mode", {"rail": "#7c5295", "bus": BLUE}, GRAY)
+ROUTE_WIDTH = ["*",
+               ["interpolate", ["linear"], ["zoom"], 8, 0.5, 12, 1.0, 16, 2.0],
+               ["interpolate", ["linear"], ["get", "weekday_trips"],
+                0, 0.8, 20, 1.6, 40, 2.6, 77, 3.8]]
+ROUTE_FREQ = step("weekday_trips", "#d7d2e6",
+                  [1, "#cfe3b8", 20, "#7fb356", 30, GREEN, 40, "#1f5c12"])
+
+emit("transit-routes", "default", style(
+    "transit-routes", "Routes by mode and frequency",
+    "The whole scheduled network: MetroLink light rail in purple, MetroBus "
+    "in blue, with line width carrying the number of trips scheduled on a "
+    "reference weekday. One line per route and direction, so the two "
+    "directions of a route sit on top of each other where the alignment is "
+    "shared.",
+    [line("transit-routes", ROUTE_MODE, ROUTE_WIDTH, opacity=0.85),
+     label("transit-routes", "route_short_name", size=10, minzoom=11)],
+    legend=ROUTE_MODE), default=True)
+
+emit("transit-routes", "style-frequency", style(
+    "transit-routes", "Weekday trips per route",
+    "Trips scheduled on the reference weekday, pale green to dark. The "
+    "lavender lines are the four route-directions at zero: Metro publishes "
+    "the MetroLink Blue and Red lines as two route records each, one per "
+    "schedule period, and only one period covers the reference date.",
+    [line("transit-routes", ROUTE_FREQ, 2.4)], legend=ROUTE_FREQ))
+
+emit("transit-routes", "style-agency-colors", style(
+    "transit-routes", "Metro's own route colors",
+    "Each route painted with the `route_color` Metro publishes in its GTFS "
+    "feed, over a dark casing. Metro sets that color to white (FFFFFF) for "
+    "every one of its 59 bus routes, so the agency's own symbology "
+    "distinguishes only the MetroLink Blue (333399) and Red (CC0033) lines "
+    "— the reason this is not the default style.",
+    [line("transit-routes", "#4a5258", 4.0, lid="casing", opacity=0.9),
+     line("transit-routes", ["get", "route_color_hex"], 2.0, opacity=1.0)],
+    no_legend=True))
 
 
 if __name__ == "__main__":

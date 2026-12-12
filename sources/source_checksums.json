@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-09T13:48:56+00:00",
-  "note": "Size and sha2-256 multihash of the City of St. Louis source files each collection mirrors, as served at the time above. Written by tools/fetch_source_meta.py; consumed by tools/finalize_stac.py to emit `source`-role assets.",
+  "generated": "2026-12-12T12:46:46+00:00",
+  "note": "Size and sha2-256 multihash of the source files each collection mirrors \u2014 the City of St. Louis' own downloads, plus Metro Transit's GTFS archive \u2014 as served at the time above. Written by tools/fetch_source_meta.py; consumed by tools/finalize_stac.py to emit `source`-role assets.",
   "collections": {
     "wards": [
       {
@@ -729,6 +729,30 @@
         "primary": true,
         "size": 1663809,
         "checksum": "1220928070fb436a7a9a10d954aea3ef228f12c819d813434d44a3adb639cd23f74e"
+      }
+    ],
+    "transit-stops": [
+      {
+        "key": "source",
+        "primary": true,
+        "url": "https://www.metrostlouis.org/Transit/google_transit.zip",
+        "title": "Metro Transit static GTFS feed (zip of CSVs)",
+        "description": "The whole feed, not just this collection's slice \u2014 stops.txt is one of its eight files, and the stop geometry here is derived from it.",
+        "type": "application/zip",
+        "size": 3703527,
+        "checksum": "122059d9bb14916a3e95f0a20ce8c2a3ae513ad5dc830f36ddd48da1aaaf421e0ad9"
+      }
+    ],
+    "transit-routes": [
+      {
+        "key": "source",
+        "primary": true,
+        "url": "https://www.metrostlouis.org/Transit/google_transit.zip",
+        "title": "Metro Transit static GTFS feed (zip of CSVs)",
+        "description": "The whole feed, not just this collection's slice \u2014 the route lines here are derived from shapes.txt joined through trips.txt.",
+        "type": "application/zip",
+        "size": 3703527,
+        "checksum": "122059d9bb14916a3e95f0a20ce8c2a3ae513ad5dc830f36ddd48da1aaaf421e0ad9"
       }
     ]
   }

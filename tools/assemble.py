@@ -520,12 +520,13 @@ def assemble(coll_id: str) -> dict:
         return {"rows": int(n), "tabular": False,
                 "source_file": f"{len(parts)} layers merged"}
 
-    # Overture and census extracts arrive as one staged parquet per
-    # collection (tools/fetch_overture.py, tools/fetch_census.py) and take
-    # the same parquet→gpio path as single-layer ArcGIS extracts: convert,
-    # Hilbert sort, restore stats. A geometry-less parquet (lodes-commutes)
-    # is picked up by the tabular sniff below.
-    if src_def["type"] in ("arcgis", "overture", "census"):
+    # Overture, census and GTFS extracts arrive as one staged parquet per
+    # collection (tools/fetch_overture.py, tools/fetch_census.py,
+    # tools/fetch_gtfs.py) and take the same parquet→gpio path as
+    # single-layer ArcGIS extracts: convert, Hilbert sort, restore stats. A
+    # geometry-less parquet (lodes-commutes) is picked up by the tabular
+    # sniff below.
+    if src_def["type"] in ("arcgis", "overture", "census", "gtfs"):
         src = find_extract_parquet(coll_id)
     else:
         src = static_source_file(coll_id)
