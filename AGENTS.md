@@ -270,6 +270,49 @@ lives in `catalog/` and is synced 1:1 to
   `urban-development-and-planning/parcels`). No decode found anywhere on
   the portal; documented as unknown in both collections' AGENTS.md rather
   than guessed.
+- **stlcitypermits.com's building/housing-inspection and vacant-building
+  APIs are not the uniform family they look like.** `building-inspections`
+  (portal id 11, `GetExistingStructureInspections`) and
+  `housing-conservation-inspections` (portal id 113,
+  `GetHousingConservationInspections`) are real row-level JSON endpoints —
+  unlike `demolition-permits`/`building-permits` — but both ignore every
+  query parameter and answer a rolling ~30-day window (a sibling endpoint
+  on the same dataset page documents itself as "only a 90-day search of
+  data, forward or backward"), so they get the same live-snapshot
+  treatment, not a historical archive. `vacant-buildings` (portal id 108)
+  is different again: its only working endpoint,
+  `GetVacantBuildingOverview`, answers a JSON *object* keyed by parcel
+  handle — not an array of rows — and is a comprehensive current registry
+  with no date window at all, while the dataset page's other listed
+  endpoint, `GetAllVacantBuildings`, timed out on every attempt (60s,
+  300s, 500s). Its columns (`mo`, `vmin`, `vmaj`, `csb`, `unpd`) carry no
+  field descriptions anywhere on the portal; `docs/column-notes.json`
+  documents them as inferred from value ranges, not asserted as fact.
+- A brand-new collection from `portolan add --pmtiles` seeds its `license`
+  link from the catalog root's placeholder metadata
+  (`https://www.stlouis-mo.gov/data/`), which a merely-additive
+  `ensure_link` left sitting alongside the real one once `finalize_stac.py`
+  added it — a second `rel: license` link on the same collection. Fixed by
+  rebuilding `license` from scratch in `finalize_collection()`, the same
+  way `via` already was.
+- A generic ArcGIS service outside stlouis-mo.gov works through the exact
+  same `portolan extract arcgis --raw` / `tools/assemble.py` path as a city
+  service: `msd-cso-areas` extracts Missouri DNR's statewide `CSO_Areas`
+  MapServer (`gis.dnr.mo.gov`) unmodified, then keeps only the
+  `CA_NAME = 'Metropolitan St. Louis Sewer District'` feature — the same
+  filter-after-extraction pattern as `lra-property`'s `LRA = 'YES'` subset,
+  just keyed on a different column. The only real work is attributing it
+  correctly: `sources.py` marks it `external: True` so
+  `write_metadata.py`/`finalize_stac.py`/`tools/make_agents.py` credit
+  Missouri DNR/MSD instead of "City of St. Louis — {department}".
+- **East-West Gateway Council of Governments (ewgateway.org) was surveyed
+  and skipped.** Its GIS & Maps page offers real downloads, but they are
+  large/stale environmental rasters (1m urban land cover, 1.27 GB; 10m
+  ecological significance, 12 MB) with two sibling wetlands zips already
+  404ing — no MPO-boundary or regional-centers vector layer with a stable
+  URL was found, and the previously-indexed `rdx.stldata.org` regional data
+  exchange no longer resolves in DNS. Revisit if EWG stands up a proper
+  open-data/ArcGIS Hub endpoint.
 
 ## Environment
 

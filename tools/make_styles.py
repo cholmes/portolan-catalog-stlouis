@@ -1257,6 +1257,22 @@ emit("port-authority-district", "default", style(
 emit("port-authority-district", "style-outline", style(
     "port-authority-district", "Outline",
     "Boundary line only.", [line("port-authority-district", "#2d6a68", 2.5)]))
+emit("msd-cso-areas", "default", style(
+    "msd-cso-areas", "MSD Combined Sewer Overflow Area",
+    "The combined-sewer extent of the Metropolitan St. Louis Sewer "
+    "District, one polygon selected from Missouri DNR's statewide "
+    "CSO_Areas service (the other four features are other Missouri "
+    "jurisdictions, not mirrored here).",
+    [fill("msd-cso-areas", "#6a4c93", 0.3, "#432a63"),
+     line("msd-cso-areas", "#432a63", 2.0)]), default=True)
+emit("msd-cso-areas", "style-outline", style(
+    "msd-cso-areas", "Outline",
+    "Boundary line only.", [line("msd-cso-areas", "#432a63", 2.5)]))
+emit("msd-cso-areas", "style-dashed", style(
+    "msd-cso-areas", "Dashed context line",
+    "For overlay on other layers without obscuring them.",
+    [line("msd-cso-areas", "#432a63", 2.0, dash=[3, 2])]))
+
 emit("port-authority-district", "style-dashed", style(
     "port-authority-district", "Dashed context line",
     "Dashed outline for overlays.",
@@ -1480,6 +1496,77 @@ emit("building-permits", "style-solid", style(
     "building-permits", "Covered neighborhoods",
     "Every neighborhood with a building-permit total in the dashboard.",
     [fill("building-permits", LIGHTBLUE, 0.4, BLUE)]))
+
+# --------------------------------------------------------------------------
+# building-inspections / housing-conservation-inspections — live
+# stlcitypermits.com snapshots (rolling ~30-day window, see AGENTS.md),
+# joined to parcels on ProjectHandle -> HANDLE. Same shape as
+# demolition-permits above: current-status choropleth.
+# --------------------------------------------------------------------------
+INSPECTION_STATUS = match("CurrentResult", {
+    "": GRAY,
+    "Violation Letter": ORANGE,
+    "Notice to Secure": "#e2a76f",
+    "Structural Condemnation": RED,
+    "Condemned for Occupancy": RED,
+    "Abated": GREEN,
+    "Complied": GREEN,
+    "Closed : User Error": GREEN,
+    "Certificate Issued": GREEN,
+    "Certificate Issued w/Minor Violations": "#8fbdd6",
+    "Certificate Denial Letter - Major Violations": RED,
+    "Abandoned": "#9aa3a8",
+})
+
+def inspection_styles(cid, what):
+    emit(cid, "default", style(
+        cid, f"{what} by current status",
+        f"Parcels with a {what.lower()} in this rolling ~30-day feed, "
+        "colored by the city's current status for it (joined to the "
+        "parcels layer on HANDLE; a parcel appears once per inspection "
+        "record) — not a historical log.",
+        [fill(cid, INSPECTION_STATUS, 0.75, "#ffffff00")],
+        legend=INSPECTION_STATUS), default=True)
+    emit(cid, "style-solid", style(
+        cid, "All inspected parcels",
+        "Every joined parcel in one color, for overlays.",
+        [fill(cid, BLUE, 0.55, "#ffffff00")]))
+
+inspection_styles("building-inspections", "complaint-based inspection")
+inspection_styles("housing-conservation-inspections",
+                  "housing conservation inspection")
+
+# --------------------------------------------------------------------------
+# vacant-buildings — the Building Division's own per-parcel registry
+# (GetVacantBuildingOverview, see sources.py), joined to parcels on
+# ParcelHandle -> HANDLE. Unlike the inspections above this is NOT a
+# rolling window: every parcel ever on the list, so these choropleths
+# reflect cumulative violations/fees, not recent activity.
+# --------------------------------------------------------------------------
+VACANT_UNPD = step("unpd", "#eef3f6",
+                   [1, "#fee8c8", 500, "#fdbb84", 2000, "#e34a33",
+                    5000, "#990000"], to_number=True)
+VACANT_VMAJ = step("vmaj", "#eef3f6",
+                   [1, "#c6dbe8", 3, "#8fbdd6", 8, "#5591b5", 20, DARK],
+                   to_number=True)
+emit("vacant-buildings", "default", style(
+    "vacant-buildings", "Unpaid fees and fines",
+    "Vacant buildings joined to their parcel, stepped by the unpaid "
+    "balance the source API records against the property (undocumented "
+    "field, inferred meaning — see AGENTS.md).",
+    [fill("vacant-buildings", VACANT_UNPD, 0.75, "#ffffff00")],
+    legend=VACANT_UNPD), default=True)
+emit("vacant-buildings", "style-violations", style(
+    "vacant-buildings", "Major violations",
+    "Stepped by the count of major violations recorded against the "
+    "property (undocumented field, inferred meaning — see AGENTS.md).",
+    [fill("vacant-buildings", VACANT_VMAJ, 0.75, "#ffffff00")],
+    legend=VACANT_VMAJ))
+emit("vacant-buildings", "style-solid", style(
+    "vacant-buildings", "All listed parcels",
+    "Every parcel on the Building Division's vacant-buildings list, one "
+    "color, for overlays.",
+    [fill("vacant-buildings", BLUE, 0.55, "#ffffff00")]))
 
 TAX_ASD = step("AsdTotal", "#eef3f6",
                [1600, "#c6dbe8", 7700, "#8fbdd6", 25600, "#5591b5",

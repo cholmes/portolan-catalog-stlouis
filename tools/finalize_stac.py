@@ -294,7 +294,8 @@ def build_tabular(cid: str) -> None:
         dates = duck(f"SELECT min(BillYear)::VARCHAR || '-01-01 00:00:00' a, "
                      f"max(BillYear)::VARCHAR || '-12-31 23:59:59' b "
                      f"FROM '{pq}' WHERE BillYear > 0")
-    elif cid == "demolition-permits":
+    elif cid in ("demolition-permits", "building-inspections",
+                 "housing-conservation-inspections"):
         # Live stlcitypermits.com snapshot: CurrentResultDate is the only
         # date column and it covers the span of this sync's pull, not a
         # fixed historical range (see AGENTS.md).
@@ -417,12 +418,20 @@ def finalize_collection(coll_id: str) -> None:
         })
     # Department preserved as a second scheme now that the hierarchy is
     # topic-based — plus a keyword, so the tag filter answers
-    # "everything from the Assessor's Office".
+    # "everything from the Assessor's Office". msd-cso-areas is not a city
+    # department (external: True — see sources.py), so it gets a producer
+    # scheme instead of the city departments one.
     dept = src["department"]
-    themes.append({
-        "scheme": "https://www.stlouis-mo.gov/government/departments/",
-        "concepts": [{"id": slugify(dept), "title": dept}],
-    })
+    if src.get("external"):
+        themes.append({
+            "scheme": src["producer_url"],
+            "concepts": [{"id": slugify(src["producer"]), "title": src["producer"]}],
+        })
+    else:
+        themes.append({
+            "scheme": "https://www.stlouis-mo.gov/government/departments/",
+            "concepts": [{"id": slugify(dept), "title": dept}],
+        })
     coll["themes"] = themes
     tags = list(PORTAL_TAGS.get(coll_id, {}).get("tags", []))
     if dept not in tags:
@@ -466,19 +475,31 @@ def finalize_collection(coll_id: str) -> None:
             # number of non-null geometries.
             if "geoparquet:feature_count" in coll:
                 coll["geoparquet:feature_count"] = rc[0]["n"]
-    coll["providers"] = [
-        {"name": f"City of St. Louis — {src['department']}",
-         "roles": ["producer", "licensor"],
-         "url": src["portal_page"]},
-        HOST,
-    ]
+    if src.get("external"):
+        coll["providers"] = [
+            {"name": src["producer"], "roles": ["producer", "licensor"],
+             "url": src["producer_url"]},
+            HOST,
+        ]
+    else:
+        coll["providers"] = [
+            {"name": f"City of St. Louis — {src['department']}",
+             "roles": ["producer", "licensor"],
+             "url": src["portal_page"]},
+            HOST,
+        ]
 
-    # `via` is rebuilt from scratch rather than topped up: when a collection
-    # switches source (wards moved off the Hosted FeatureServer, which only
-    # carried 10 of 14 wards, to the portal shapefile), a merely-additive
-    # ensure_link would leave the abandoned service linked as the origin.
+    # `via`/`license` are rebuilt from scratch rather than topped up: when a
+    # collection switches source (wards moved off the Hosted FeatureServer,
+    # which only carried 10 of 14 wards, to the portal shapefile), a
+    # merely-additive ensure_link would leave the abandoned service linked
+    # as the origin. Same reasoning covers `license`: `portolan add` seeds a
+    # brand-new collection's license link from the catalog root's
+    # placeholder metadata, and a merely-additive ensure_link would leave
+    # that placeholder (https://www.stlouis-mo.gov/data/) sitting alongside
+    # the real one once this pass adds it.
     links = [l for l in coll.get("links", [])
-             if l["rel"] not in ("self", "via")]
+             if l["rel"] not in ("self", "via", "license")]
     ensure_link(links, "describedby", "./README.md", "text/markdown")
     ensure_link(links, "agents", "./AGENTS.md", "text/markdown")
     ensure_link(links, "license", src["portal_page"], "text/html",

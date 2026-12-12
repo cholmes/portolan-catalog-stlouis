@@ -481,6 +481,109 @@ SOURCES = {
         "portal_page": PORTAL + "31",
         "department": "Assessor's Office",
     },
+    # Building Inspections - Existing Structures (portal id 11): unlike
+    # demolition-permits/building-permits, this dataset DOES have a working
+    # row-level JSON API — GetExistingStructureInspections, listed on the
+    # dataset page as "API/Web Service". Verified 2026-12-12: a sibling
+    # endpoint on the same page, GetAllInspectionsReporting, documents
+    # itself as "only a 90-day search of data, forward or backward" and
+    # every StartDate/EndDate/InspectionTypeID/CurrentResult parameter tried
+    # against GetExistingStructureInspections was ignored (same response,
+    # same size) — so this is a rolling recent-activity window (observed:
+    # the last ~30 days), not a historical archive, same live-snapshot
+    # pattern as demolition-permits. There is no endpoint for the complaint
+    # history before that window.
+    "building-inspections": {
+        "title": "Building Inspections - Existing Structures",
+        "type": "static",
+        "url": "https://www.stlcitypermits.com/API/HCES/GetExistingStructureInspections",
+        "live_snapshot": True,
+        "portal_page": PORTAL + "11",
+        "department": "Building Commissioner",
+    },
+    # Housing Conservation Inspections (portal id 113): same API family and
+    # same live-snapshot caveat as building-inspections above —
+    # GetHousingConservationInspections is the dataset's only row-level
+    # distribution, ignores query parameters, and returns a rolling ~30-day
+    # window. It is genuinely row-level inspection data (address, parcel
+    # handle, violations, current result), not the district-level
+    # HouseConsDist code parcels already carries, so it adds information
+    # beyond that column rather than duplicating it.
+    "housing-conservation-inspections": {
+        "title": "Housing Conservation Inspections",
+        "type": "static",
+        "url": "https://www.stlcitypermits.com/API/HCES/GetHousingConservationInspections",
+        "live_snapshot": True,
+        "portal_page": PORTAL + "113",
+        "department": "Building Commissioner",
+    },
+    # Vacant Buildings (portal id 108): the dataset page lists only
+    # GetAllVacantBuildings and GetVacantBuildingOverview as distributions
+    # (both "API/Web Service"). GetAllVacantBuildings timed out on every
+    # attempt (60s, 300s, 500s) — unusable, consistent with this portal
+    # often having no working bulk download. GetVacantBuildingOverview
+    # instead returns a per-parcel-handle object (9,162 handles as of
+    # 2026-12-12) with cumulative counts — months on the list, minor/major
+    # violations, CSB complaints, unpaid fee balance — keyed by the
+    # Building Division's own registry, not a rolling date window like the
+    # inspections feeds above, so it is NOT flagged live_snapshot: it is a
+    # full current snapshot of every parcel ever on the list, just with no
+    # historical versioning. Distinct from vacancy-composite (SLDC/Tolemi's
+    # classification composite of 12 datasets, STREET_ADD/PROPERTY_T/
+    # TOLEMI_DEF schema): this is the Building Division's own
+    # fee-and-violation registry, with no equivalent columns there.
+    "vacant-buildings": {
+        "title": "Vacant Buildings",
+        "type": "static",
+        "url": "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview",
+        "portal_page": PORTAL + "108",
+        "department": "Building Commissioner",
+    },
+}
+
+
+# ---------------------------------------------------------------------------
+# MSD combined-sewer-overflow area — not a city-portal dataset at all. The
+# Metropolitan St. Louis Sewer District (MSD) is not a City of St. Louis
+# department, and this layer is not on stlouis-mo.gov/data: it is Missouri
+# Department of Natural Resources' own statewide "CSO_Areas" ArcGIS service,
+# which carries the combined-sewer-system extent for the five Missouri
+# authorities that operate one (MSD, plus Macon, Kansas City, St. Joseph).
+# `type` stays "arcgis" so fetch.py/assemble.py's existing ArcGIS path
+# extracts it exactly like any city service (same `portolan extract arcgis
+# --raw` call, verified against this host 2026-12-12); `external: True`
+# tells write_metadata.py/finalize_stac.py to attribute Missouri DNR/MSD
+# instead of "City of St. Louis", the same way the Overture/census/GTFS
+# families are marked not-city-data. `assemble.py` keeps only the
+# "Metropolitan St. Louis Sewer District" feature (the LRA='YES' filtering
+# pattern, applied to CA_NAME) — the service's other four jurisdictions
+# are out of scope for this catalog. Service CRS is NAD83 UTM 15N
+# (EPSG:26915); `to_4326` reprojects it like any other ArcGIS extract.
+# Nothing is clipped to the city line: MSD's combined-sewer area is larger
+# than St. Louis city (it reaches into inner St. Louis County), the same
+# "don't clip a regional agency's own extent" rule as transit-stops/routes.
+# ---------------------------------------------------------------------------
+
+MSD_CSO_SOURCE = "https://gis.dnr.mo.gov/host/rest/services/waste/CSO_Areas/MapServer"
+
+SOURCES["msd-cso-areas"] = {
+    "title": "MSD Combined Sewer Overflow Areas",
+    "type": "arcgis",
+    "service": MSD_CSO_SOURCE,
+    "layers": None,
+    # No portal/dataset page exists for this layer — the service itself,
+    # exactly the convention already used for floodplain/zip-codes/
+    # historic-landmarks, whose portal_page is also their own ArcGIS
+    # service URL.
+    "portal_page": MSD_CSO_SOURCE,
+    "department": "Metropolitan St. Louis Sewer District",
+    "external": True,
+    "producer": "Missouri Department of Natural Resources",
+    "producer_url": "https://dnr.mo.gov/",
+    "attribution": ("Missouri Department of Natural Resources, Missouri "
+                    "Office of Geospatial Information; feature selected: "
+                    "Metropolitan St. Louis Sewer District"),
+    "license_url": MSD_CSO_SOURCE,
 }
 
 
@@ -975,6 +1078,27 @@ SOURCE_FILES = {
          "url": f"{SF_STATIC}/HEALTH/ANIMAL-CONTROL/ANIMAL_BITES.csv",
          "title": "Animal bites (CSV)"},
     ],
+    "building-inspections": [
+        {"key": "source", "primary": True,
+         "url": 'https://www.stlcitypermits.com/API/HCES/GetExistingStructureInspections',
+         "title": "Building inspections — existing structures, rolling "
+                  "~30-day window (JSON, live feed; the portal lists no "
+                  "historical bulk download for this dataset)"},
+    ],
+    "housing-conservation-inspections": [
+        {"key": "source", "primary": True,
+         "url": 'https://www.stlcitypermits.com/API/HCES/GetHousingConservationInspections',
+         "title": "Housing conservation inspections, rolling ~30-day "
+                  "window (JSON, live feed; the portal lists no "
+                  "historical bulk download for this dataset)"},
+    ],
+    "vacant-buildings": [
+        {"key": "source", "primary": True,
+         "url": 'https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview',
+         "title": "Vacant buildings — per-parcel overview counts (JSON, "
+                  "live feed; GetAllVacantBuildings, the portal's other "
+                  "listed distribution, timed out on every attempt)"},
+    ],
     # Not a city file, but the same rule applies: the agency's own GTFS
     # archive is directly downloadable, so it is published as a `source`
     # asset pointing at metrostlouis.org and this mirror never becomes the
@@ -1015,6 +1139,9 @@ SOURCE_MEDIA_TYPES = {
 # to octet-stream.
 SOURCE_MEDIA_TYPE_OVERRIDES = {
     'https://www.stlcitypermits.com/API/Demolition/GetDemolitionPermits': 'application/json',
+    'https://www.stlcitypermits.com/API/HCES/GetExistingStructureInspections': 'application/json',
+    'https://www.stlcitypermits.com/API/HCES/GetHousingConservationInspections': 'application/json',
+    'https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview': 'application/json',
 }
 
 
@@ -1052,7 +1179,8 @@ GROUPS = {
     "urban-development-and-planning": [
         "parcels", "parcels-history", "city-blocks", "zoning", "land-use",
         "neighborhoods", "historic-districts", "historic-landmarks",
-        "port-authority-district", "vacancy-composite", "city-boundary",
+        "port-authority-district", "vacancy-composite", "vacant-buildings",
+        "city-boundary",
         "overture-buildings", "overture-addresses", "overture-land-use"],
     "government": [
         "wards", "wards-2010", "election-precincts", "polling-places",
@@ -1061,7 +1189,8 @@ GROUPS = {
     "housing": [
         "lra-property", "property-sales", "market-value-analysis",
         "electrical-permits", "mechanical-permits", "plumbing-permits",
-        "occupancy-permits", "demolition-permits", "building-permits"],
+        "occupancy-permits", "demolition-permits", "building-permits",
+        "building-inspections", "housing-conservation-inspections"],
     "business-and-industry": [
         "tif-districts", "opportunity-zones", "special-business-districts",
         "tax-abated-parcels", "business-licenses", "tax-sales",
@@ -1075,6 +1204,7 @@ GROUPS = {
         "tornado-damage-2025"],
     "environment": [
         "floodplain", "flood-controls", "city-trees", "forest-park-trees",
+        "msd-cso-areas",
         "overture-land", "overture-land-cover", "overture-water"],
     "leisure-and-culture": ["parks"],
     "health": ["animal-bites", "lead-service-lines"],

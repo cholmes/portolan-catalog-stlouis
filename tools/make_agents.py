@@ -393,6 +393,169 @@ NOTES = {
         "quirks": "NWS Damage Assessment Toolkit record of the May 16, 2025 "
                   "EF-3 tornado: one damage-path polygon plus 286 surveyed "
                   "points (source_layer distinguishes them)."},
+    "building-inspections": {
+        "fields": {
+            "ProjectHandle": "parcel handle — joins to parcels.HANDLE",
+            "InspectionType": "'ES - Complaint' dominates (1,127 of 1,277); "
+                              "'ES - 5-16-25 Tornado' (74) flags the "
+                              "post-tornado inspection sweep",
+            "CurrentResult": "status in the city's permit-tracking system, "
+                             "e.g. Violation Letter, Structural "
+                             "Condemnation, Notice to Secure, Abated",
+            "ProjectX": "ESRI:102696 (MO State Plane East, feet) — not "
+                       "reprojected; join ProjectHandle to map this data",
+            "ProjectY": "ESRI:102696 (MO State Plane East, feet) — not "
+                       "reprojected; join ProjectHandle to map this data",
+        },
+        "quirks": "Unlike demolition-permits/building-permits, this "
+                  "dataset has a working row-level API "
+                  "(GetExistingStructureInspections), but every query "
+                  "parameter tried was ignored: it is a rolling ~30-day "
+                  "snapshot of complaint-based inspections (observed "
+                  "2026-11-11 to 2026-12-11), not a historical archive — "
+                  "same caveat as demolition-permits. 1,277 of 1,277 rows' "
+                  "ProjectHandle join to parcels.HANDLE.",
+        "joins": "ProjectHandle = parcels.HANDLE (parcel handle).",
+        "example": (
+            "-- The May 16, 2025 EF-3 tornado's inspection sweep, by\n"
+            "-- neighborhood (dedupe parcels first: a HANDLE can repeat\n"
+            "-- across condo/sub-account rows, which would otherwise fan\n"
+            "-- out the join).\n"
+            "-- Verified 2026-12-12: Academy 34, Greater Ville 10,\n"
+            "-- Fountain Park 9, O'Fallon 6 — the tornado's own path.\n"
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "WITH p AS (\n"
+            "  SELECT HANDLE, any_value(NBRHD) AS NBRHD\n"
+            f"  FROM '{BASE}/urban-development-and-planning/parcels/parcels.parquet'\n"
+            "  GROUP BY HANDLE)\n"
+            "SELECT n.NHD_NAME, count(*) AS n_tornado_inspections\n"
+            f"FROM '{BASE}/housing/building-inspections/building-inspections.parquet' t\n"
+            "JOIN p ON t.ProjectHandle = p.HANDLE\n"
+            f"JOIN '{BASE}/urban-development-and-planning/neighborhoods/neighborhoods.parquet' n\n"
+            "  ON p.NBRHD = n.NHD_NUM\n"
+            "WHERE t.InspectionType = 'ES - 5-16-25 Tornado'\n"
+            "GROUP BY 1 ORDER BY 2 DESC LIMIT 8;"),
+    },
+    "housing-conservation-inspections": {
+        "fields": {
+            "ProjectHandle": "parcel handle — joins to parcels.HANDLE",
+            "InspectionType": "always 'Housing Conservation' in this feed",
+            "CurrentResult": "status, e.g. Certificate Issued, Certificate "
+                             "Denial Letter - Major Violations, No Entry",
+        },
+        "quirks": "Same API family and live-snapshot caveat as "
+                  "building-inspections: GetHousingConservationInspections "
+                  "ignores every query parameter and returns a rolling "
+                  "~30-day window (observed 2026-11-11 to 2026-12-12), not "
+                  "a historical archive. This is genuinely row-level data "
+                  "— more than parcels.HouseConsDist, which only says "
+                  "whether a parcel sits in a housing conservation "
+                  "district, not whether or when it was inspected. 1,407 "
+                  "of 1,413 rows' ProjectHandle join to parcels.HANDLE.",
+        "joins": "ProjectHandle = parcels.HANDLE (parcel handle).",
+        "example": (
+            "-- Inspection volume and certificate-denial rate by\n"
+            "-- neighborhood (parcels deduped first — see\n"
+            "-- building-inspections' AGENTS.md for why).\n"
+            "-- Verified 2026-12-12: Central West End leads at 152\n"
+            "-- inspections; Dutchtown and Tower Grove South carry the\n"
+            "-- highest denial counts (13, 12).\n"
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "WITH p AS (\n"
+            "  SELECT HANDLE, any_value(NBRHD) AS NBRHD\n"
+            f"  FROM '{BASE}/urban-development-and-planning/parcels/parcels.parquet'\n"
+            "  GROUP BY HANDLE)\n"
+            "SELECT n.NHD_NAME, count(*) AS n_inspections,\n"
+            "       count(*) FILTER (t.CurrentResult LIKE 'Certificate Denial%') AS n_denials\n"
+            f"FROM '{BASE}/housing/housing-conservation-inspections/housing-conservation-inspections.parquet' t\n"
+            "JOIN p ON t.ProjectHandle = p.HANDLE\n"
+            f"JOIN '{BASE}/urban-development-and-planning/neighborhoods/neighborhoods.parquet' n\n"
+            "  ON p.NBRHD = n.NHD_NUM\n"
+            "GROUP BY 1 ORDER BY 2 DESC LIMIT 8;"),
+    },
+    "vacant-buildings": {
+        "fields": {
+            "ParcelHandle": "parcel handle — joins to parcels.HANDLE; the "
+                            "source API's dictionary key, promoted to a "
+                            "column here",
+            "mo": "undocumented by the source; inferred (0-366 observed) "
+                 "to be months on the vacant-building list",
+            "vmin": "undocumented; inferred (0-37 observed) to be minor "
+                   "violations",
+            "vmaj": "undocumented; inferred (0-54 observed) to be major "
+                   "violations",
+            "csb": "undocumented; inferred (0-4 observed) to be a CSB "
+                  "complaint count, not a yes/no flag",
+            "unpd": "undocumented; inferred ($0-$9,450 observed, 2,415 of "
+                   "9,162 nonzero) to be unpaid registration fees/fines",
+        },
+        "quirks": "The only working distribution for this dataset "
+                  "(GetAllVacantBuildings) timed out on every attempt; "
+                  "this collection mirrors GetVacantBuildingOverview "
+                  "instead, a JSON object keyed by parcel handle rather "
+                  "than an array of rows — each key was promoted to a "
+                  "ParcelHandle column. Unlike the inspection feeds above, "
+                  "this is NOT a rolling date window: it is the Building "
+                  "Division's current per-parcel registry, 9,162 parcels "
+                  "as of this sync, with no historical versioning. 9,113 "
+                  "of 9,162 rows' ParcelHandle join to parcels.HANDLE.",
+        "joins": "ParcelHandle = parcels.HANDLE (parcel handle).",
+        "example": (
+            "-- Unpaid fees and major violations by neighborhood\n"
+            "-- (parcels deduped first — see building-inspections'\n"
+            "-- AGENTS.md for why).\n"
+            "-- Verified 2026-12-12: Jeff Vanderlou leads at $594,150\n"
+            "-- unpaid across 355 vacant parcels; O'Fallon, Greater\n"
+            "-- Ville, Wells Goodfellow, and Penrose follow — all\n"
+            "-- North St. Louis.\n"
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "WITH p AS (\n"
+            "  SELECT HANDLE, any_value(NBRHD) AS NBRHD\n"
+            f"  FROM '{BASE}/urban-development-and-planning/parcels/parcels.parquet'\n"
+            "  GROUP BY HANDLE)\n"
+            "SELECT n.NHD_NAME, count(*) AS n_vacant,\n"
+            "       sum(t.unpd) AS total_unpaid, sum(t.vmaj) AS total_major_violations\n"
+            f"FROM '{BASE}/urban-development-and-planning/vacant-buildings/vacant-buildings.parquet' t\n"
+            "JOIN p ON t.ParcelHandle = p.HANDLE\n"
+            f"JOIN '{BASE}/urban-development-and-planning/neighborhoods/neighborhoods.parquet' n\n"
+            "  ON p.NBRHD = n.NHD_NUM\n"
+            "GROUP BY 1 ORDER BY 3 DESC LIMIT 8;"),
+    },
+    "msd-cso-areas": {
+        "fields": {
+            "CA_NAME": "always 'Metropolitan St. Louis Sewer District' in "
+                       "this collection — the service's other four "
+                       "jurisdictions were filtered out before publishing",
+            "SHAPE_Area": "polygon area in square meters, as the service "
+                         "computes it (EPSG:26915)",
+        },
+        "quirks": "Missouri DNR's statewide service, not a city dataset "
+                  "(see the description) — one polygon kept from its five. "
+                  "99.3% of St. Louis city's area (170.3 of 171.6 km²) "
+                  "falls inside this MSD combined-sewer extent, which is "
+                  "itself larger than the city (226.4 km²) — it reaches "
+                  "into inner St. Louis County, and nothing here is "
+                  "clipped to the city line.",
+        "joins": "Spatial only — no shared key with city layers. "
+                 "ST_Intersects/ST_Within against parcels or neighborhoods "
+                 "flags which fall inside the combined-sewer area.",
+        "example": (
+            "-- Share of the city's own area inside the MSD combined-sewer\n"
+            "-- extent, computed in EPSG:26915 (meters).\n"
+            "-- Verified 2026-12-12: 99.3% (170.3 of 171.6 km2); the CSO\n"
+            "-- area itself is 226.4 km2, larger than the city.\n"
+            "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
+            "WITH city AS (\n"
+            "  SELECT ST_Transform(geometry, 'OGC:CRS84', 'EPSG:26915', always_xy := true) g\n"
+            f"  FROM '{BASE}/urban-development-and-planning/city-boundary/city-boundary.parquet'),\n"
+            "cso AS (\n"
+            "  SELECT ST_Transform(geometry, 'OGC:CRS84', 'EPSG:26915', always_xy := true) g\n"
+            f"  FROM '{BASE}/environment/msd-cso-areas/msd-cso-areas.parquet')\n"
+            "SELECT round(ST_Area((SELECT g FROM city)) / 1e6, 1) AS city_km2,\n"
+            "       round(ST_Area((SELECT g FROM cso)) / 1e6, 1) AS cso_km2,\n"
+            "       round(100.0 * ST_Area(ST_Intersection((SELECT g FROM city), (SELECT g FROM cso)))\n"
+            "             / ST_Area((SELECT g FROM city)), 1) AS pct_city_in_cso;"),
+    },
 }
 
 # Overture collections share most quirks; per-collection extras below.
@@ -980,6 +1143,24 @@ def collection_agents(coll_id: str) -> str:
                 f"St. Louis data; St. Louis extract by this mirror. Source: "
                 f"{census_source_url(src['dataset'])}. License: "
                 f"{src['license']} ({src['license_url']}). "
+                f"Synced {coll.get('updated', '')}.", ""]
+        return "\n".join(out)
+    if src.get("external"):
+        # msd-cso-areas: not a City of St. Louis dataset or portal page —
+        # same reasoning as the overture/gtfs/census branches above.
+        out += ["## Links", "",
+                f"- [View on the data browser]({BROWSER}/#/{rel}/collection.json) "
+                "— map, styles, legends, downloads",
+                f"- [Browse on Source Cooperative]({BROWSE}/{rel}/) — rendered "
+                "README and file listing",
+                f"- [Source ArcGIS service]({src['service']}) — Missouri "
+                "DNR's statewide CSO_Areas layer; this layer has no portal "
+                "dataset page",
+                "", "## Provenance", "",
+                f"Mirror of one feature from [{src['title']}]({src['service']}), "
+                f"published by {src['producer']} — **not** City of "
+                f"St. Louis data. Source: {src['service']}. No explicit "
+                "license is published — see the source service. "
                 f"Synced {coll.get('updated', '')}.", ""]
         return "\n".join(out)
     out += ["## Links", "",

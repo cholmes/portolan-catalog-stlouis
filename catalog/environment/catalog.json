@@ -63,6 +63,12 @@
     },
     {
       "rel": "child",
+      "href": "./msd-cso-areas/collection.json",
+      "type": "application/json",
+      "title": "MSD Combined Sewer Overflow Areas"
+    },
+    {
+      "rel": "child",
       "href": "./overture-land/collection.json",
       "type": "application/json",
       "title": "Overture Land"
@@ -80,5 +86,5 @@
       "title": "Overture Water"
     }
   ],
-  "updated": "2026-12-09T09:57:53+00:00"
+  "updated": "2026-12-12T13:47:30+00:00"
 }

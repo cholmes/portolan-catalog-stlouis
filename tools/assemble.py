@@ -324,6 +324,49 @@ def assemble(coll_id: str) -> dict:
         return {"rows": int(n), "tabular": True,
                 "source_file": "stlcitypermits.com live API (JSON)"}
 
+    # Building inspections / housing conservation inspections: same shape as
+    # demolition-permits above — one JSON array from the live stlcitypermits
+    # API, straight to tabular parquet. Both are rolling ~30-day snapshots
+    # (see sources.py); the join to parcels (ProjectHandle -> HANDLE) is what
+    # gives them a map layer (tools/make_joined_pmtiles.py).
+    if coll_id in ("building-inspections", "housing-conservation-inspections"):
+        data = STAGING / coll_id / "data"
+        raw = data / src_def["url"].rsplit("/", 1)[-1]
+        run(["duckdb", "-c",
+             f"COPY (SELECT * FROM read_json_auto('{raw}')) TO '{out}' "
+             "(FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20000)"])
+        n = subprocess.run(
+            ["duckdb", "-noheader", "-list", "-c", f"SELECT count(*) FROM '{out}'"],
+            capture_output=True, text=True).stdout.strip()
+        return {"rows": int(n), "tabular": True,
+                "source_file": "stlcitypermits.com live API (JSON)"}
+
+    # Vacant buildings: the only working distribution, GetVacantBuildingOverview,
+    # answers a JSON *object* keyed by parcel handle (not an array of rows like
+    # every other stlcitypermits feed here) — {"<handle>": {mo, vmin, vmaj,
+    # csb, unpd}, ...}. Promote each key to a ParcelHandle column before
+    # writing rows, so the result is an ordinary table the rest of the
+    # pipeline can treat like any other (joins to parcels on ParcelHandle ->
+    # HANDLE, tools/make_joined_pmtiles.py).
+    if coll_id == "vacant-buildings":
+        import json as _json
+        data = STAGING / coll_id / "data"
+        raw = data / src_def["url"].rsplit("/", 1)[-1]
+        obj = _json.loads(raw.read_text())
+        jl = data / "vacant-buildings-rows.jsonl"
+        with open(jl, "w") as f:
+            for handle, rec in obj.items():
+                f.write(_json.dumps({"ParcelHandle": handle, **rec}) + "\n")
+        run(["duckdb", "-c",
+             f"COPY (SELECT * FROM read_json_auto('{jl}')) TO '{out}' "
+             "(FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20000)"])
+        n = subprocess.run(
+            ["duckdb", "-noheader", "-list", "-c", f"SELECT count(*) FROM '{out}'"],
+            capture_output=True, text=True).stdout.strip()
+        return {"rows": int(n), "tabular": True,
+                "source_file": "stlcitypermits.com live API (JSON object "
+                               "keyed by parcel handle, promoted to rows)"}
+
     # Building permits: the portal has no bulk file or API at all for this
     # dataset (see sources.py) — the fetch step scraped the portal's own
     # "by neighborhood" dashboard table into a clean CSV. One row per
@@ -605,6 +648,19 @@ def assemble(coll_id: str) -> dict:
              "INSTALL spatial; LOAD spatial; "
              f"COPY (SELECT * FROM '{src}' WHERE LRA = 'YES') TO '{filtered}' "
              "(FORMAT PARQUET, COMPRESSION ZSTD)"])
+        src = filtered
+
+    # Missouri DNR's CSO_Areas service carries five statewide jurisdictions'
+    # combined-sewer extents (MSD, Macon, Kansas City, St. Joseph...); this
+    # catalog only mirrors the one relevant to St. Louis. Same filter-before-
+    # conversion pattern as lra-property above, keyed on CA_NAME instead.
+    if coll_id == "msd-cso-areas":
+        filtered = src.parent / "msd_cso_filtered.parquet"
+        run(["duckdb", "-c",
+             "INSTALL spatial; LOAD spatial; "
+             f"COPY (SELECT * FROM '{src}' "
+             "WHERE CA_NAME = 'Metropolitan St. Louis Sewer District') "
+             f"TO '{filtered}' (FORMAT PARQUET, COMPRESSION ZSTD)"])
         src = filtered
 
     if is_tabular:
