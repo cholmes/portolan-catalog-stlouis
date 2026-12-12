@@ -307,6 +307,39 @@ def assemble(coll_id: str) -> dict:
         return {"rows": int(n), "tabular": True,
                 "source_file": f"{len(list(norm.glob('*.csv')))} yearly CSVs merged"}
 
+    # Demolition permits: the city publishes no bulk file for this dataset,
+    # only the live stlcitypermits.com feed (a ~30-day snapshot of
+    # pending/recent applications — see sources.py). One JSON array, straight
+    # to tabular parquet; the join to parcels (ProjectHandle -> HANDLE) is
+    # what gives it a map layer (tools/make_joined_pmtiles.py).
+    if coll_id == "demolition-permits":
+        data = STAGING / coll_id / "data"
+        raw = data / src_def["url"].rsplit("/", 1)[-1]
+        run(["duckdb", "-c",
+             f"COPY (SELECT * FROM read_json_auto('{raw}')) TO '{out}' "
+             "(FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20000)"])
+        n = subprocess.run(
+            ["duckdb", "-noheader", "-list", "-c", f"SELECT count(*) FROM '{out}'"],
+            capture_output=True, text=True).stdout.strip()
+        return {"rows": int(n), "tabular": True,
+                "source_file": "stlcitypermits.com live API (JSON)"}
+
+    # Building permits: the portal has no bulk file or API at all for this
+    # dataset (see sources.py) — the fetch step scraped the portal's own
+    # "by neighborhood" dashboard table into a clean CSV. One row per
+    # neighborhood, already aggregated by the city; tabular parquet as-is.
+    if coll_id == "building-permits":
+        data = STAGING / coll_id / "data"
+        csv = data / "building-permits-by-neighborhood.csv"
+        run(["duckdb", "-c",
+             f"COPY (SELECT * FROM read_csv('{csv}', header=true)) TO '{out}' "
+             "(FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20000)"])
+        n = subprocess.run(
+            ["duckdb", "-noheader", "-list", "-c", f"SELECT count(*) FROM '{out}'"],
+            capture_output=True, text=True).stdout.strip()
+        return {"rows": int(n), "tabular": True,
+                "source_file": str(csv.relative_to(ROOT))}
+
     # Animal bites carry Web-Mercator SRX/SRY like the 311 data — promote to
     # points, nulling coordinates outside the buffered city boundary.
     if coll_id == "animal-bites":

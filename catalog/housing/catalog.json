@@ -78,7 +78,19 @@
       "href": "./occupancy-permits/collection.json",
       "type": "application/json",
       "title": "Occupancy Permits"
+    },
+    {
+      "rel": "child",
+      "href": "./demolition-permits/collection.json",
+      "type": "application/json",
+      "title": "Demolition Permits"
+    },
+    {
+      "rel": "child",
+      "href": "./building-permits/collection.json",
+      "type": "application/json",
+      "title": "Building Permits"
     }
   ],
-  "updated": "2026-12-09T12:51:55+00:00"
+  "updated": "2026-12-12T12:41:33+00:00"
 }

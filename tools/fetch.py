@@ -184,9 +184,50 @@ def fetch_crime(coll_id: str, src: dict) -> dict:
     return info
 
 
+def fetch_building_permits_dashboard(coll_id: str, src: dict) -> dict:
+    """Scrape the portal's own "by neighborhood" building-permits dashboard.
+
+    Building Permits (portal id 1) has no zip/CSV and no API — every
+    distribution on its dataset page is an interactive HTML dashboard (see
+    the comment in sources.py). This pulls the richest one: one row per
+    neighborhood with the city's own pre-aggregated total number, total
+    value, and average days-to-issue for 2021-2026, the page's default
+    range. Same technique as `fetch_crime`'s index scrape — read the page
+    the portal actually serves and take its own table verbatim.
+    """
+    import re
+    data_dir = STAGING / coll_id / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    page = urllib.request.urlopen(src["url"], timeout=120).read().decode("utf8", "ignore")
+    start = page.find('id="dataTable"')
+    if start < 0:
+        return {"status": "failed", "error": "no #dataTable section on the dashboard page"}
+    table = page[start:start + 80000]
+    rows = re.findall(
+        r'<tr>\s*<td>\s*(.*?)\s*</td>\s*<td class="text-right">\s*(.*?)\s*'
+        r'</td>\s*<td class="text-right">\s*(.*?)\s*</td>\s*'
+        r'<td class="text-right">\s*(.*?)\s*</td>\s*</tr>',
+        table, re.S)
+    if not rows:
+        return {"status": "failed", "error": "dashboard table had no matching rows"}
+    out_csv = data_dir / "building-permits-by-neighborhood.csv"
+    with open(out_csv, "w") as f:
+        f.write("Neighborhood,TotalNumber,TotalValue,AvgDaysToIssue\n")
+        for nbhd, num, val, days in rows:
+            nbhd = nbhd.strip().replace('"', '""')
+            num = num.strip().replace(",", "")
+            val = val.strip().lstrip("$").replace(",", "")
+            days = days.strip()
+            f.write(f'"{nbhd}",{num},{val},{days}\n')
+    return {"status": "ok", "rows": len(rows), "file": out_csv.name,
+            "sha256": sha256(out_csv), "bytes": out_csv.stat().st_size}
+
+
 def fetch_static(coll_id: str, src: dict) -> dict:
     if src.get("crime_scrape"):
         return fetch_crime(coll_id, src)
+    if src.get("dashboard_scrape"):
+        return fetch_building_permits_dashboard(coll_id, src)
     if src.get("urls"):
         data_dir = STAGING / coll_id / "data"
         data_dir.mkdir(parents=True, exist_ok=True)

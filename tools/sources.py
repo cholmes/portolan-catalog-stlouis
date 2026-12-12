@@ -322,6 +322,44 @@ SOURCES = {
         "portal_page": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=53",
         "department": 'Building Commissioner',
     },
+    # Demolition Permits (portal id 24) publishes no zip/CSV like its sibling
+    # permit families — its only machine-readable distribution is this live
+    # feed behind the city's permit-status site, which the dataset page
+    # itself lists as "API/Web Service". Verified: GetDemolitionPermits
+    # ignores every query parameter tried (?all, ?days, ?StartDate...) and
+    # always answers the same ~24-row set of currently pending/recent
+    # applications — it is the "last 30 days" queue, not a historical
+    # archive. There is no endpoint for full history; the portal's own
+    # years/neighborhoods/30-days dashboards are pre-aggregated charts with
+    # no row-level download either.
+    "demolition-permits": {
+        "title": 'Demolition Permits',
+        "type": "static",
+        "url": 'https://www.stlcitypermits.com/API/Demolition/GetDemolitionPermits',
+        "live_snapshot": True,
+        "portal_page": PORTAL + "24",
+        "department": 'Building Commissioner',
+    },
+    # Building Permits (portal id 1) is the one dataset on the portal with
+    # *no* machine-readable distribution at all: its 5 listed distributions
+    # are all format "Website" (dashboards), confirmed by fetching the
+    # dataset page directly — no zip, no CSV, no API/Web Service entry, and
+    # GetBuildingPermits/GetPermits-style guesses against
+    # stlcitypermits.com all 404. The richest real thing the city publishes
+    # is its own "Building Permits By Neighborhood" dashboard table: one row
+    # per neighborhood with the city's own pre-aggregated total number,
+    # total value, and average days-to-issue for 2021-2026 (the page's
+    # default range). That table — scraped verbatim, same technique as the
+    # `crime` collection's SLMPD index scrape — is what this collection
+    # mirrors; there is no row-level permit data to ship.
+    "building-permits": {
+        "title": 'Building Permits',
+        "type": "static",
+        "url": 'https://www.stlouis-mo.gov/data/dashboards/building-permits/neighborhoods.cfm',
+        "dashboard_scrape": True,
+        "portal_page": PORTAL + "1",
+        "department": 'Building Commissioner',
+    },
     "street-permits": {
         "title": 'Street Permits',
         "type": "static",
@@ -884,6 +922,21 @@ SOURCE_FILES = {
         {"key": "source", "primary": True, "url": f"{SF_FILES}/plumbing-permits.zip",
          "title": "Plumbing permits (zipped CSV)"},
     ],
+    "demolition-permits": [
+        {"key": "source", "primary": True,
+         "url": 'https://www.stlcitypermits.com/API/Demolition/GetDemolitionPermits',
+         "title": "Demolition permits — current/pending applications "
+                  "(JSON, live feed; the portal lists no historical bulk "
+                  "download for this dataset)"},
+    ],
+    # Building Permits: deliberately NOT in SOURCE_FILES (no `source`
+    # asset) — verified 2026-12-12 that the dashboard page itself is not
+    # byte-stable across requests (a per-request CSRF token and a "page
+    # generated" timestamp are embedded in the HTML even though the data
+    # table is unchanged), so a pinned file:checksum on it would never
+    # validate on the next sync. Same reasoning as rule 3's live-ArcGIS-
+    # service case: this is a live rendering, not a downloadable file, so
+    # it gets a `rel: via` link instead (added in finalize_stac.py).
     "occupancy-permits": [
         {"key": "source", "primary": True, "url": f"{SF_FILES}/occupancy-permits.zip",
          "title": "Occupancy permits (zipped CSV)"},
@@ -929,10 +982,20 @@ SOURCE_MEDIA_TYPES = {
     ".geojson": "application/geo+json",
     ".json": "application/json",
     ".csv": "text/csv",
+    ".cfm": "text/html",
+}
+
+# A couple of source URLs carry no file extension to sniff (an API endpoint
+# with a plain path) — call those out explicitly rather than falling through
+# to octet-stream.
+SOURCE_MEDIA_TYPE_OVERRIDES = {
+    'https://www.stlcitypermits.com/API/Demolition/GetDemolitionPermits': 'application/json',
 }
 
 
 def source_media_type(url: str) -> str:
+    if url in SOURCE_MEDIA_TYPE_OVERRIDES:
+        return SOURCE_MEDIA_TYPE_OVERRIDES[url]
     for ext, mt in SOURCE_MEDIA_TYPES.items():
         if url.lower().split("?")[0].endswith(ext):
             return mt
@@ -973,7 +1036,7 @@ GROUPS = {
     "housing": [
         "lra-property", "property-sales", "market-value-analysis",
         "electrical-permits", "mechanical-permits", "plumbing-permits",
-        "occupancy-permits"],
+        "occupancy-permits", "demolition-permits", "building-permits"],
     "business-and-industry": [
         "tif-districts", "opportunity-zones", "special-business-districts",
         "tax-abated-parcels", "business-licenses", "tax-sales",

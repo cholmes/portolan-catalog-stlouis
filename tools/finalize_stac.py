@@ -294,6 +294,17 @@ def build_tabular(cid: str) -> None:
         dates = duck(f"SELECT min(BillYear)::VARCHAR || '-01-01 00:00:00' a, "
                      f"max(BillYear)::VARCHAR || '-12-31 23:59:59' b "
                      f"FROM '{pq}' WHERE BillYear > 0")
+    elif cid == "demolition-permits":
+        # Live stlcitypermits.com snapshot: CurrentResultDate is the only
+        # date column and it covers the span of this sync's pull, not a
+        # fixed historical range (see AGENTS.md).
+        dates = duck(f"SELECT min(CurrentResultDate)::VARCHAR || ' 00:00:00' a, "
+                     f"max(CurrentResultDate)::VARCHAR || ' 00:00:00' b "
+                     f"FROM '{pq}' WHERE CurrentResultDate IS NOT NULL")
+    elif cid == "building-permits":
+        # Scraped from the portal's own dashboard, whose default range is
+        # 2021-2026 — there is no per-row date to derive this from.
+        dates = [{"a": "2021-01-01 00:00:00", "b": "2026-12-31 23:59:59"}]
     n = duck(f"SELECT count(*) c FROM '{pq}'")[0]["c"]
     # The joined GeoParquet defines the collection's real footprint; fall
     # back to the city bbox when no join exists (rashid PTL-DAT-005).
@@ -477,6 +488,13 @@ def finalize_collection(coll_id: str) -> None:
     if src["type"] == "arcgis" and src["service"] != src["portal_page"]:
         ensure_link(links, "via", src["service"], "text/html",
                     "Source ArcGIS service")
+    if src.get("dashboard_scrape"):
+        # Not a downloadable file (see sources.py) — the dashboard page
+        # itself is the real origin of this collection's data, and it is
+        # not byte-stable enough to carry a `source` asset's checksum.
+        ensure_link(links, "via", src["url"], "text/html",
+                    "Building Permits By Neighborhood — the city's own "
+                    "dashboard table this collection mirrors verbatim")
     if src.get("crime_scrape"):
         # The real origin is SLMPD's own index, not the portal page that
         # points at it; without this the published record names neither.

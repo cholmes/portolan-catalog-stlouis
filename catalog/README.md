@@ -2,7 +2,7 @@
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![city-government](https://img.shields.io/badge/city--government-blue) ![parcels](https://img.shields.io/badge/parcels-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![cloud-native](https://img.shields.io/badge/cloud--native-blue) ![geoparquet](https://img.shields.io/badge/geoparquet-blue) ![stac](https://img.shields.io/badge/stac-blue) ![pmtiles](https://img.shields.io/badge/pmtiles-blue)
 
-Cloud-native mirror of 51 datasets from the
+Cloud-native mirror of 53 datasets from the
 [City of St. Louis open data portal](https://www.stlouis-mo.gov/data/),
 the city's public ArcGIS servers, and its
 [ArcGIS Online organization](https://stlcity.maps.arcgis.com/): about 6.6
@@ -31,7 +31,7 @@ official city service.
 
 - [Urban Development and Planning](urban-development-and-planning/README.md) — 14 collections
 - [Government](government/README.md) — 10 collections
-- [Housing](housing/README.md) — 7 collections
+- [Housing](housing/README.md) — 9 collections
 - [Business and Industry](business-and-industry/README.md) — 8 collections
 - [Transportation, Infrastructure, and Utilities](transportation-infrastructure-and-utilities/README.md) — 9 collections
 - [Law, Safety, and Justice](law-safety-and-justice/README.md) — 4 collections

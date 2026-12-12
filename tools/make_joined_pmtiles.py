@@ -39,6 +39,31 @@ PERMIT_SELECT = ("t.HANDLE, t.APPTYPE, t.APPDESCRIPTION, "
                  "TRY_CAST(substr(t.ISSUEDATE, 1, 4) AS INT) AS PERMIT_YEAR, "
                  "TRY_CAST(t.ESTPROJECTCOST AS DOUBLE) AS ESTPROJECTCOST")
 
+# Demolition permits carry no ISSUEDATE/ESTPROJECTCOST (it is a live
+# stlcitypermits.com feed, not the per-year CSV the other permit families
+# ship — see sources.py); PERMIT_YEAR is parsed from CurrentResultDate so the
+# same permit_styles() year-stepped legend still applies, even though this
+# feed only ever spans the last ~30 days of activity.
+DEMOLITION_SELECT = (
+    "t.ProjectHandle AS HANDLE, t.PermitID, t.ContractorCompanyName, "
+    "t.ProjectAddress, t.ProjectNeighborhood, t.OwnerName, "
+    "t.CurrentResult, t.CurrentResultDate, "
+    "TRY_CAST(substr(t.CurrentResultDate::VARCHAR, 1, 4) AS INT) AS PERMIT_YEAR, "
+    "t.DemolitionPermitTotalFee")
+
+# The building-permits-by-neighborhood dashboard spells a few neighborhood
+# names differently from the neighborhoods collection's own NHD_NAME
+# (verified against the published collection): plural vs singular, a
+# hyphen, and one dropped "The". Normalizing punctuation/case/space first
+# resolves the rest; "Unknown"/"Unknown City"/"Outside of City" rows are the
+# dashboard's own catch-alls for permits with no mapped neighborhood and are
+# left unmatched on purpose.
+BUILDING_NEIGHBORHOOD_ALIAS = """CASE t.Neighborhood
+    WHEN 'Bellefontaine/Calvary Cemeteries' THEN 'Bellefontaine/Calvary Cemetery'
+    WHEN 'Northampton' THEN 'North Hampton'
+    WHEN 'The Greater Ville' THEN 'Greater Ville'
+    ELSE t.Neighborhood END"""
+
 JOINS = {
     "property-taxes": dict(
         mode="rows", right="parcels", dedupe_key="ParcelId",
@@ -59,6 +84,13 @@ JOINS = {
                              on="t.HANDLE = p.HANDLE", select=PERMIT_SELECT),
     "occupancy-permits": dict(mode="rows", right="parcels", dedupe_key="HANDLE",
                               on="t.HANDLE = p.HANDLE", select=PERMIT_SELECT),
+    "demolition-permits": dict(mode="rows", right="parcels", dedupe_key="HANDLE",
+                               on="t.ProjectHandle = p.HANDLE", select=DEMOLITION_SELECT),
+    "building-permits": dict(
+        mode="rows", right="neighborhoods", dedupe_key="NHD_NAME",
+        on=f"lower(regexp_replace({BUILDING_NEIGHBORHOOD_ALIAS}, '[^a-zA-Z0-9]', '', 'g')) = "
+           f"lower(regexp_replace(p.NHD_NAME, '[^a-zA-Z0-9]', '', 'g'))",
+        select="p.NHD_NAME, t.TotalNumber, t.TotalValue, t.AvgDaysToIssue"),
     "street-permits": dict(
         mode="aggregate", right="neighborhoods",
         on="t.NEIGHBORHOOD = p.NHD_NAME",

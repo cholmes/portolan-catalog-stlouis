@@ -754,6 +754,17 @@
         "size": 3703527,
         "checksum": "122059d9bb14916a3e95f0a20ce8c2a3ae513ad5dc830f36ddd48da1aaaf421e0ad9"
       }
+    ],
+    "demolition-permits": [
+      {
+        "key": "source",
+        "primary": true,
+        "url": "https://www.stlcitypermits.com/API/Demolition/GetDemolitionPermits",
+        "title": "Demolition permits \u2014 current/pending applications (JSON, live feed; the portal lists no historical bulk download for this dataset)",
+        "type": "application/json",
+        "size": 20969,
+        "checksum": "1220eec4125fb341eab0cac7c444014e0558c013561851993dacea4c8a9612c2bd86"
+      }
     ]
   }
 }

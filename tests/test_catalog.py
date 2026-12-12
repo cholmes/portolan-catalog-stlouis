@@ -257,7 +257,7 @@ def check_source_manifest() -> None:
         expected = set()
         if src.get("urls"):
             expected = set(src["urls"])
-        elif src.get("url") and not src.get("crime_scrape"):
+        elif src.get("url") and not src.get("crime_scrape") and not src.get("dashboard_scrape"):
             expected = {src["url"]}
         listed = {e["url"] for e in source_files(cid) if e["primary"]}
         if expected != listed:
@@ -305,8 +305,8 @@ def main() -> int:
             if coll_dir.is_dir() and (coll_dir / "collection.json").exists():
                 n_colls += 1
                 check_collection(coll_dir)
-    if n_colls != 70:
-        err(f"expected 70 collections across groups, got {n_colls}")
+    if n_colls != 72:
+        err(f"expected 72 collections across groups, got {n_colls}")
 
     if errors:
         print(f"FAIL ({len(errors)}):")
