@@ -4,6 +4,8 @@ Demolition permits Mirrored from [the city's open data portal](https://www.stlou
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![demolition](https://img.shields.io/badge/demolition-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.30136138006509, 38.56969786839114, -90.18669817559795, 38.701471820140334]
@@ -65,10 +67,10 @@ Demolition permits Mirrored from [the city's open data portal](https://www.stlou
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./demolition-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/demolition-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

@@ -256,7 +256,7 @@ emit("zoning", "style-boundaries", style(
     [line("zoning", DARK, 0.6)]))
 
 # --------------------------------------------------------------------------
-# city-trees — 134,588 points; condition, size, species, planting sites
+# city-trees — 135,241 points; condition, size, species, planting sites
 # --------------------------------------------------------------------------
 COND = match("CONDITION", {
     "Excellent": "#1a6b1a", "Very Good": "#2e8b2e", "Good": GREEN,
@@ -271,7 +271,7 @@ SPECIES = match("COMMON", {
 
 emit("city-trees", "default", style(
     "city-trees", "Street trees",
-    "All 134,588 tree and planting sites managed by Forestry, sized by zoom.",
+    "All 135,241 tree and planting sites managed by Forestry, sized by zoom.",
     [circle("city-trees", GREEN, zoom_radius(2.5), stroke="#FFFFFF")]),
     default=True)
 emit("city-trees", "style-condition", style(
@@ -288,7 +288,7 @@ emit("city-trees", "style-size", style(
     legend=SIZE_COLOR))
 emit("city-trees", "style-planting-sites", style(
     "city-trees", "Vacant planting sites",
-    "30,935 sites recorded as Vacant (orange) against existing trees "
+    "31,994 sites recorded as Vacant (orange) against existing trees "
     "(green) — where the next street tree could go.",
     [circle("city-trees", PLANT, zoom_radius(2.5))], legend=PLANT))
 emit("city-trees", "style-species", style(

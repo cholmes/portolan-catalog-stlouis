@@ -4,6 +4,8 @@ Data on commercial, industrial, and residential building permits in the City of 
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![building](https://img.shields.io/badge/building-blue) ![permits](https://img.shields.io/badge/permits-blue)
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Spatial Coverage
 
 - **Bounding Box**: [-90.3204988703377, 38.53298868754094, -90.17505144558082, 38.77434508151282]
@@ -37,10 +39,10 @@ Data on commercial, industrial, and residential building permits in the City of 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import pandas as pd
 
-gdf = gpd.read_parquet("./building-permits.parquet")
-print(gdf.head())
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.parquet")
+print(df.head())
 ```
 
 ## STAC Metadata

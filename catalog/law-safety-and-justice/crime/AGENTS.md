@@ -27,13 +27,13 @@ Full schema: `table:columns` in collection.json.
 
 ## Quirks
 
-One row per offense, not per incident — count DISTINCT IncidentNum for incident-level figures, or filter on IncidentTopSRS_UCR for the hierarchy-rule top offense. 6,413 rows have NULL geometry (keep = false): table counts exceed map counts. SLMPD posts one CSV per month; a month's file can carry late-reported incidents from years earlier.
+One row per offense, not per incident — count DISTINCT IncidentNum for incident-level figures, or filter on IncidentTopSRS_UCR for the hierarchy-rule top offense. 6,977 rows have NULL geometry (keep = false): table counts exceed map counts. SLMPD posts one CSV per month; a month's file can carry late-reported incidents from years earlier.
 
 <!-- claim-check
-SELECT 'crime NULL-geometry count no longer 6,413' AS drifted
+SELECT 'crime NULL-geometry count no longer 6,977' AS drifted
 FROM (SELECT count(*) FILTER (geometry IS NULL) AS g
       FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/crime/crime.parquet')
-WHERE g <> 6413;
+WHERE g <> 6977;
 -->
 
 ## Joins

@@ -250,6 +250,26 @@ lives in `catalog/` and is synced 1:1 to
   z12 for crisp block-group edges, so `tools/make_pmtiles.py` re-tiles
   them (it also skips Overture — rule 6 — and carries per-family
   `--attribution`).
+- `leisure-and-culture/parks` upstream is dead (checked 2026-12-12): the
+  ArcGIS FeatureServer this used to extract from
+  (`PARKS/Reservable_Park_Amenities`) no longer has a "Parks" polygon
+  layer — it now serves exactly one layer, a point layer of reservable
+  amenities. A sweep of every service in every maps8/maps9 ArcGIS folder
+  found no renamed replacement. The portal's static `parks.zip` download
+  is reachable but `Last-Modified: 2013-05-30` and a strict subset (116
+  rows vs. the current 117) of what's already published here, so
+  switching to it would be a regression. `tools/sources.py` marks the
+  `parks` entry `"status": "dead"`; `tools/fetch.py` skips it rather than
+  clobbering `staging/parks` with a failed extract, and the catalog stays
+  frozen at its last successful (August 2026) sync. Revisit if the city
+  stands up a new service.
+- `parcels.Zoning` carries a value `'EH'` on 45 parcels that is not one of
+  the `zoning` collection's A-L `LAYER` codes and has no entry in either
+  collection's legend (checked against both `styles/default.json` in
+  `urban-development-and-planning/zoning` and `style-zoning.json` in
+  `urban-development-and-planning/parcels`). No decode found anywhere on
+  the portal; documented as unknown in both collections' AGENTS.md rather
+  than guessed.
 
 ## Environment
 

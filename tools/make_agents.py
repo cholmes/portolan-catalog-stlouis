@@ -40,7 +40,11 @@ NOTES = {
             "FirstYearBuilt": "0 means unknown (28k parcels)",
             "NBRHD": "neighborhood number (joins neighborhoods.NHD_NUM)",
             "WARD": "current ward number",
-            "Zoning": "zoning code on the parcel record",
+            "Zoning": "zoning code on the parcel record — mostly the same "
+                      "A-L letters as the zoning collection's LAYER, but "
+                      "carries an undocumented 'EH' value on 45 parcels "
+                      "that is not one of those letters and has no legend "
+                      "entry anywhere",
         },
         "quirks": "134,362 parcels. Owner addresses and legal descriptions are "
                   "as-recorded by the assessor; casing is inconsistent. Many "
@@ -118,25 +122,31 @@ NOTES = {
                             "default style legend (from the city's renderer)"},
         "quirks": "Parcel-level zoning (126,945 features). Overlay districts "
                   "(CUP/FBD/SUD) live on a separate service layer not mirrored "
-                  "here yet.",
+                  "here yet. The LAYER codes here (A-L) are this collection's "
+                  "own districts, enumerated in the default style legend. A "
+                  "related but different field, parcels.Zoning, carries a "
+                  "value 'EH' on 45 parcels that has no entry in that legend "
+                  "and no known decode — it is not one of this collection's "
+                  "LAYER codes, so it cannot be looked up here; left "
+                  "undocumented rather than guessed.",
         "joins": "Spatial join to parcels, or parcels.Zoning carries a code "
                  "per parcel record.",
     },
     "city-trees": {
         "fields": {
             "COMMON": "common name; the literal value 'Vacant' marks an empty "
-                      "planting site (30,935 of them)",
+                      "planting site (31,994 of them)",
             "DBH": "trunk diameter (inches) at breast height",
             "CONDITION": "Excellent..Dead, Stump; N/A mostly = vacant sites",
             "LOCATION_TYPE": "Easement (street trees), Park, Median",
         },
-        "quirks": "134,588 records = trees AND empty planting sites; filter "
+        "quirks": "135,241 records = trees AND empty planting sites; filter "
                   "COMMON <> 'Vacant' for actual trees.",
         "claim_checks": [
-            f"SELECT 'vacant planting sites no longer 30,935' AS drifted\n"
+            f"SELECT 'vacant planting sites no longer 31,994' AS drifted\n"
             f"FROM (SELECT count(*) FILTER (COMMON = 'Vacant') AS v\n"
             f"      FROM '{BASE}/environment/city-trees/city-trees.parquet')\n"
-            f"WHERE v <> 30935;"],
+            f"WHERE v <> 31994;"],
         "joins": "Address fields (STREET_NUM, STREET) join loosely to parcel "
                  "situs addresses.",
     },
@@ -150,12 +160,18 @@ NOTES = {
             "NEIGHBORHOOD": "neighborhood number (joins neighborhoods.NHD_NUM)",
             "WARD": "ward at time of request",
         },
-        "quirks": "1,477,057 rows; 18,177 have no usable coordinates (geometry "
+        "quirks": "1,518,085 rows; 18,244 have no usable coordinates (geometry "
                   "IS NULL) — they remain in the table, so tabular counts and "
                   "map counts differ. Coordinates were Web-Mercator SRX/SRY in "
                   "the source, reprojected to WGS84; ~500 points falling "
                   "outside the (buffered) city boundary were nulled. Status "
                   "casing varies (CLOSED vs Closed).",
+        "claim_checks": [
+            f"SELECT 'csb-311-requests counts drifted from 1,518,085 rows / "
+            f"18,244 NULL-geometry' AS drifted\n"
+            f"FROM (SELECT count(*) AS n, count(*) FILTER (geometry IS NULL) AS g\n"
+            f"      FROM '{BASE}/government/csb-311-requests/csb-311-requests.parquet')\n"
+            f"WHERE n <> 1518085 OR g <> 18244;"],
         "joins": "PROBADDRESS matches parcel situs addresses (fuzzy); "
                  "NEIGHBORHOOD = neighborhoods.NHD_NUM; WARD = wards.DISTRICT.",
     },
@@ -233,6 +249,20 @@ NOTES = {
     },
     "parks": {"fields": {"TEXT_": "park name", "ACRES": "official acreage",
                          "NEW_CLASS": "park classification"},
+              "quirks": "**Known issue, checked 2026-12-12: upstream is "
+                        "dead.** The ArcGIS layer this was extracted from "
+                        "(PARKS/Reservable_Park_Amenities, layer \"Parks\") "
+                        "no longer exists — that FeatureServer now serves "
+                        "only a point layer of reservable amenities, not "
+                        "park boundaries. A sweep of every maps8/maps9 "
+                        "ArcGIS folder found no renamed replacement. The "
+                        "portal's static download (parks.zip) is reachable "
+                        "but dated 2013-05-30, older and smaller (116 rows) "
+                        "than the extract already published here. With no "
+                        "working upstream, this collection stays frozen at "
+                        "its last successful sync below; see "
+                        "`tools/sources.py` (the `parks` entry's `status`) "
+                        "for the fetch-side handling.",
               "joins": "Spatial: ST_Within against neighborhoods or wards; "
                        "city-trees LOCATION_TYPE = 'Park' points fall "
                        "inside these polygons."},
@@ -253,15 +283,15 @@ NOTES = {
         "quirks": "One row per offense, not per incident — count DISTINCT "
                   "IncidentNum for incident-level figures, or filter on "
                   "IncidentTopSRS_UCR for the hierarchy-rule top offense. "
-                  "6,413 rows have NULL geometry (keep = false): table "
+                  "6,977 rows have NULL geometry (keep = false): table "
                   "counts exceed map counts. SLMPD posts one CSV per "
                   "month; a month's file can carry late-reported incidents "
                   "from years earlier.",
         "claim_checks": [
-            f"SELECT 'crime NULL-geometry count no longer 6,413' AS drifted\n"
+            f"SELECT 'crime NULL-geometry count no longer 6,977' AS drifted\n"
             f"FROM (SELECT count(*) FILTER (geometry IS NULL) AS g\n"
             f"      FROM '{BASE}/law-safety-and-justice/crime/crime.parquet')\n"
-            f"WHERE g <> 6413;"],
+            f"WHERE g <> 6977;"],
         "joins": "NbhdNum = neighborhoods.NHD_NUM; District = "
                  "police-districts.DISTNO; spatial joins to block groups "
                  "power the ambient-population rates in the demographics "
