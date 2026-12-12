@@ -33,6 +33,16 @@ Full schema: `table:columns` in collection.json.
 
 Bi-State Development Agency dba Metro's data, not the city's — see the description. It is derived from Metro's static GTFS feed, so every count here describes the **published schedule**, not service actually operated. The feed carries no `feed_info.txt` and therefore no `feed_version`; the snapshot is identified by the archive's ETag and sha2-256 and by the `calendar.txt` window, which is this collection's temporal extent. Nothing is clipped to the city line: Metro is a bi-state agency and the network runs from Chesterfield Valley, Missouri to Shiloh-Scott, Illinois, so joins against city layers need a spatial filter, not an assumption. `weekday_trips` counts one reference service date (stated in README.md's processing notes) with `calendar_dates.txt` holiday exceptions applied; `trips_total` counts every service day in the feed. One row per (route_id, direction_id) — 122 rows over 63 route records. Metro publishes the MetroLink Blue and Red lines as two route records each, one per schedule period in the feed, so each line appears up to four times and four route-directions have `weekday_trips = 0`. Filter `weekday_trips > 0` for the network in service on the reference date. A GTFS shape approximates the path a vehicle follows; it is not a survey of the right-of-way, so it will not line up exactly with the city's `streets` centerlines.
 
+<!-- claim-check
+SELECT count(*) AS route_directions,
+       count(DISTINCT route_id) AS route_records,
+       count(*) FILTER (weekday_trips = 0) AS off_period
+FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/transit-routes.parquet'
+HAVING count(*) <> 122
+    OR count(DISTINCT route_id) <> 63
+    OR count(*) FILTER (weekday_trips = 0) <> 4;
+-->
+
 ## Joins
 
 `transit-stops` by route_short_name (not unique — prefer a spatial join, or rebuild the exact membership from the feed's trips.txt/stop_times.txt). Spatially: against `streets` for the corridors a route follows, and against `acs-block-groups.pct_commute_transit` to compare supplied service with reported transit commuting.
@@ -40,8 +50,11 @@ Bi-State Development Agency dba Metro's data, not the city's — see the descrip
 ## Example
 
 ```sql
--- Where the network is densest: route-kilometres by
--- neighborhood, weighted by weekday trips
+-- Where the scheduled network is densest: route-kilometres
+-- inside each city neighborhood, counting only the route
+-- records in service on the reference weekday.
+-- Verified 2026-12-12: Central West End 48.4 km, Downtown
+-- West 47.1, Baden 28.3, Midtown 22.7.
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT n.NHD_NAME,
        round(sum(ST_Length(ST_Transform(

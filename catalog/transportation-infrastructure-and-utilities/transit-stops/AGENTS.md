@@ -32,6 +32,14 @@ Full schema: `table:columns` in collection.json.
 
 Bi-State Development Agency dba Metro's data, not the city's — see the description. It is derived from Metro's static GTFS feed, so every count here describes the **published schedule**, not service actually operated. The feed carries no `feed_info.txt` and therefore no `feed_version`; the snapshot is identified by the archive's ETag and sha2-256 and by the `calendar.txt` window, which is this collection's temporal extent. Nothing is clipped to the city line: Metro is a bi-state agency and the network runs from Chesterfield Valley, Missouri to Shiloh-Scott, Illinois, so joins against city layers need a spatial filter, not an assumption. `weekday_trips` counts one reference service date (stated in README.md's processing notes) with `calendar_dates.txt` holiday exceptions applied; `trips_total` counts every service day in the feed. `modes` is only ever `bus` or `rail`: Metro gives MetroLink platforms their own stop ids and publishes no `parent_station`, so a station and the bus stops outside it are separate rows — counting rail and bus stops as distinct places is correct here, but treating them as distinct *locations* is not.
 
+<!-- claim-check
+SELECT count(*) AS stops,
+       count(*) FILTER (n_routes = 1) AS single_route
+FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.parquet'
+HAVING count(*) <> 5215
+    OR count(*) FILTER (n_routes = 1) <> 4672;
+-->
+
 ## Joins
 
 Spatial, always — there is no shared key with the city's layers. Transform to EPSG:26915 before any distance work: ST_Transform(geometry, 'EPSG:4326', 'EPSG:26915', always_xy := true), then ST_DWithin in metres. `transit-routes` joins by route_short_name, but that name is not unique (Metro numbers its Missouri and Illinois route sets from 1 independently).
@@ -39,21 +47,32 @@ Spatial, always — there is no shared key with the city's layers. Transform to 
 ## Example
 
 ```sql
--- Transit access to the land bank: LRA properties within
--- 400 m of a Metro stop, by stop service level
+-- Transit access to the land bank: how many LRA vacant lots
+-- sit within 400 m of a Metro stop, and of a frequent one.
+-- Aggregate per lot, not per lot/stop pair: most lots have
+-- several stops in range, so a bare join counts pairs.
+-- Verified 2026-12-12: 7,993 vacant lots, 7,626 within 400 m,
+-- 2,846 within 400 m of a stop with 50+ weekday trips.
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 WITH s AS (
   SELECT ST_Transform(geometry, 'EPSG:4326', 'EPSG:26915',
                       always_xy := true) AS g, weekday_trips
   FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.parquet'),
 lra AS (
-  SELECT ST_Transform(ST_Centroid(geometry), 'EPSG:4326',
+  SELECT row_number() OVER () AS lot_id,
+         ST_Transform(ST_Centroid(geometry), 'EPSG:4326',
                       'EPSG:26915', always_xy := true) AS g
   FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/lra-property.parquet'
-  WHERE Usage ILIKE 'vacant lot')
-SELECT count(*) AS vacant_lots_near_transit,
-       count(*) FILTER (s.weekday_trips >= 50) AS near_frequent
-FROM lra JOIN s ON ST_DWithin(lra.g, s.g, 400);
+  WHERE Usage ILIKE 'vacant lot'),
+near AS (
+  SELECT l.lot_id, max(s.weekday_trips) AS best_weekday_trips
+  FROM lra l JOIN s ON ST_DWithin(l.g, s.g, 400)
+  GROUP BY 1)
+SELECT (SELECT count(*) FROM lra)          AS vacant_lots,
+       count(*)                            AS within_400m,
+       count(*) FILTER (best_weekday_trips >= 50)
+                                           AS near_frequent
+FROM near;
 ```
 
 ## Links

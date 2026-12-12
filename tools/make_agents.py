@@ -609,8 +609,12 @@ NOTES.update({
                  "is not unique (Metro numbers its Missouri and Illinois "
                  "route sets from 1 independently).",
         "example": (
-            "-- Transit access to the land bank: LRA properties within\n"
-            "-- 400 m of a Metro stop, by stop service level\n"
+            "-- Transit access to the land bank: how many LRA vacant lots\n"
+            "-- sit within 400 m of a Metro stop, and of a frequent one.\n"
+            "-- Aggregate per lot, not per lot/stop pair: most lots have\n"
+            "-- several stops in range, so a bare join counts pairs.\n"
+            "-- Verified 2026-12-12: 7,993 vacant lots, 7,626 within 400 m,\n"
+            "-- 2,846 within 400 m of a stop with 50+ weekday trips.\n"
             "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
             "WITH s AS (\n"
             "  SELECT ST_Transform(geometry, 'EPSG:4326', 'EPSG:26915',\n"
@@ -618,13 +622,30 @@ NOTES.update({
             f"  FROM '{BASE}/transportation-infrastructure-and-utilities/"
             "transit-stops/transit-stops.parquet'),\n"
             "lra AS (\n"
-            "  SELECT ST_Transform(ST_Centroid(geometry), 'EPSG:4326',\n"
+            "  SELECT row_number() OVER () AS lot_id,\n"
+            "         ST_Transform(ST_Centroid(geometry), 'EPSG:4326',\n"
             "                      'EPSG:26915', always_xy := true) AS g\n"
             f"  FROM '{BASE}/housing/lra-property/lra-property.parquet'\n"
-            "  WHERE Usage ILIKE 'vacant lot')\n"
-            "SELECT count(*) AS vacant_lots_near_transit,\n"
-            "       count(*) FILTER (s.weekday_trips >= 50) AS near_frequent\n"
-            "FROM lra JOIN s ON ST_DWithin(lra.g, s.g, 400);"),
+            "  WHERE Usage ILIKE 'vacant lot'),\n"
+            "near AS (\n"
+            "  SELECT l.lot_id, max(s.weekday_trips) AS best_weekday_trips\n"
+            "  FROM lra l JOIN s ON ST_DWithin(l.g, s.g, 400)\n"
+            "  GROUP BY 1)\n"
+            "SELECT (SELECT count(*) FROM lra)          AS vacant_lots,\n"
+            "       count(*)                            AS within_400m,\n"
+            "       count(*) FILTER (best_weekday_trips >= 50)\n"
+            "                                           AS near_frequent\n"
+            "FROM near;"),
+        "claim_checks": [
+            # Returns rows only if the stop counts quoted above have drifted
+            # from the published file — i.e. after a feed change.
+            f"SELECT count(*) AS stops,\n"
+            f"       count(*) FILTER (n_routes = 1) AS single_route\n"
+            f"FROM '{BASE}/transportation-infrastructure-and-utilities/"
+            "transit-stops/transit-stops.parquet'\n"
+            "HAVING count(*) <> 5215\n"
+            "    OR count(*) FILTER (n_routes = 1) <> 4672;",
+        ],
     },
     "transit-routes": {
         "fields": {
@@ -663,8 +684,11 @@ NOTES.update({
                  "`acs-block-groups.pct_commute_transit` to compare "
                  "supplied service with reported transit commuting.",
         "example": (
-            "-- Where the network is densest: route-kilometres by\n"
-            "-- neighborhood, weighted by weekday trips\n"
+            "-- Where the scheduled network is densest: route-kilometres\n"
+            "-- inside each city neighborhood, counting only the route\n"
+            "-- records in service on the reference weekday.\n"
+            "-- Verified 2026-12-12: Central West End 48.4 km, Downtown\n"
+            "-- West 47.1, Baden 28.3, Midtown 22.7.\n"
             "INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;\n"
             "SELECT n.NHD_NAME,\n"
             "       round(sum(ST_Length(ST_Transform(\n"
@@ -678,6 +702,18 @@ NOTES.update({
             "  ON ST_Intersects(r.geometry, n.geometry)\n"
             "WHERE r.weekday_trips > 0\n"
             "GROUP BY 1 ORDER BY 2 DESC LIMIT 10;"),
+        "claim_checks": [
+            # Returns rows only if the route-record counts quoted above have
+            # drifted from the published file — i.e. after a feed change.
+            f"SELECT count(*) AS route_directions,\n"
+            f"       count(DISTINCT route_id) AS route_records,\n"
+            f"       count(*) FILTER (weekday_trips = 0) AS off_period\n"
+            f"FROM '{BASE}/transportation-infrastructure-and-utilities/"
+            "transit-routes/transit-routes.parquet'\n"
+            "HAVING count(*) <> 122\n"
+            "    OR count(DISTINCT route_id) <> 63\n"
+            "    OR count(*) FILTER (weekday_trips = 0) <> 4;",
+        ],
     },
 })
 
