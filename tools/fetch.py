@@ -276,7 +276,13 @@ def main() -> int:
         if only and coll_id not in only:
             continue
         try:
-            if src["type"] == "arcgis":
+            if src.get("status") == "dead":
+                # No working upstream (see the comment in sources.py). Don't
+                # touch staging/<id> — the existing extract stays
+                # authoritative — and don't fail the run over it.
+                result = {"status": "dead_upstream",
+                          "note": src.get("status_note", "")}
+            elif src["type"] == "arcgis":
                 result = fetch_arcgis(coll_id, src)
             elif src["type"] == "overture":
                 from fetch_overture import fetch_overture
@@ -307,8 +313,9 @@ def main() -> int:
             "fetch": result,
         }, indent=1) + "\n")
         status = result["status"]
-        print(f"  {'✓' if status == 'ok' else '✗'} {coll_id}: {status}")
-        if status != "ok":
+        mark = "✓" if status == "ok" else ("⚠" if status == "dead_upstream" else "✗")
+        print(f"  {mark} {coll_id}: {status}")
+        if status not in ("ok", "dead_upstream"):
             failures.append((coll_id, result.get("error", "")[:200]))
     (STAGING / "synced.txt").write_text(synced + "\n")
     if failures:

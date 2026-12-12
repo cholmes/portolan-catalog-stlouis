@@ -62,9 +62,34 @@ SOURCES = {
         "portal_page": PORTAL + "68",
         "department": "Streets - Director's Office",
     },
+    # DEAD UPSTREAM (checked 2026-12-12): the "Parks" polygon layer this used
+    # to extract is gone from PARKS/Reservable_Park_Amenities — that
+    # FeatureServer now serves exactly one layer, id 0 "Reservable
+    # Amenities" (esriGeometryPoint), with no polygon layer at any id or
+    # name. A folder/service sweep of every maps8 and maps9 ArcGIS folder
+    # found no renamed replacement (PDA/Recreation_Centers is points, not
+    # park boundaries; CDA/PARKS__REC____FORESTRY_INVESTMENTS is capital
+    # projects, not parcels). The portal's static download
+    # (data-files/parks.zip, still linked from dataset.cfm?id=46) is
+    # reachable but Last-Modified 2013-05-30 — 116 rows, same TEXT_/ACRES/
+    # NEW_CLASS schema, a strict subset of what the August 2026 extract
+    # already has (117 rows). It is not a fresher source, it is an older
+    # snapshot of the same data this mirror already published, so switching
+    # to it would be a regression, not a refresh. No working upstream
+    # exists; `tools/fetch.py` skips this collection (status below) and the
+    # August 2026 extract already in `catalog/leisure-and-culture/parks`
+    # stays authoritative until the city stands up a new service.
     "parks": {
         "title": "City Parks",
         "type": "arcgis",
+        "status": "dead",
+        "status_note": ("Parks polygon layer removed from the "
+                         "PARKS/Reservable_Park_Amenities FeatureServer; no "
+                         "renamed replacement found in any maps8/maps9 "
+                         "folder (checked 2026-12-12). Static "
+                         "data-files/parks.zip is reachable but dated "
+                         "2013-05-30 and older than the data already "
+                         "published here."),
         "service": "https://maps9.stlouis-mo.gov/arcgis/rest/services/PARKS/Reservable_Park_Amenities/FeatureServer",
         "layers": "Parks",
         "portal_page": PORTAL + "46",

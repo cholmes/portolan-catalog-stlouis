@@ -21,7 +21,7 @@ Full schema: `table:columns` in collection.json.
 
 ## Quirks
 
-Parcel-level zoning (126,945 features). Overlay districts (CUP/FBD/SUD) live on a separate service layer not mirrored here yet.
+Parcel-level zoning (126,945 features). Overlay districts (CUP/FBD/SUD) live on a separate service layer not mirrored here yet. The LAYER codes here (A-L) are this collection's own districts, enumerated in the default style legend. A related but different field, parcels.Zoning, carries a value 'EH' on 45 parcels that has no entry in that legend and no known decode — it is not one of this collection's LAYER codes, so it cannot be looked up here; left undocumented rather than guessed.
 
 ## Joins
 

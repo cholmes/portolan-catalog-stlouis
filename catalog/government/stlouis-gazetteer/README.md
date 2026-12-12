@@ -24,6 +24,8 @@ search box reads.
 Not an official city geocoder. Addresses are the city's published parcel
 situs values and NAD's points, neither corrected here.
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Index Layout
 
 - **File**: `stlouis-gazetteer.parquet` (35.70 MB, zstd)

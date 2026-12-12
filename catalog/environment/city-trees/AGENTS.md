@@ -15,7 +15,7 @@ PMTiles for maps: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/e
 
 ## Key fields
 
-- `COMMON` — common name; the literal value 'Vacant' marks an empty planting site (30,935 of them)
+- `COMMON` — common name; the literal value 'Vacant' marks an empty planting site (31,994 of them)
 - `DBH` — trunk diameter (inches) at breast height
 - `CONDITION` — Excellent..Dead, Stump; N/A mostly = vacant sites
 - `LOCATION_TYPE` — Easement (street trees), Park, Median
@@ -24,13 +24,13 @@ Full schema: `table:columns` in collection.json.
 
 ## Quirks
 
-134,588 records = trees AND empty planting sites; filter COMMON <> 'Vacant' for actual trees.
+135,241 records = trees AND empty planting sites; filter COMMON <> 'Vacant' for actual trees.
 
 <!-- claim-check
-SELECT 'vacant planting sites no longer 30,935' AS drifted
+SELECT 'vacant planting sites no longer 31,994' AS drifted
 FROM (SELECT count(*) FILTER (COMMON = 'Vacant') AS v
       FROM 'https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/city-trees.parquet')
-WHERE v <> 30935;
+WHERE v <> 31994;
 -->
 
 ## Joins

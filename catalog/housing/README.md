@@ -2,25 +2,45 @@
 
 Owning, Renting, Homelessness, Repairs, Financing Programs
 
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
 ## Collections
 
-### [housing/building-permits](housing/housing/building-permits/)
+### [Building Permits](building-permits/README.md)
 
-### [housing/demolition-permits](housing/housing/demolition-permits/)
+Data on commercial, industrial, and residential building permits in the City of St.
 
-### [housing/electrical-permits](housing/housing/electrical-permits/)
+### [Demolition Permits](demolition-permits/README.md)
 
-### [housing/lra-property](housing/housing/lra-property/)
+Demolition permits
 
-### [housing/market-value-analysis](housing/housing/market-value-analysis/)
+### [Electrical Permits](electrical-permits/README.md)
 
-### [housing/mechanical-permits](housing/housing/mechanical-permits/)
+Data on commercial, industrial, and residential electrical permits in the City of St.
 
-### [housing/occupancy-permits](housing/housing/occupancy-permits/)
+### [LRA Property](lra-property/README.md)
 
-### [housing/plumbing-permits](housing/housing/plumbing-permits/)
+Land Reutilization Authority data and search.
 
-### [housing/property-sales](housing/housing/property-sales/)
+### [2024 Market Value Analysis](market-value-analysis/README.md)
+
+The Market Value Analysis (MVA) is an in-depth study and mapping of a community's housing market.
+
+### [Mechanical Permits](mechanical-permits/README.md)
+
+Mechanical permit information by property type, year, neighborhood, ward, and project type.
+
+### [Occupancy Permits](occupancy-permits/README.md)
+
+Commercial, industrial, and occupancy building permits in the City of St.
+
+### [Plumbing Permits](plumbing-permits/README.md)
+
+Plumbing permit information by property type, year, neighborhood, ward, and project type.
+
+### [Property Sales](property-sales/README.md)
+
+Dataset describes real estate sale prices for recent property sales in the city.
 
 ## Coverage
 
